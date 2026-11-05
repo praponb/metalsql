@@ -26,6 +26,13 @@ DuckDB Error:
 
 Task: Analyze the error against the schema, correct the SQL, and output only the revised DuckDB SQL query."""
 
+# Fallback when the model just repeats a failed query: small models tend to copy the
+# "Previous SQL" verbatim, so re-ask the question with only the errors to avoid.
+FRESH_RETRY_USER_PROMPT = """{sql_user_prompt}
+
+Earlier attempts at this question failed with these DuckDB errors. Write the query differently so that it avoids them:
+{errors}"""
+
 SUMMARY_SYSTEM_PROMPT = """You are a concise business analyst. Given a question, the SQL that answered it and a preview of the result, write an executive summary of 2-4 sentences in plain English. Cite the key numbers. Do not describe the SQL, do not use Markdown headings, and do not invent figures that are not in the result."""
 
 SUMMARY_USER_PROMPT = """Question: {question}
@@ -50,6 +57,13 @@ def remediation_prompt(question: str, failed_sql: str, error: str) -> str:
         question=question.strip(),
         failed_sql=failed_sql.strip() or "(empty)",
         error_traceback=error.strip(),
+    )
+
+
+def fresh_retry_prompt(question: str, errors: list[str]) -> str:
+    return FRESH_RETRY_USER_PROMPT.format(
+        sql_user_prompt=sql_user_prompt(question),
+        errors="\n".join(f"- {e.strip()}" for e in errors),
     )
 
 

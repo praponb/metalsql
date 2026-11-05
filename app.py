@@ -114,7 +114,8 @@ def render_result(result: AgentResult, key: str) -> None:
         with st.expander(f"Self-healing history ({len(result.attempts)} attempts)"):
             for a in result.attempts:
                 status = "✅" if a.success else "❌"
-                st.markdown(f"**Attempt {a.number}** {status} · {a.seconds:.1f}s")
+                temp = f" · temperature {a.temperature:.1f}" if a.temperature is not None else ""
+                st.markdown(f"**Attempt {a.number}** {status} · {a.seconds:.1f}s{temp}")
                 st.code(a.sql or "(empty)", language="sql")
                 if a.error:
                     st.caption(a.error)

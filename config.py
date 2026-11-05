@@ -56,5 +56,10 @@ MAX_SCHEMA_CHARS = _env_int("MAX_SCHEMA_CHARS", 18_000)
 
 # --- Agent -----------------------------------------------------------------
 MAX_RETRIES = _env_int("MAX_RETRIES", 3)
+# Greedy decoding returns the same SQL every time, so retries sample with rising temperature.
+RETRY_TEMPERATURE = _env_float("RETRY_TEMPERATURE", 0.4)
+RETRY_TEMPERATURE_STEP = _env_float("RETRY_TEMPERATURE_STEP", 0.2)
+# Extra samples per retry when the model repeats SQL that already failed.
+MAX_DUPLICATE_RESAMPLES = _env_int("MAX_DUPLICATE_RESAMPLES", 2)
 ENABLE_SUMMARY = _env_bool("ENABLE_SUMMARY", True)
 SUMMARY_PREVIEW_ROWS = _env_int("SUMMARY_PREVIEW_ROWS", 20)

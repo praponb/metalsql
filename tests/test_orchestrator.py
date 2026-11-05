@@ -13,12 +13,14 @@ class FakeLLM:
         self.sql_outputs = list(sql_outputs)
         self.summary = summary
         self.sql_prompts = []
+        self.calls = []
 
     def generate(self, system_prompt, user_prompt, max_tokens=1024):
         return self.summary
 
-    def generate_sql(self, system_prompt, user_prompt, max_tokens=1024):
+    def generate_sql(self, system_prompt, user_prompt, max_tokens=1024, *, temperature=None):
         self.sql_prompts.append((system_prompt, user_prompt))
+        self.calls.append({"temperature": temperature})
         return extract_sql(self.sql_outputs.pop(0))
 
 
@@ -55,9 +57,52 @@ def test_self_heals_with_error_feedback(db):
 
 
 def test_gives_up_after_max_retries(db):
-    llm = FakeLLM(["SELECT nope FROM sales"] * 4)
+    llm = FakeLLM([f"SELECT nope{i} FROM sales" for i in range(4)])
     result = SQLAgent(llm, db, max_retries=3).run("?", summarize=False)
     assert not result.success
     assert len(result.attempts) == 4
-    assert result.sql == "SELECT nope FROM sales"
+    assert result.sql == "SELECT nope3 FROM sales"
     assert "after 4 attempts" in result.error
+
+
+def test_retries_sample_hotter(db):
+    llm = FakeLLM(["SELECT regoin FROM sales", "SELECT region FROM sales GROUP BY region"])
+    result = SQLAgent(llm, db).run("List regions", summarize=False)
+    assert result.success
+    assert [c["temperature"] for c in llm.calls] == [None, 0.4]
+    assert [a.temperature for a in result.attempts] == [None, 0.4]
+
+
+def test_resamples_when_model_repeats_failed_sql(db, monkeypatch):
+    executed = []
+    original = db.execute_query
+    monkeypatch.setattr(db, "execute_query", lambda sql: executed.append(sql) or original(sql))
+
+    bad = "SELECT regoin FROM sales"
+    llm = FakeLLM([bad, bad, "select  REGOIN from sales", "SELECT region FROM sales GROUP BY region"])
+    result = SQLAgent(llm, db).run("List regions", summarize=False)
+
+    assert result.success and len(result.attempts) == 2  # repeats were re-sampled, not counted
+    assert [c["temperature"] for c in llm.calls] == [None, 0.4, 0.6, 0.8]
+    assert executed == [bad, "SELECT region FROM sales GROUP BY region"]
+
+    # First retry uses the spec's remediation prompt; re-samples drop the failed SQL.
+    assert "Previous SQL:" in llm.sql_prompts[1][1]
+    for _, prompt in llm.sql_prompts[2:]:
+        assert "Previous SQL:" not in prompt and "regoin" in prompt  # error kept, SQL dropped
+        assert "List regions" in prompt
+
+
+def test_repeat_after_resamples_is_not_executed(db, monkeypatch):
+    executed = []
+    original = db.execute_query
+    monkeypatch.setattr(db, "execute_query", lambda sql: executed.append(sql) or original(sql))
+
+    bad = "SELECT regoin FROM sales"
+    llm = FakeLLM([bad] * 4 + ["SELECT region FROM sales GROUP BY region"])
+    result = SQLAgent(llm, db).run("List regions", summarize=False)
+
+    assert result.success and [a.success for a in result.attempts] == [False, False, True]
+    assert "identical to an earlier attempt" in result.attempts[1].error
+    assert "identical to an earlier attempt" in llm.sql_prompts[-1][1]
+    assert executed == [bad, "SELECT region FROM sales GROUP BY region"]

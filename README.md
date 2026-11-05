@@ -18,6 +18,8 @@ Question ─▶ app.py (Streamlit)
                          └─ error → remediation prompt (SQL + DuckDB error) → retry (max 3)
 ```
 
+Retries sample at rising temperature (0.4, then 0.6, and so on), because greedy decoding returns the same SQL every time. Small models often copy the "Previous SQL" verbatim instead of fixing it. When a retry repeats a query that already failed, the agent re-asks the original question with only the list of earlier errors and leaves out the failed SQL. It tries this up to `MAX_DUPLICATE_RESAMPLES` times before spending the attempt.
+
 | File | Role |
 |---|---|
 | `config.py` | Memory budgets, model ID, retry/timeout limits. Every value can be overridden with `METALSQL_<NAME>` |

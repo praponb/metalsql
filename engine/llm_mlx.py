@@ -74,10 +74,24 @@ class MLXInferenceEngine:
         return len(self.tokenizer.encode(text))
 
     # --------------------------------------------------------------- generation
-    def generate(self, system_prompt: str, user_prompt: str, max_tokens: int = 1024) -> str:
-        """Run a chat completion and return the text with any ``<think>`` blocks removed."""
+    def generate(
+        self,
+        system_prompt: str,
+        user_prompt: str,
+        max_tokens: int = 1024,
+        *,
+        temperature: float | None = None,
+    ) -> str:
+        """Run a chat completion and return the text with any ``<think>`` blocks removed.
+
+        ``temperature`` overrides ``config.TEMPERATURE`` (used for sampled retries).
+        """
         from mlx_lm import generate
         from mlx_lm.sample_utils import make_sampler
+
+        temp = config.TEMPERATURE if temperature is None else temperature
+        # Nucleus sampling keeps non-greedy retries from drifting into low-probability junk.
+        sampler = make_sampler(temp=temp, top_p=0.9 if temp > 0 else 0.0)
 
         prompt = self._format_prompt(system_prompt, user_prompt)
         prompt_tokens = self.count_tokens(prompt)
@@ -95,11 +109,19 @@ class MLXInferenceEngine:
                 self.tokenizer,
                 prompt=prompt,
                 max_tokens=max_tokens,
-                sampler=make_sampler(temp=config.TEMPERATURE),
+                sampler=sampler,
                 verbose=False,
             )
         return strip_reasoning(text)
 
-    def generate_sql(self, system_prompt: str, user_prompt: str, max_tokens: int = 1024) -> str:
+    def generate_sql(
+        self,
+        system_prompt: str,
+        user_prompt: str,
+        max_tokens: int = 1024,
+        *,
+        temperature: float | None = None,
+    ) -> str:
         """Generate a completion and return only the SQL statement it contains."""
-        return extract_sql(self.generate(system_prompt, user_prompt, max_tokens=max_tokens))
+        text = self.generate(system_prompt, user_prompt, max_tokens, temperature=temperature)
+        return extract_sql(text)
