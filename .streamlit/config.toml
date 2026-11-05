@@ -1,0 +1,9 @@
+[server]
+# Bind to loopback only: the app is a single-user local tool.
+address = "127.0.0.1"
+headless = true
+maxUploadSize = 2048
+
+[browser]
+gatherUsageStats = false
+serverAddress = "localhost"
