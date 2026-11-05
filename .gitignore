@@ -8,3 +8,6 @@ __pycache__/
 # Local data never belongs in git
 data/*
 !data/.gitkeep
+
+# Local settings and secrets
+.env

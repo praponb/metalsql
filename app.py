@@ -5,7 +5,9 @@ Run with:  streamlit run app.py
 
 from __future__ import annotations
 
+import hmac
 import logging
+import time
 from pathlib import Path
 
 import plotly.express as px
@@ -183,8 +185,34 @@ def sidebar() -> None:
     )
 
 
+# ----------------------------------------------------------------------------- auth
+def require_password() -> None:
+    """Stop the script until the user enters METALSQL_APP_PASSWORD (no-op when it is unset).
+
+    Set it whenever the app is reachable beyond localhost, e.g. through a Cloudflare Tunnel:
+    the full app can read any local file the Streamlit process can.
+    """
+    expected = config.APP_PASSWORD
+    if not expected or st.session_state.get("authenticated"):
+        return
+
+    st.title("🦆 MetalSQL")
+    with st.form("login"):
+        password = st.text_input("Password", type="password")
+        submitted = st.form_submit_button("Sign in")
+    if submitted:
+        if hmac.compare_digest(password.encode(), expected.encode()):
+            st.session_state.authenticated = True
+            st.rerun()
+        time.sleep(1)  # slow down guessing
+        st.error("Wrong password.")
+    st.stop()
+
+
 # ----------------------------------------------------------------------------- main
 def main() -> None:
+    require_password()
+
     st.title("🦆 MetalSQL")
     st.caption("Private, offline Text-to-SQL analytics · MLX + DuckDB · nothing leaves this Mac")
 
