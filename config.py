@@ -63,3 +63,7 @@ RETRY_TEMPERATURE_STEP = _env_float("RETRY_TEMPERATURE_STEP", 0.2)
 MAX_DUPLICATE_RESAMPLES = _env_int("MAX_DUPLICATE_RESAMPLES", 2)
 ENABLE_SUMMARY = _env_bool("ENABLE_SUMMARY", True)
 SUMMARY_PREVIEW_ROWS = _env_int("SUMMARY_PREVIEW_ROWS", 20)
+
+# --- UI --------------------------------------------------------------------
+# When set, the app asks for this password first. Required when exposing the app beyond localhost.
+APP_PASSWORD = _env("APP_PASSWORD", "")

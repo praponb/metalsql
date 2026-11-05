@@ -5,7 +5,9 @@ Run with:  streamlit run app.py
 
 from __future__ import annotations
 
+import hmac
 import logging
+import time
 from pathlib import Path
 
 import plotly.express as px
@@ -16,6 +18,7 @@ import streamlit as st
 import config
 from agent.orchestrator import AgentResult, SQLAgent
 from engine.db import DuckDBEngine
+from examples import examples_for
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
@@ -121,6 +124,20 @@ def render_result(result: AgentResult, key: str) -> None:
                     st.caption(a.error)
 
 
+# ------------------------------------------------------------------------- examples
+MAX_MAIN_EXAMPLES = 6
+
+
+def ask(question: str) -> None:
+    """Button callback: queue an example question to be answered on this rerun."""
+    st.session_state.pending_question = question
+
+
+def example_buttons(questions: list[str], key: str, container=st) -> None:
+    for i, q in enumerate(questions):
+        container.button(q, key=f"example-{key}-{i}", on_click=ask, args=(q,), use_container_width=True)
+
+
 # -------------------------------------------------------------------------- sidebar
 def sidebar() -> None:
     db = get_db()
@@ -172,6 +189,10 @@ def sidebar() -> None:
                 st.markdown(f"- `{t}`")
         with st.sidebar.expander("Schema context sent to the model"):
             st.code(get_db().get_schema_context(), language="sql")
+        examples = examples_for(tables)
+        if examples:
+            with st.sidebar.expander(f"Example questions ({len(examples)})"):
+                example_buttons(examples, "side")
 
     st.sidebar.divider()
     st.session_state.summarize = st.sidebar.toggle("Executive summary", value=config.ENABLE_SUMMARY)
@@ -183,8 +204,34 @@ def sidebar() -> None:
     )
 
 
+# ----------------------------------------------------------------------------- auth
+def require_password() -> None:
+    """Stop the script until the user enters METALSQL_APP_PASSWORD (no-op when it is unset).
+
+    Set it whenever the app is reachable beyond localhost, e.g. through a Cloudflare Tunnel:
+    the full app can read any local file the Streamlit process can.
+    """
+    expected = config.APP_PASSWORD
+    if not expected or st.session_state.get("authenticated"):
+        return
+
+    st.title("🦆 MetalSQL")
+    with st.form("login"):
+        password = st.text_input("Password", type="password")
+        submitted = st.form_submit_button("Sign in")
+    if submitted:
+        if hmac.compare_digest(password.encode(), expected.encode()):
+            st.session_state.authenticated = True
+            st.rerun()
+        time.sleep(1)  # slow down guessing
+        st.error("Wrong password.")
+    st.stop()
+
+
 # ----------------------------------------------------------------------------- main
 def main() -> None:
+    require_password()
+
     st.title("🦆 MetalSQL")
     st.caption("Private, offline Text-to-SQL analytics · MLX + DuckDB · nothing leaves this Mac")
 
@@ -198,10 +245,23 @@ def main() -> None:
             else:
                 render_result(msg["result"], key=str(i))
 
-    question = st.chat_input("Ask a question about your data…")
-    if not question:
-        if not messages and not get_db().list_tables():
+    pending = st.session_state.pop("pending_question", None)
+    if not messages and not pending:
+        tables = get_db().list_tables()
+        examples = examples_for(tables)
+        if not tables:
             st.info("Load a data source from the sidebar to get started.")
+        elif examples:
+            st.markdown("**Try an example question:**")
+            left, right = st.columns(2)
+            shown = examples[:MAX_MAIN_EXAMPLES]
+            example_buttons(shown[0::2], "main-l", left)
+            example_buttons(shown[1::2], "main-r", right)
+            if len(examples) > MAX_MAIN_EXAMPLES:
+                st.caption(f"More in the sidebar under **Example questions ({len(examples)})**.")
+
+    question = st.chat_input("Ask a question about your data…") or pending
+    if not question:
         return
 
     messages.append({"role": "user", "content": question})
