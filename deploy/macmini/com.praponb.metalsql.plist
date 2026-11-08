@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- MetalSQL Streamlit app behind metalsql.praponb.com, on 127.0.0.1:8503 (8501 = Finetuning-LLM `make app`,
+     8502 = sql2pyspark). scripts/serve.sh loads .env (model, memory caps, app password, HF_HUB_OFFLINE). -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.praponb.metalsql</string>
+  <key>UserName</key><string>praponb</string>
+  <key>WorkingDirectory</key><string>/Users/praponb/GitHub/metalsql</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/praponb/GitHub/metalsql/scripts/serve.sh</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key><string>/Users/praponb</string>
+    <key>PATH</key><string>/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>METALSQL_PORT</key><string>8503</string>
+    <key>PYTHONUNBUFFERED</key><string>1</string>
+  </dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>10</integer>
+  <key>StandardOutPath</key><string>/Users/praponb/Library/Logs/metalsql/app.log</string>
+  <key>StandardErrorPath</key><string>/Users/praponb/Library/Logs/metalsql/app.log</string>
+</dict>
+</plist>
