@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- MetalSQL Streamlit app behind metalsql.praponb.com, on 127.0.0.1:8503 (8501 = Finetuning-LLM `make app`,
-     8502 = sql2pyspark). scripts/serve.sh loads .env (model, memory caps, app password, HF_HUB_OFFLINE). -->
+<!-- MetalSQL Streamlit app behind metalsql.praponb.com, on 127.0.0.1:8503 (8501 and 8502
+     are used by other apps). scripts/serve.sh loads .env (model, memory caps, app password, HF_HUB_OFFLINE). -->
 <plist version="1.0">
 <dict>
   <key>Label</key><string>com.praponb.metalsql</string>
