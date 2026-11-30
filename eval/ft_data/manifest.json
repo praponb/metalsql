@@ -1,0 +1,875 @@
+{
+ "own": [
+  [
+   "data/sample",
+   "Total revenue by customer segment"
+  ],
+  [
+   "data/sample",
+   "What is the number of orders for each day of week of order_date?"
+  ],
+  [
+   "data/sample",
+   "Number of orders per year of order_date and customer region"
+  ],
+  [
+   "data/sample",
+   "Show the number of distinct customers per quarter of order_date in 2024, highest first"
+  ],
+  [
+   "data/sample",
+   "Total quantity sold per year of order_date and customer region"
+  ],
+  [
+   "data/sample",
+   "Number of orders per quarter of order_date and customer segment"
+  ],
+  [
+   "data/sample",
+   "Show the number of distinct customers per product category, highest first"
+  ],
+  [
+   "data/sample",
+   "Number of orders by customer segment, sorted from highest to lowest"
+  ],
+  [
+   "data/sample",
+   "What is the average revenue per order for each status in 2024?"
+  ],
+  [
+   "data/sample",
+   "What is the total quantity sold for each customer region?"
+  ],
+  [
+   "data/sample",
+   "Average revenue per order by year of order_date and status"
+  ],
+  [
+   "data/sample",
+   "Number of distinct customers by quarter of order_date and customer region"
+  ],
+  [
+   "data/sample",
+   "Average revenue per order by year of order_date"
+  ],
+  [
+   "data/sample",
+   "Number of orders by year of order_date for completed orders, sorted from highest to lowest"
+  ],
+  [
+   "data/sample",
+   "What is the average revenue per order for each product category in 2024?"
+  ],
+  [
+   "data/sample",
+   "Show the total revenue per status, highest first"
+  ],
+  [
+   "data/sample",
+   "Total quantity sold by quarter of order_date and status"
+  ],
+  [
+   "data/sample",
+   "What is the average revenue per order for each day of week of order_date for completed orders?"
+  ],
+  [
+   "data/sample",
+   "Average revenue per order by day of week of order_date, sorted from highest to lowest"
+  ],
+  [
+   "data/sample",
+   "Total quantity sold per quarter of order_date and customer segment"
+  ],
+  [
+   "data/sample",
+   "What is the total revenue for each product category for completed orders?"
+  ],
+  [
+   "data/sample",
+   "Total quantity sold by year of order_date for completed orders"
+  ],
+  [
+   "data/sample",
+   "Number of orders by day of week of order_date in 2024, sorted from highest to lowest"
+  ],
+  [
+   "data/sample",
+   "Number of distinct customers per quarter of order_date and product category"
+  ],
+  [
+   "data/sample",
+   "Number of distinct customers by quarter of order_date for completed orders, sorted from highest to lowest"
+  ],
+  [
+   "data/sample",
+   "Total revenue by quarter of order_date for completed orders, sorted from highest to lowest"
+  ],
+  [
+   "data/sample",
+   "Total revenue by status in 2024"
+  ],
+  [
+   "data/sample",
+   "Average revenue per order by product category for completed orders, sorted from highest to lowest"
+  ],
+  [
+   "data/sample",
+   "Average revenue per order by quarter of order_date and customer region"
+  ],
+  [
+   "data/sample",
+   "Total quantity sold by year of order_date and status"
+  ],
+  [
+   "data/sample",
+   "Total revenue by year of order_date and customer region"
+  ],
+  [
+   "data/sample",
+   "Average revenue per order by product category"
+  ],
+  [
+   "data/sample",
+   "Number of orders by year of order_date and customer segment"
+  ],
+  [
+   "data/sample",
+   "Show the number of distinct customers per customer region, highest first"
+  ],
+  [
+   "data/sample",
+   "Number of orders by product category"
+  ],
+  [
+   "data/sample",
+   "Number of orders by customer region for completed orders"
+  ],
+  [
+   "data/sample",
+   "What is the number of orders for each customer segment in 2024?"
+  ],
+  [
+   "data/sample",
+   "Number of orders by customer segment for completed orders, sorted from highest to lowest"
+  ],
+  [
+   "data/sample",
+   "What is the average revenue per order for each day of week of order_date in 2024?"
+  ],
+  [
+   "data/sample",
+   "Show the average revenue per order per status, highest first"
+  ],
+  [
+   "data/test/lake",
+   "What is the average monthly salary for each hire year in Chiang Mai?"
+  ],
+  [
+   "data/test/lake",
+   "What is the total monthly payroll for each department in Chiang Mai?"
+  ],
+  [
+   "data/test/lake",
+   "Average monthly salary by city for employees hired since 2023, sorted from highest to lowest"
+  ],
+  [
+   "data/test/lake",
+   "What is the average monthly salary for each hire year?"
+  ],
+  [
+   "data/test/lake",
+   "What is the average monthly salary for each department for employees hired since 2023?"
+  ],
+  [
+   "data/test/lake",
+   "Headcount by department in Chiang Mai, sorted from highest to lowest"
+  ],
+  [
+   "data/test/lake",
+   "Headcount by hire year and department"
+  ],
+  [
+   "data/test/lake",
+   "Average monthly salary by city"
+  ],
+  [
+   "data/test/lake",
+   "Show the headcount per hire year, highest first"
+  ],
+  [
+   "data/test/lake",
+   "Lowest monthly salary per hire year and department"
+  ],
+  [
+   "data/test/lake",
+   "Headcount per hire year and city"
+  ],
+  [
+   "data/test/lake",
+   "Highest monthly salary by department for employees hired since 2023, sorted from highest to lowest"
+  ],
+  [
+   "data/test/lake",
+   "Show the headcount per city for employees hired since 2023, highest first"
+  ],
+  [
+   "data/test/lake",
+   "Headcount by department"
+  ],
+  [
+   "data/test/lake",
+   "What is the lowest monthly salary for each hire year?"
+  ],
+  [
+   "data/test/lake",
+   "Lowest monthly salary by hire year and city"
+  ],
+  [
+   "data/test/lake",
+   "Average monthly salary by hire year and city"
+  ],
+  [
+   "data/test/lake",
+   "Show the total monthly payroll per department for employees hired since 2023, highest first"
+  ],
+  [
+   "data/test/lake",
+   "What is the total monthly payroll for each city?"
+  ],
+  [
+   "data/test/lake",
+   "Headcount by department for employees hired since 2023, sorted from highest to lowest"
+  ],
+  [
+   "data/test/lake",
+   "Lowest monthly salary by department in Chiang Mai"
+  ],
+  [
+   "data/test/lake",
+   "What is the total hours worked for each day of week of work_date?"
+  ],
+  [
+   "data/test/lake",
+   "Number of shifts by day of week of work_date for shifts longer than 8 hours, sorted from highest to lowest"
+  ],
+  [
+   "data/test/lake",
+   "What is the average hours per shift for each month of work_date for shifts longer than 8 hours?"
+  ],
+  [
+   "data/test/lake",
+   "What is the total hours worked for each employee city for shifts longer than 8 hours?"
+  ],
+  [
+   "data/test/lake",
+   "Total hours worked by month of work_date for shifts longer than 8 hours"
+  ],
+  [
+   "data/test/lake",
+   "Show the number of distinct employees working per month of work_date, highest first"
+  ],
+  [
+   "data/test/lake",
+   "What is the total hours worked for each employee city?"
+  ],
+  [
+   "data/test/lake",
+   "Show the number of distinct employees working per day of week of work_date for shifts longer than 8 hours, highest first"
+  ],
+  [
+   "data/test/lake",
+   "What is the average hours per shift for each employee city for shifts longer than 8 hours?"
+  ],
+  [
+   "data/test/lake",
+   "Total hours worked per month of work_date and department"
+  ],
+  [
+   "data/test/lake",
+   "Total hours worked by month of work_date and employee city"
+  ],
+  [
+   "data/test/lake",
+   "Total hours worked by day of week of work_date for shifts longer than 8 hours"
+  ],
+  [
+   "data/test/lake",
+   "Show the number of shifts per employee city for shifts longer than 8 hours, highest first"
+  ],
+  [
+   "data/test/lake",
+   "Number of shifts by department, sorted from highest to lowest"
+  ],
+  [
+   "data/test/lake",
+   "Number of shifts by month of work_date and department"
+  ],
+  [
+   "data/test/lake",
+   "What is the average hours per shift for each department?"
+  ],
+  [
+   "data/test/lake",
+   "Total hours worked by month of work_date, sorted from highest to lowest"
+  ],
+  [
+   "data/test/lake",
+   "What is the number of shifts for each month of work_date?"
+  ],
+  [
+   "data/test/lake",
+   "Number of shifts by department for shifts longer than 8 hours"
+  ],
+  [
+   "data/test/warehouse.duckdb",
+   "Show the average invoice amount per month of due_date, highest first"
+  ],
+  [
+   "data/test/warehouse.duckdb",
+   "Show the number of invoices per quarter of issue_date for invoices over 100,000, highest first"
+  ],
+  [
+   "data/test/warehouse.duckdb",
+   "Average invoice amount by year of issue_date"
+  ],
+  [
+   "data/test/warehouse.duckdb",
+   "Average invoice amount by month of due_date and currency"
+  ],
+  [
+   "data/test/warehouse.duckdb",
+   "Largest invoice amount per quarter of issue_date and currency"
+  ],
+  [
+   "data/test/warehouse.duckdb",
+   "Total invoiced amount by year of issue_date, sorted from highest to lowest"
+  ],
+  [
+   "data/test/warehouse.duckdb",
+   "Average invoice amount per month of due_date and customer"
+  ],
+  [
+   "data/test/warehouse.duckdb",
+   "Number of invoices per year of issue_date and customer"
+  ],
+  [
+   "data/test/warehouse.duckdb",
+   "Largest invoice amount by year of issue_date"
+  ],
+  [
+   "data/test/warehouse.duckdb",
+   "Largest invoice amount by currency for invoices over 100,000"
+  ],
+  [
+   "data/test/warehouse.duckdb",
+   "Number of invoices by quarter of issue_date and customer"
+  ],
+  [
+   "data/test/warehouse.duckdb",
+   "Number of invoices per month of due_date and currency"
+  ],
+  [
+   "data/test/warehouse.duckdb",
+   "Show the largest invoice amount per month of due_date, highest first"
+  ],
+  [
+   "data/test/warehouse.duckdb",
+   "Average invoice amount by month of due_date for invoices over 100,000"
+  ],
+  [
+   "data/test/warehouse.duckdb",
+   "What is the total invoiced amount for each month of due_date for invoices over 100,000?"
+  ],
+  [
+   "data/test/warehouse.duckdb",
+   "Show the largest invoice amount per year of issue_date for invoices over 100,000, highest first"
+  ],
+  [
+   "data/test/warehouse.duckdb",
+   "Largest invoice amount per month of due_date and currency"
+  ],
+  [
+   "data/test/warehouse.duckdb",
+   "Number of payments by month of paid_date, sorted from highest to lowest"
+  ],
+  [
+   "data/test/warehouse.duckdb",
+   "Total amount paid by year of paid_date"
+  ],
+  [
+   "data/test/warehouse.duckdb",
+   "Total amount paid by year of paid_date and customer"
+  ],
+  [
+   "data/test/warehouse.duckdb",
+   "Average payment amount per month of paid_date and customer"
+  ],
+  [
+   "data/test/warehouse.duckdb",
+   "Total amount paid by month of paid_date"
+  ],
+  [
+   "data/test/warehouse.duckdb",
+   "Average payment amount by year of paid_date and customer"
+  ],
+  [
+   "data/test/warehouse.duckdb",
+   "Show the average payment amount per year of paid_date, highest first"
+  ],
+  [
+   "data/test/warehouse.duckdb",
+   "Number of payments by customer"
+  ],
+  [
+   "data/test/crm.sqlite",
+   "What is the average deal amount for each owner for open deals (Prospecting, Proposal or Negotiation)?"
+  ],
+  [
+   "data/test/crm.sqlite",
+   "Largest deal amount by account country for Closed Lost deals, sorted from highest to lowest"
+  ],
+  [
+   "data/test/crm.sqlite",
+   "Total deal amount by account country for open deals (Prospecting, Proposal or Negotiation)"
+  ],
+  [
+   "data/test/crm.sqlite",
+   "Average deal amount by account country for Closed Lost deals, sorted from highest to lowest"
+  ],
+  [
+   "data/test/crm.sqlite",
+   "Total deal amount by account industry, sorted from highest to lowest"
+  ],
+  [
+   "data/test/crm.sqlite",
+   "Largest deal amount by owner for open deals (Prospecting, Proposal or Negotiation), sorted from highest to lowest"
+  ],
+  [
+   "data/test/crm.sqlite",
+   "Show the total deal amount per stage, highest first"
+  ],
+  [
+   "data/test/crm.sqlite",
+   "What is the largest deal amount for each account industry for Closed Lost deals?"
+  ],
+  [
+   "data/test/crm.sqlite",
+   "What is the number of deals for each account industry for Closed Lost deals?"
+  ],
+  [
+   "data/test/crm.sqlite",
+   "Show the largest deal amount per owner for Closed Lost deals, highest first"
+  ],
+  [
+   "data/test/crm.sqlite",
+   "What is the average deal amount for each account country?"
+  ],
+  [
+   "data/test/crm.sqlite",
+   "What is the largest deal amount for each account country for open deals (Prospecting, Proposal or Negotiation)?"
+  ],
+  [
+   "data/test/crm.sqlite",
+   "Show the total deal amount per account country, highest first"
+  ],
+  [
+   "data/test/crm.sqlite",
+   "Total deal amount by owner for open deals (Prospecting, Proposal or Negotiation)"
+  ],
+  [
+   "data/test/crm.sqlite",
+   "What is the largest deal amount for each account industry?"
+  ],
+  [
+   "data/test/crm.sqlite",
+   "Average deal amount by account industry"
+  ],
+  [
+   "data/test/crm.sqlite",
+   "Average deal amount by stage"
+  ],
+  [
+   "data/test/crm.sqlite",
+   "Show the largest deal amount per account country, highest first"
+  ],
+  [
+   "data/test/crm.sqlite",
+   "Average deal amount by account industry for Closed Lost deals, sorted from highest to lowest"
+  ],
+  [
+   "data/test/upload_me",
+   "Show the average resolution hours per day of week of opened_date, highest first"
+  ],
+  [
+   "data/test/upload_me",
+   "What is the number of tickets for each priority for tickets with a CSAT score below 3?"
+  ],
+  [
+   "data/test/upload_me",
+   "Longest resolution hours by month of opened_date and channel"
+  ],
+  [
+   "data/test/upload_me",
+   "Average CSAT score by day of week of opened_date, sorted from highest to lowest"
+  ],
+  [
+   "data/test/upload_me",
+   "Average CSAT score per month of opened_date and channel"
+  ],
+  [
+   "data/test/upload_me",
+   "What is the longest resolution hours for each month of opened_date?"
+  ],
+  [
+   "data/test/upload_me",
+   "What is the average CSAT score for each priority for tickets with a CSAT score below 3?"
+  ],
+  [
+   "data/test/upload_me",
+   "Average CSAT score by month of opened_date for tickets with a CSAT score below 3"
+  ],
+  [
+   "data/test/upload_me",
+   "Average resolution hours by channel for high priority tickets, sorted from highest to lowest"
+  ],
+  [
+   "data/test/upload_me",
+   "What is the longest resolution hours for each month of opened_date for high priority tickets?"
+  ],
+  [
+   "data/test/upload_me",
+   "Number of tickets by month of opened_date for tickets with a CSAT score below 3"
+  ],
+  [
+   "data/test/upload_me",
+   "Average CSAT score by month of opened_date for high priority tickets"
+  ],
+  [
+   "data/test/upload_me",
+   "Longest resolution hours by month of opened_date and priority"
+  ],
+  [
+   "data/test/upload_me",
+   "What is the average resolution hours for each month of opened_date for tickets with a CSAT score below 3?"
+  ],
+  [
+   "data/test/upload_me",
+   "Show the number of tickets per day of week of opened_date for high priority tickets, highest first"
+  ],
+  [
+   "data/test/upload_me",
+   "Longest resolution hours by channel for tickets with a CSAT score below 3"
+  ],
+  [
+   "data/test/upload_me",
+   "Average resolution hours per month of opened_date and channel"
+  ],
+  [
+   "data/test/upload_me",
+   "Longest resolution hours by day of week of opened_date for tickets with a CSAT score below 3"
+  ],
+  [
+   "data/test/upload_me",
+   "Number of tickets by priority"
+  ],
+  [
+   "data/test/upload_me",
+   "What is the longest resolution hours for each day of week of opened_date for high priority tickets?"
+  ],
+  [
+   "data/test/upload_me",
+   "Total sessions by source for the /pricing page, sorted from highest to lowest"
+  ],
+  [
+   "data/test/upload_me",
+   "Total sessions by month of visit_date for traffic from google, sorted from highest to lowest"
+  ],
+  [
+   "data/test/upload_me",
+   "Average bounce rate by day of week of visit_date, sorted from highest to lowest"
+  ],
+  [
+   "data/test/upload_me",
+   "Show the average bounce rate per day of week of visit_date for the /pricing page, highest first"
+  ],
+  [
+   "data/test/upload_me",
+   "What is the total sessions for each day of week of visit_date for the /pricing page?"
+  ],
+  [
+   "data/test/upload_me",
+   "Average bounce rate by month of visit_date for traffic from google"
+  ],
+  [
+   "data/test/upload_me",
+   "What is the total sessions for each month of visit_date for the /pricing page?"
+  ],
+  [
+   "data/test/upload_me",
+   "Show the total sessions per page for traffic from google, highest first"
+  ],
+  [
+   "data/test/upload_me",
+   "Show the average bounce rate per month of visit_date for the /pricing page, highest first"
+  ],
+  [
+   "data/test/upload_me",
+   "Show the average bounce rate per day of week of visit_date for traffic from google, highest first"
+  ],
+  [
+   "data/test/upload_me",
+   "What is the average bounce rate for each month of visit_date?"
+  ],
+  [
+   "data/sample",
+   "Top 5 products by total quantity sold"
+  ],
+  [
+   "data/sample",
+   "Top 3 product categories by number of completed orders in 2025"
+  ],
+  [
+   "data/sample",
+   "Running total of completed revenue by month in 2024"
+  ],
+  [
+   "data/sample",
+   "Share of total revenue by product category as a percentage"
+  ],
+  [
+   "data/sample",
+   "Which products have never been ordered?"
+  ],
+  [
+   "data/sample",
+   "Customers with more than 50 orders"
+  ],
+  [
+   "data/sample",
+   "Average number of orders per customer by segment"
+  ],
+  [
+   "data/sample",
+   "Best-selling product in each category by total revenue"
+  ],
+  [
+   "data/sample",
+   "Revenue in 2024 and 2025 and the growth percentage by customer region"
+  ],
+  [
+   "data/sample",
+   "Return rate by product category"
+  ],
+  [
+   "data/sample",
+   "Number of new customers per month by signup_date"
+  ],
+  [
+   "data/sample",
+   "First and last order date for each customer region"
+  ],
+  [
+   "data/sample",
+   "Monthly revenue trend by customer segment"
+  ],
+  [
+   "data/sample",
+   "Products priced above the average unit price of their category"
+  ],
+  [
+   "data/test/lake",
+   "Employees earning more than the average monthly salary of their department"
+  ],
+  [
+   "data/test/lake",
+   "Highest paid employee in each department"
+  ],
+  [
+   "data/test/lake",
+   "Which employees have no attendance records?"
+  ],
+  [
+   "data/test/lake",
+   "Week-over-week change in total hours worked"
+  ],
+  [
+   "data/test/lake",
+   "Cumulative hours worked by month of work_date"
+  ],
+  [
+   "data/test/lake",
+   "Top 5 employees by total hours worked, with their department"
+  ],
+  [
+   "data/test/lake",
+   "Percentage of shifts longer than 9 hours by city"
+  ],
+  [
+   "data/test/lake",
+   "Departments with more than 20 employees"
+  ],
+  [
+   "data/test/lake",
+   "Salary band counts: under 50,000, 50,000 to 100,000, and over 100,000 per month"
+  ],
+  [
+   "data/test/warehouse.duckdb",
+   "Which invoices are fully paid?"
+  ],
+  [
+   "data/test/warehouse.duckdb",
+   "Unpaid invoices past their due date as of 2026-11-30, by customer"
+  ],
+  [
+   "data/test/warehouse.duckdb",
+   "Payment coverage percentage by customer: total paid divided by total invoiced"
+  ],
+  [
+   "data/test/warehouse.duckdb",
+   "Monthly payments received and their running total by paid_date"
+  ],
+  [
+   "data/test/warehouse.duckdb",
+   "Invoices that were paid after their due date"
+  ],
+  [
+   "data/test/warehouse.duckdb",
+   "Top 3 customers by number of invoices"
+  ],
+  [
+   "data/test/crm.sqlite",
+   "Which accounts have no deals?"
+  ],
+  [
+   "data/test/crm.sqlite",
+   "Top 3 accounts by total deal amount, with their industry"
+  ],
+  [
+   "data/test/crm.sqlite",
+   "Average deal amount by stage for Retail accounts"
+  ],
+  [
+   "data/test/crm.sqlite",
+   "Share of total deal amount by stage as a percentage"
+  ],
+  [
+   "data/test/crm.sqlite",
+   "Largest deal for each owner"
+  ],
+  [
+   "data/test/crm.sqlite",
+   "Number of deals with a close_date in 2026, by owner"
+  ],
+  [
+   "data/test/crm.sqlite",
+   "Accounts with more than 5 deals"
+  ],
+  [
+   "data/test/upload_me",
+   "Median resolution hours by channel"
+  ],
+  [
+   "data/test/upload_me",
+   "Tickets whose resolution time is above the average for their priority"
+  ],
+  [
+   "data/test/upload_me",
+   "Number of tickets for each CSAT score"
+  ],
+  [
+   "data/test/upload_me",
+   "Page with the highest average bounce rate for each source"
+  ],
+  [
+   "data/test/upload_me",
+   "Share of total sessions by source as a percentage"
+  ],
+  [
+   "data/test/upload_me",
+   "Days where total sessions exceeded 5000"
+  ],
+  [
+   "data/test/upload_me",
+   "Monthly ticket volume trend by channel"
+  ],
+  [
+   "data/test/upload_me",
+   "Percentage of tickets with a CSAT score of 5 for each channel"
+  ]
+ ],
+ "public": 300,
+ "rejected": [
+  [
+   "What is the number of orders for each customer region?",
+   "same result as 'Order counts by customer region'"
+  ],
+  [
+   "Number of orders per quarter of order_date and status",
+   "wording ~ 'Number of orders by status'"
+  ],
+  [
+   "Number of orders by year of order_date and status",
+   "wording ~ 'Number of orders by status'"
+  ],
+  [
+   "Average revenue per order by customer segment for completed orders",
+   "wording ~ 'Average order revenue by customer segment'"
+  ],
+  [
+   "Show the total revenue per product category in 2024, highest first",
+   "wording ~ 'Total revenue by product category, highest first'"
+  ],
+  [
+   "Show the average monthly salary per department, highest first",
+   "wording ~ 'Average monthly salary by department, highest first'"
+  ],
+  [
+   "Average hours per shift by employee city",
+   "same result as 'Average hours worked per day by city'"
+  ],
+  [
+   "What is the total invoiced amount for each customer?",
+   "wording ~ 'Total invoiced amount by customer'"
+  ],
+  [
+   "Number of deals by stage, sorted from highest to lowest",
+   "same result as 'Number of deals by stage'"
+  ],
+  [
+   "Show the average resolution hours per priority, highest first",
+   "same result as 'Average resolution hours by priority'"
+  ],
+  [
+   "What is the number of tickets for each month of opened_date?",
+   "wording ~ 'Number of tickets opened per month by opened_date'"
+  ],
+  [
+   "What is the average bounce rate for each page for traffic from google?",
+   "same result as 'Average bounce rate by page'"
+  ],
+  [
+   "Total sessions by source, sorted from highest to lowest",
+   "same result as 'Total sessions by source'"
+  ],
+  [
+   "Average bounce rate by source",
+   "wording ~ 'Average bounce rate by page'"
+  ],
+  [
+   "Average bounce rate by source for the /pricing page",
+   "wording ~ 'Average bounce rate by page'"
+  ],
+  [
+   "Rank customer regions by total revenue",
+   "same result as 'Total revenue by customer region, highest first'"
+  ],
+  [
+   "Month-over-month change in ticket count by opened_date",
+   "same result as 'Number of tickets opened per month by opened_date'"
+  ],
+  [
+   "Running total of sessions by week of visit_date",
+   "same result as 'Weekly total sessions by visit_date using date_trunc'"
+  ]
+ ]
+}

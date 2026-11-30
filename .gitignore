@@ -11,3 +11,10 @@ data/*
 
 # Local settings and secrets
 .env
+
+# eval/run_ft.sh outputs and the downloaded public dataset
+eval/results/
+eval/adapters/
+eval/epoch*/
+eval/probe/
+eval/public_data/
