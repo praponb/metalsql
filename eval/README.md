@@ -1,0 +1,80 @@
+# Model evaluation and LoRA fine-tuning
+
+Tools for comparing local models on MetalSQL's own agent loop, and for LoRA fine-tuning a model on
+DuckDB text-to-SQL pairs. Everything runs through the real `SQLAgent` (`agent/orchestrator.py`) and
+`MLXInferenceEngine`, so retries, the SQL guard and the prompts are the same as in the app.
+
+Run every command from the repo root with the app's `.venv`. The data folders from
+`scripts/make_sample_data.py` and `scripts/make_test_data.py` must exist.
+
+## Test set: 43 questions
+
+- **33 example questions** from `examples.py`. These were worded and checked against Qwen3-4B, so they
+  favour it. `grade.py` compares each answer's values with the checked Qwen3-4B answers in
+  `qwen3_4b.json`. It flags differences for a hand check, because some differences are still correct
+  (for example, year and month in separate columns).
+- **10 harder, untuned questions** in `hard_questions.py`, each with hand-written reference SQL. These
+  are graded automatically by value, ignoring column names and order.
+
+```bash
+# one model, every question; peak memory and timing included
+HF_HUB_OFFLINE=1 METALSQL_MODEL_ID=mlx-community/Qwen3-4B-Instruct-2507-4bit METALSQL_MLX_MEMORY_LIMIT_GB=6 \
+  .venv/bin/python eval/compare_models.py /tmp/qwen3_4b.json
+.venv/bin/python eval/grade.py /tmp/qwen3_4b.json eval/results_m2/*.json
+```
+
+`METALSQL_ADAPTER=<dir>` loads a LoRA adapter on top of the model. `METALSQL_EVAL_LIMIT=<n>` runs only
+the first n questions (for a quick pipeline check).
+
+## Results on the M2 MacBook Air (16 GB), 2026-11-30
+
+One greedy run of each model, Qwen3-4B's settings from `.env`, and an 8 GB MLX limit for the 9B models.
+The results JSONs hold every question's SQL, attempt count, time and result.
+
+| Model | Examples (33) | Hard (10) | Total | Avg time per question | Peak MLX memory |
+| --- | --- | --- | --- | --- | --- |
+| Qwen3-4B-Instruct-2507 4-bit (current) | 33 | 6 | 39/43 | 5.0 s | 2.8 GB |
+| Qwen3.5-9B 4-bit (`mlx-community`) | 31 | 8 | 39/43 | 7.8 s | 5.6 GB |
+| Qwen3.8-9B distill 4-bit (`keXjos`, community) | 31* | 6 | 37/43 | 8.1 s | 5.6 GB |
+
+\* `grade.py` flags 3 Qwen3.8 examples as different from Qwen3-4B. A hand check found that one of them
+(tickets per month, with year and month in separate columns) is correct.
+
+Neither 9B model is clearly better than Qwen3-4B. The 9B models tend to pick the wrong time period
+(daily instead of monthly or yearly), which gives a plausible but wrong answer. All three models fail the
+running-total question. Qwen3-4B stays the app's model.
+
+## LoRA fine-tuning of Qwen3.8-9B: `run_ft.sh`
+
+```bash
+zsh eval/run_ft.sh 2>&1 | tee ft.log
+```
+
+1. Downloads `keXjos/Qwen3.8-9B-mlx-4Bit` if it isn't in the Hugging Face cache (about 5 GB).
+2. Finds the largest number of LoRA layers (8, 4, 2, 1) that fits in memory, using the 5 longest
+   training examples in `probe_data/`.
+3. Trains 3 epochs (batch 1, learning rate 1e-4, `--mask-prompt`, `--grad-checkpoint`), saving an
+   adapter after each epoch.
+4. Runs the 43-question test on epoch 0 (no adapter) and epochs 1-3, with SQL generation capped at 512
+   tokens, then writes `results/grade.txt`.
+
+Outputs (`results/`, `adapters/`, `epoch1-3/`) are written next to the script and are git-ignored.
+
+**Memory:** Qwen3.5/3.8 use gated-delta "linear attention" layers. In training mode `mlx-lm` 0.32 runs
+those layers in a token-by-token loop that stores a 32×128×128 float32 state for every token. A 16 GB Mac
+can only train LoRA on the last layer (a full-attention layer); 2 layers already run out of GPU memory at
+batch 1 and 512 tokens. Use the 32 GB Mac mini, preferably when no other training job is running.
+
+### Training data: `ft_data/` (458 train, 41 validation), built by `build_train.py`
+
+- **199 own pairs** on this app's datasets: template pairs (measures × dimensions × filters, including
+  time × category) plus about 45 hand-written ones (running totals, rates, anti-joins, top-N per group,
+  month-over-month, HAVING, salary bands). Each SQL was run through the app's guarded executor.
+- **Leakage guard:** a pair is rejected if its result equals the answer to any of the 43 test questions,
+  or if its wording overlaps a test question by 60% or more (18 were rejected). By design there is
+  nothing on deals by close month, win rate on deals, daily web traffic by source, or budget share.
+- **300 public pairs** from [b-mc2/sql-create-context](https://huggingface.co/datasets/b-mc2/sql-create-context)
+  (CC BY 4.0), kept only if DuckDB accepts the SQL against the given `CREATE TABLE` statements.
+
+To rebuild, download `sql_create_context_v4.json` into `eval/public_data/` (git-ignored) and run
+`.venv/bin/python -I eval/build_train.py eval/ft_data`.
