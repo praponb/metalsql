@@ -55,13 +55,13 @@ git branch -f main origin/main       # optional: the local 'main' branch is stal
   ```bash
   sudo launchctl kickstart -k system/com.praponb.metalsql
   ```
-- **Try changes on a dev instance first.** Use port 8504; 8501 is Finetuning-LLM, 8502 is sql2pyspark
+- **Try changes on a dev instance first.** Use port 8504; 8501 and 8502 are used by other apps
   and 8503 is the live MetalSQL. It loads its own copy of the model, about 3 GB more memory.
   ```bash
   cd ~/GitHub/metalsql && METALSQL_PORT=8504 zsh scripts/serve.sh   # http://127.0.0.1:8504, Ctrl-C to stop
   ```
-- **Cloudflare:** always pass `--config ~/.cloudflared/metalsql-config.yml`. The default config is the
-  batch2stream tunnel.
+- **Cloudflare:** always pass `--config ~/.cloudflared/metalsql-config.yml`. The default config belongs to a
+  different tunnel.
 
 ## 4. Run the Qwen3.8-9B fine-tune (about 2 hours)
 
@@ -69,7 +69,7 @@ What it does: downloads `keXjos/Qwen3.8-9B-mlx-4Bit` (about 5 GB) and finds how 
 (8, 4, 2 or 1). Then it trains 3 epochs × 458 steps and tests epoch 0 (no training) and epochs 1–3 on
 the 43 questions. Details are in `eval/README.md`.
 
-**4a. Wait until the mini is free.** On 2026-11-30 the Batch-to-Streaming-Converter training job was
+**4a. Wait until the mini is free.** On 2026-11-30 another project's training job was
 using about 10 GB. With it running, fewer layers fit.
 
 ```bash
@@ -118,19 +118,19 @@ rm -rf ~/GitHub/metalsql                                                # 946 MB
 rm -rf ~/.cache/huggingface/hub/models--keXjos--Qwen3.8-9B-mlx-4Bit     # 4.7 GB
 rm -rf ~/.cache/huggingface/hub/models--mlx-community--Qwen3.5-9B-MLX-4bit   # 5.6 GB
 rm -rf ~/.cache/huggingface/hub/models--mlx-community--Qwen3-4B-Instruct-2507-4bit   # 2.1 GB, skip if another M2 project uses it
-rm -f  ~/.cloudflared/metalsql-config.yml ~/.cloudflared/b4d95eeb-c932-43a1-9274-2c545322c296.json
+rm -f  "$(awk '/^credentials-file:/ {print $2}' ~/.cloudflared/metalsql-config.yml)" ~/.cloudflared/metalsql-config.yml   # tunnel credentials + config
 rm -rf ~/Library/Logs/metalsql
 rm -rf ~/.claude/projects/-Users-praponb-GitHub-metalsql               # Claude memory, already copied to the mini
 ```
 
-The mini has its own tunnel credentials file (`~/.cloudflared/b4d95eeb-….json`, checked on
+The mini has its own tunnel credentials file (`~/.cloudflared/<tunnel-id>.json`, checked on
 2026-11-30), so removing the M2's copy is safe.
 
 **Do not** do any of these. The mini uses all of them:
 
 - `cloudflared tunnel delete metalsql`
 - Change the `metalsql.praponb.com` DNS record or the Cloudflare Access application.
-- Edit or delete `~/.cloudflared/config.yml` on either Mac. It is the batch2stream tunnel.
+- Edit or delete `~/.cloudflared/config.yml` on either Mac. It belongs to a different tunnel.
 
 ## Reference: where things live on the mini
 
