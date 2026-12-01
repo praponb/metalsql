@@ -1,4 +1,4 @@
-"""Grade the 'hard' rows of each result JSON against the reference SQL. Usage: grade.py a.json b.json ..."""
+"""Grade the hard and held-out rows of each result JSON against the reference SQL. Usage: grade.py a.json b.json ..."""
 
 from __future__ import annotations
 
@@ -15,6 +15,7 @@ import polars as pl  # noqa: E402
 
 from engine.db import DuckDBEngine  # noqa: E402
 from hard_questions import HARD  # noqa: E402
+from heldout_questions import HELDOUT  # noqa: E402
 
 
 def norm(v, scale=1.0):
@@ -42,7 +43,7 @@ def grade(h, csv: str | None) -> tuple[bool, str]:
             want = Counter(v for v in col_sets(db._con.sql(alt).pl())[0] if v is not None)
             if want in got:
                 return True, "match"
-        return False, "no column equals the monthly changes"
+        return False, "no column equals any accepted answer"
     ref = db._con.sql(h["ref"]).pl()
     if h["check"] == "top":
         want = str(ref[0, 0])
@@ -61,19 +62,22 @@ def grade(h, csv: str | None) -> tuple[bool, str]:
 
 
 def main(paths: list[str]) -> None:
-    by_q = {h["q"]: h for h in HARD}
+    by_q = {h["q"]: h for h in HARD + HELDOUT}
     for p in paths:
         data = json.loads(Path(p).read_text())
         print(f"\n### {data['model']}")
-        score = n_hard = 0
-        for r in data["rows"]:
-            if r["kind"] != "hard":
+        for kind in ("hard", "heldout"):
+            rows = [r for r in data["rows"] if r["kind"] == kind]
+            if not rows:
                 continue
-            ok, why = grade(by_q[r["question"]], r["full"])
-            score += ok
-            n_hard += 1
-            print(f"  [{'PASS' if ok else 'fail'}] {r['question']}  -- {why}")
-        print(f"  hard score: {score}/{n_hard}")
+            score = 0
+            for r in rows:
+                ok, why = grade(by_q[r["question"]], r["full"])
+                score += ok
+                print(f"  [{'PASS' if ok else 'fail'}] {r['question']}  -- {why}")
+            print(f"  {kind} score: {score}/{len(rows)}")
+        attempts = [int(r["attempts"]) for r in data["rows"]]
+        print(f"  average attempts per question: {sum(attempts) / len(attempts):.2f}")
         ref4b = Path(__file__).parent / "qwen3_4b.json"
         if ref4b.exists():
             base = {r["question"]: r for r in json.loads(ref4b.read_text())["rows"]}

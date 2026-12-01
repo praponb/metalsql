@@ -1,0 +1,46 @@
+
+### mlx-community/Qwen3-4B-Instruct-2507-4bit
+  [fail] Daily sessions trend by source  -- rows 5 vs ref 828
+  [PASS] Order counts by customer region  -- match
+  [fail] Win rate by owner, counting only closed deals  -- ref columns ["avg(CASE  WHEN ((stage = 'Closed Won')) THEN (1.0) ELSE 0.0 END)"] not matched
+  [PASS] Month-over-month change in completed revenue during 2025  -- match
+  [PASS] Average number of days between invoice issue date and payment date, per customer  -- match
+  [fail] Which customers placed orders in 2024 but none in 2025?  -- rows 500 vs ref 0
+  [PASS] Percentage of tickets resolved in under 24 hours for each priority  -- match
+  [PASS] Which department spends the largest share of its annual budget on salaries?  -- want top='Support', got first row ('Support',)
+  [fail] Running total of Closed Won deal amount by close month  -- no result
+  [PASS] Revenue lost to cancelled and returned orders by product category  -- match
+  hard score: 6/10
+  [PASS] Weekly order count in the first quarter of 2025  -- match
+  [fail] Yearly completed revenue for each product category  -- rows 5 vs ref 10
+  [PASS] Daily ticket count trend by channel  -- match
+  [fail] Monthly total hours worked by department  -- rows 5 vs ref 30
+  [PASS] Quarterly invoiced amount  -- match
+  [fail] Number of deals closing in each month of 2026  -- no result
+  [fail] Weekly average bounce rate for the /pricing page  -- rows 1 vs ref 27
+  [PASS] Cumulative number of completed orders by month in 2025  -- match
+  [PASS] Month-over-month change in average hours per shift  -- match
+  [fail] Cancellation rate by customer region  -- ref columns ["avg(CASE  WHEN ((o.status = 'cancelled')) THEN (1.0) ELSE 0.0 END)"] not matched
+  [fail] For each industry, what share of closed deals were won?  -- ref columns ["avg(CASE  WHEN ((d.stage = 'Closed Won')) THEN (1.0) ELSE 0.0 END)"] not matched
+  [PASS] Percentage of high-priority tickets resolved within 8 hours, by channel  -- match (x100)
+  [PASS] What fraction of each city's employees were hired in 2024 or later?  -- match
+  [PASS] Percentage of payments that arrived after the invoice due date, by customer  -- match (x100)
+  [PASS] Each customer segment's share of total completed revenue  -- match (x100)
+  [fail] Bounce rate weighted by sessions for each source  -- ref columns ['(sum((bounce_rate * sessions)) / sum(sessions))'] not matched
+  [PASS] Accounts that have no Closed Won deals  -- match
+  [PASS] Customers who ordered in the first quarter of 2025 but not in the second quarter  -- match
+  [fail] Customers who have never returned an order  -- no column equals any accepted answer
+  [fail] Accounts that have lost deals but never won one  -- no column equals any accepted answer
+  [PASS] Employees who never worked a shift longer than 10 hours  -- match
+  [PASS] Invoices that have been partly paid but not in full  -- match
+  [fail] Average number of days from signup to first order, by customer region  -- ref columns ["avg(date_diff('day', c.signup_date, f.first_order))"] not matched
+  [PASS] Average days late per customer, for payments made after the due date  -- match
+  [PASS] Number of deals per stage with a close date in the first quarter of 2026  -- match
+  [fail] Total deal amount by close year and owner  -- no result
+  [PASS] How many employees were hired in each quarter of 2024?  -- match
+  [PASS] Total sessions on weekends versus weekdays for each source  -- match
+  [fail] Open deals (not yet won or lost) with a close date before 2026-03-01  -- no column equals any accepted answer
+  [fail] Average resolution hours for tickets opened on Mondays, by priority  -- ref columns ['avg(resolution_hours)'] not matched
+  heldout score: 17/30
+  average attempts per question: 1.21
+  examples matching the checked answers: 33/33
