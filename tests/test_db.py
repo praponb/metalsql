@@ -56,6 +56,49 @@ def test_schema_context_caps_tables(tmp_path, monkeypatch):
     assert "Only the first 2 tables" in ctx
 
 
+def test_schema_context_lists_category_values(tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "MAX_CATEGORY_VALUES", 3)
+    pl.DataFrame(
+        {
+            "stage": ["Prospecting", "Closed Won", "Closed Lost", "Closed Won", "Prospecting"],
+            "name": ["a", "b", "c", "d", "e"],  # 5 distinct values > limit of 3
+            "note": ["x" * 50] * 5,  # too long to be a category
+        }
+    ).write_parquet(tmp_path / "deals.parquet")
+    db = DuckDBEngine(str(tmp_path))
+    ctx = db.get_schema_context()
+    assert "-- Values of stage: 'Closed Lost', 'Closed Won', 'Prospecting'" in ctx
+    assert "Values of name" not in ctx and "Values of note" not in ctx
+    assert db.get_schema_context() == ctx  # cached values give the same context
+
+
+def test_category_values_can_be_turned_off(lake, monkeypatch):
+    monkeypatch.setattr(config, "MAX_CATEGORY_VALUES", 0)
+    assert "-- Values of" not in DuckDBEngine(str(lake)).get_schema_context()
+
+
+def test_schema_context_notes_dates_stored_as_text(tmp_path):
+    con = sqlite3.connect(tmp_path / "crm.sqlite")
+    con.execute("CREATE TABLE deals (id INTEGER, close_date TEXT, updated_at TEXT, code TEXT)")
+    con.executemany(
+        "INSERT INTO deals VALUES (?, ?, ?, ?)",
+        [(i, f"2026-0{i}-15", f"2026-0{i}-15 10:3{i}:00", f"{2020 + i}") for i in range(1, 6)],
+    )
+    con.commit()
+    con.close()
+    ctx = DuckDBEngine(str(tmp_path)).get_schema_context()
+    assert '-- close_date holds dates as text: use CAST("close_date" AS DATE)' in ctx
+    assert '-- updated_at holds timestamps as text: use CAST("updated_at" AS TIMESTAMP)' in ctx
+    assert "code holds" not in ctx  # years alone are not dates
+    assert "Values of close_date" not in ctx  # a date column gets the hint, not a value list
+
+
+def test_text_date_hint_can_be_turned_off(tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "TEXT_DATE_HINT", False)
+    pl.DataFrame({"d": ["2026-01-01", "2026-02-01"]}).write_parquet(tmp_path / "t.parquet")
+    assert "as text" not in DuckDBEngine(str(tmp_path)).get_schema_context()
+
+
 def test_rejects_mutation(lake):
     db = DuckDBEngine(str(lake))
     ok, df, err = db.execute_query("DROP VIEW sales")

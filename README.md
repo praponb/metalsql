@@ -9,16 +9,20 @@ Nothing leaves the machine. Once the model is downloaded, the app runs fully off
 ```
 Question ─▶ app.py (Streamlit)
               └─▶ agent/orchestrator.py  SQLAgent.run()
-                    1. engine/db.py        get_schema_context()   DDL + 3 sample rows, ≤25 tables
+                    1. engine/db.py        get_schema_context()   DDL + 3 sample rows + text-column notes, ≤25 tables
                     2. agent/prompts.py    system + user prompt
                     3. engine/llm_mlx.py   generate_sql()         strips <think>, extracts SQL from fences
                     4. engine/sql_guard.py validate_read_only()   single SELECT/WITH, keyword blacklist
                     5. engine/db.py        execute_query()        30 s timeout, 6 GB cap, row cap
-                         ├─ ok    → Polars DataFrame → chart + executive summary
+                         ├─ ok    → time-breakdown check → Polars DataFrame → chart + executive summary
                          └─ error → remediation prompt (SQL + DuckDB error) → retry (max 3)
 ```
 
 Retries sample at rising temperature (0.4, then 0.6, and so on), because greedy decoding returns the same SQL every time. Small models often copy the "Previous SQL" verbatim instead of fixing it. When a retry repeats a query that already failed, the agent re-asks the original question with only the list of earlier errors and leaves out the failed SQL. It tries this up to `MAX_DUPLICATE_RESAMPLES` times before spending the attempt.
+
+The schema lists every value of each short text column with at most `MAX_CATEGORY_VALUES` (12) distinct values, for example `-- Values of stage: 'Closed Lost', 'Closed Won', ...`. Sample rows rarely show them all, and a model can't guess literals like `'Closed Won'`. Text columns that hold dates (common in SQLite and CSV files) get a note such as `-- close_date holds dates as text: use CAST("close_date" AS DATE) ...` (`TEXT_DATE_HINT`), because the model otherwise calls `parse_date` or `str_to_date`, which DuckDB doesn't have. Both are read from the first `CATEGORY_SCAN_ROWS` rows of each table, once per data source.
+
+Small models often drop the time dimension and return totals only, for example for "Daily sessions trend by source". When a question asks for a breakdown ("daily", "monthly", "by close year", "in each quarter", "month-over-month") but no result column is a date or is named after that period, the agent retries with a hint (`CHECK_TIME_GRAIN`). A measure alias such as `yearly_revenue` doesn't count as a period column, and "monthly salary" doesn't count as a breakdown when the data has a `monthly_salary` column. If no retry adds the breakdown, the agent returns the first result rather than failing.
 
 | File | Role |
 |---|---|

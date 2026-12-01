@@ -58,6 +58,8 @@ class DuckDBEngine:
     def __init__(self, db_path: str = ":memory:"):
         self.db_path = db_path
         self.last_result_truncated = False
+        # (schema, table) -> notes on its text columns; scanning is costly, so it's done once per table.
+        self._value_cache: dict[tuple[str, str], list[str]] = {}
 
         path = Path(db_path).expanduser() if db_path != ":memory:" else None
         if path is not None and path.is_file() and path.suffix.lower() in DUCKDB_SUFFIXES:
@@ -79,6 +81,7 @@ class DuckDBEngine:
         path = Path(path).expanduser().resolve()
         if not path.exists():
             raise FileNotFoundError(f"Data source not found: {path}")
+        self._value_cache.clear()
         if path.is_dir():
             return self._load_directory(path)
         return self.register_file(path)
@@ -86,6 +89,7 @@ class DuckDBEngine:
     def register_file(self, path: str | Path, table_name: str | None = None) -> list[str]:
         """Expose a Parquet/CSV file as a view, or copy a SQLite file's tables. Returns table names."""
         path = Path(path).expanduser().resolve()
+        self._value_cache.clear()
         suffix = path.suffix.lower()
         name = table_name or self._unique_name(_table_name_from(path))
 
@@ -169,6 +173,13 @@ class DuckDBEngine:
     def _qualified(schema: str, table: str) -> str:
         return _quote_ident(table) if schema == "main" else f"{_quote_ident(schema)}.{_quote_ident(table)}"
 
+    def column_names(self) -> tuple[str, ...]:
+        """Names of every column in every user table."""
+        rows = self._con.execute(
+            f"SELECT DISTINCT column_name FROM information_schema.columns WHERE table_schema NOT IN {_SYSTEM_SCHEMAS!r}"
+        ).fetchall()
+        return tuple(r[0] for r in rows)
+
     def get_schema_context(self) -> str:
         """Returns formatted schema + column types + sample values for all tables."""
         blocks: list[str] = []
@@ -208,7 +219,66 @@ class DuckDBEngine:
 
         header = " | ".join(c for c, _ in columns)
         sample_lines = [f"-- {header}"] + [f"-- {' | '.join(self._fmt_value(v) for v in row)}" for row in rows]
-        return f"{ddl}\n-- Sample rows:\n" + "\n".join(sample_lines)
+        value_lines = self._text_column_notes(schema, table, columns)
+        return f"{ddl}\n-- Sample rows:\n" + "\n".join(sample_lines + value_lines)
+
+    def _text_column_notes(self, schema: str, table: str, columns: list[tuple[str, str]]) -> list[str]:
+        """Schema notes on text columns that a small model can't infer from 3 sample rows.
+
+        - Every value of a short text column with few distinct values, e.g. a deal stage: the model
+          can't guess literals like 'Closed Won'.
+        - Text columns that hold dates (common in SQLite and CSV): the model otherwise reaches for
+          parse_date / str_to_date, which DuckDB doesn't have.
+
+        Only the first ``CATEGORY_SCAN_ROWS`` rows are scanned, to bound the cost on large files.
+        """
+        limit = config.MAX_CATEGORY_VALUES
+        text_cols = [c for c, t in columns if t.upper() == "VARCHAR"]
+        if not text_cols or (limit <= 0 and not config.TEXT_DATE_HINT):
+            return []
+        key = (schema, table)
+        if key in self._value_cache:
+            return self._value_cache[key]
+
+        source = (
+            f"(SELECT {', '.join(_quote_ident(c) for c in text_cols)} "
+            f"FROM {self._qualified(schema, table)} LIMIT {int(config.CATEGORY_SCAN_ROWS)})"
+        )
+        stats = []
+        for c in text_cols:
+            q = _quote_ident(c)
+            stats += [f"approx_count_distinct({q})", f"count({q})", f"count(CASE WHEN length({q}) <= 10 THEN TRY_CAST({q} AS DATE) END)", f"count(TRY_CAST({q} AS TIMESTAMP))"]
+        lines: list[str] = []
+        try:
+            row = self._con.execute(f"SELECT {', '.join(stats)} FROM {source}").fetchone() or ()
+            for i, col in enumerate(text_cols):
+                estimate, non_null, as_date, as_timestamp = row[4 * i : 4 * i + 4]
+                if config.TEXT_DATE_HINT and non_null and as_timestamp == non_null:
+                    kind = "DATE" if as_date == non_null else "TIMESTAMP"
+                    q = _quote_ident(col)
+                    lines.append(
+                        f"-- {col} holds {kind.lower()}s as text: use CAST({q} AS {kind}) before date functions "
+                        f"(DuckDB has no parse_date, str_to_date or to_date)"
+                    )
+                    continue
+                # approx_count_distinct can be off by a few percent, so allow some slack before the exact count.
+                if limit <= 0 or not estimate or estimate > limit * 2:
+                    continue
+                values = [
+                    v
+                    for (v,) in self._con.execute(
+                        f"SELECT DISTINCT {_quote_ident(col)} FROM {source} "
+                        f"WHERE {_quote_ident(col)} IS NOT NULL ORDER BY 1 LIMIT {limit + 1}"
+                    ).fetchall()
+                ]
+                if not values or len(values) > limit or any(len(v) > config.SAMPLE_VALUE_MAX_CHARS for v in values):
+                    continue
+                lines.append(f"-- Values of {col}: {', '.join(_quote_literal(v) for v in values)}")
+        except duckdb.Error as exc:
+            logger.warning("Could not describe text columns of %s.%s: %s", schema, table, exc)
+            return []
+        self._value_cache[key] = lines
+        return lines
 
     @staticmethod
     def _fmt_value(value: object) -> str:

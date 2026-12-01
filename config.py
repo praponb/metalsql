@@ -51,6 +51,12 @@ MAX_RESULT_ROWS = _env_int("MAX_RESULT_ROWS", 100_000)
 MAX_SCHEMA_TABLES = _env_int("MAX_SCHEMA_TABLES", 25)
 SAMPLE_ROWS = _env_int("SAMPLE_ROWS", 3)
 SAMPLE_VALUE_MAX_CHARS = _env_int("SAMPLE_VALUE_MAX_CHARS", 40)
+# Text columns with at most this many distinct values get all their values listed (0 turns it off).
+MAX_CATEGORY_VALUES = _env_int("MAX_CATEGORY_VALUES", 12)
+# Note text columns that hold dates, with the CAST to use (DuckDB has no parse_date/str_to_date).
+TEXT_DATE_HINT = _env_bool("TEXT_DATE_HINT", True)
+# Rows scanned per table to find category values and text dates.
+CATEGORY_SCAN_ROWS = _env_int("CATEGORY_SCAN_ROWS", 200_000)
 # Hard cap on the schema block so prompt + generation stays inside the 8K context.
 MAX_SCHEMA_CHARS = _env_int("MAX_SCHEMA_CHARS", 18_000)
 
@@ -61,6 +67,8 @@ RETRY_TEMPERATURE = _env_float("RETRY_TEMPERATURE", 0.4)
 RETRY_TEMPERATURE_STEP = _env_float("RETRY_TEMPERATURE_STEP", 0.2)
 # Extra samples per retry when the model repeats SQL that already failed.
 MAX_DUPLICATE_RESAMPLES = _env_int("MAX_DUPLICATE_RESAMPLES", 2)
+# Retry when a question asks for a time breakdown ("monthly", "by year") but the result has no such column.
+CHECK_TIME_GRAIN = _env_bool("CHECK_TIME_GRAIN", True)
 ENABLE_SUMMARY = _env_bool("ENABLE_SUMMARY", True)
 SUMMARY_PREVIEW_ROWS = _env_int("SUMMARY_PREVIEW_ROWS", 20)
 
