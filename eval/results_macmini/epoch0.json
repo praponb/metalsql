@@ -1,0 +1,767 @@
+{
+ "model": "keXjos/Qwen3.8-9B-mlx-4Bit",
+ "load_seconds": 1.3,
+ "peak_mlx_gb": 5.58,
+ "rows": [
+  {
+   "question": "Monthly completed revenue in 2025 by order_date",
+   "kind": "example",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 4.3,
+   "sql": "SELECT\n    DATE_TRUNC('month', o.order_date) AS month,\n    SUM(o.revenue) AS monthly_completed_revenue\nFROM\n    orders AS o\nWHERE\n    o.status = 'completed'\n    AND o.order_date >= '2025-01-01'\n    AND o.order_date <= '2025-12-31'\nGROUP BY\n    DATE_TRUNC('month', o.order_date)\nORDER BY\n    month",
+   "error": null,
+   "n_rows": 11,
+   "columns": [
+    "month",
+    "monthly_completed_revenue"
+   ],
+   "csv": "month,monthly_completed_revenue\n2025-01-01T00:00:00.000000,792769.0100000012\n2025-02-01T00:00:00.000000,680867.5300000003\n2025-03-01T00:00:00.000000,762949.7500000005\n2025-04-01T00:00:00.000000,802672.46\n2025-05-01T00:00:00.000000,744458.5199999998\n2025-06-01T00:00:00.000000,686537.13\n2025-07-01T00:00:00.000000,770269.2600000001\n2025-08-01T00:00:00.000000,893092.9999999994\n2025-09-01T00:00:00.000000,679035.78\n2025-10-01T00:00:00.000000,803081.3500000002\n2025-11-01T00:00:00.000000,35883.92\n",
+   "full": "month,monthly_completed_revenue\n2025-01-01T00:00:00.000000,792769.0100000012\n2025-02-01T00:00:00.000000,680867.5300000003\n2025-03-01T00:00:00.000000,762949.7500000005\n2025-04-01T00:00:00.000000,802672.46\n2025-05-01T00:00:00.000000,744458.5199999998\n2025-06-01T00:00:00.000000,686537.13\n2025-07-01T00:00:00.000000,770269.2600000001\n2025-08-01T00:00:00.000000,893092.9999999994\n2025-09-01T00:00:00.000000,679035.78\n2025-10-01T00:00:00.000000,803081.3500000002\n2025-11-01T00:00:00.000000,35883.92\n"
+  },
+  {
+   "question": "Number of orders by status",
+   "kind": "example",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.2,
+   "sql": "SELECT status, COUNT(*) AS order_count\nFROM orders\nGROUP BY status",
+   "error": null,
+   "n_rows": 3,
+   "columns": [
+    "status",
+    "order_count"
+   ],
+   "csv": "status,order_count\ncompleted,18015\nreturned,1186\ncancelled,799\n",
+   "full": "status,order_count\ncompleted,18015\nreturned,1186\ncancelled,799\n"
+  },
+  {
+   "question": "Total revenue by customer region, highest first",
+   "kind": "example",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 2.4,
+   "sql": "SELECT \n    c.region,\n    SUM(o.revenue) AS total_revenue\nFROM \n    customers c\nJOIN \n    orders o ON c.customer_id = o.customer_id\nGROUP BY \n    c.region\nORDER BY \n    total_revenue DESC",
+   "error": null,
+   "n_rows": 4,
+   "columns": [
+    "region",
+    "total_revenue"
+   ],
+   "csv": "region,total_revenue\nNorth America,5248680.029999986\nEurope,4917039.739999972\nLATAM,4464087.699999983\nAPAC,4278520.479999992\n",
+   "full": "region,total_revenue\nNorth America,5248680.029999986\nEurope,4917039.739999972\nLATAM,4464087.699999983\nAPAC,4278520.479999992\n"
+  },
+  {
+   "question": "Top 10 customers by total revenue",
+   "kind": "example",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 3.8,
+   "sql": "SELECT\n    c.customer_id,\n    c.customer_name,\n    c.region,\n    c.segment,\n    SUM(o.revenue) AS total_revenue\nFROM\n    customers AS c\nJOIN\n    orders AS o\n    ON c.customer_id = o.customer_id\nGROUP BY\n    c.customer_id,\n    c.customer_name,\n    c.region,\n    c.segment\nORDER BY\n    total_revenue DESC\nLIMIT 10",
+   "error": null,
+   "n_rows": 10,
+   "columns": [
+    "customer_id",
+    "customer_name",
+    "region",
+    "segment",
+    "total_revenue"
+   ],
+   "csv": "customer_id,customer_name,region,segment,total_revenue\n120,Customer 120,Europe,Consumer,70666.30000000003\n479,Customer 479,LATAM,Consumer,69814.68000000001\n336,Customer 336,North America,SMB,64258.77000000001\n201,Customer 201,APAC,Enterprise,63571.02999999998\n401,Customer 401,LATAM,Consumer,63243.91999999998\n428,Customer 428,LATAM,Enterprise,62767.12000000001\n269,Customer 269,North America,SMB,62303.01000000001\n358,Customer 358,APAC,SMB,62175.18999999998\n487,Customer 487,LATAM,SMB,61285.14000000002\n337,Customer 337,Europe,Consumer,60350.07000000001\n",
+   "full": "customer_id,customer_name,region,segment,total_revenue\n120,Customer 120,Europe,Consumer,70666.30000000003\n479,Customer 479,LATAM,Consumer,69814.68000000001\n336,Customer 336,North America,SMB,64258.77000000001\n201,Customer 201,APAC,Enterprise,63571.02999999998\n401,Customer 401,LATAM,Consumer,63243.91999999998\n428,Customer 428,LATAM,Enterprise,62767.12000000001\n269,Customer 269,North America,SMB,62303.01000000001\n358,Customer 358,APAC,SMB,62175.18999999998\n487,Customer 487,LATAM,SMB,61285.14000000002\n337,Customer 337,Europe,Consumer,60350.07000000001\n"
+  },
+  {
+   "question": "Average order revenue by customer segment",
+   "kind": "example",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 2.2,
+   "sql": "SELECT \n    c.segment,\n    AVG(o.revenue) AS average_order_revenue\nFROM \n    orders o\nJOIN \n    customers c ON o.customer_id = c.customer_id\nGROUP BY \n    c.segment",
+   "error": null,
+   "n_rows": 3,
+   "columns": [
+    "segment",
+    "average_order_revenue"
+   ],
+   "csv": "segment,average_order_revenue\nEnterprise,947.6289662100424\nConsumer,944.2719306574566\nSMB,944.8673316609419\n",
+   "full": "segment,average_order_revenue\nEnterprise,947.6289662100424\nConsumer,944.2719306574566\nSMB,944.8673316609419\n"
+  },
+  {
+   "question": "Total revenue by product category, highest first",
+   "kind": "example",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 2.4,
+   "sql": "SELECT \n    p.category,\n    SUM(o.revenue) AS total_revenue\nFROM \n    orders o\nJOIN \n    products p ON o.product_id = p.product_id\nGROUP BY \n    p.category\nORDER BY \n    total_revenue DESC",
+   "error": null,
+   "n_rows": 5,
+   "columns": [
+    "category",
+    "total_revenue"
+   ],
+   "csv": "category,total_revenue\nLaptops,11112347.100000056\nPhones,4310215.799999972\nMonitors,2264028.4499999955\nAudio,965462.3400000116\nAccessories,256274.2600000008\n",
+   "full": "category,total_revenue\nLaptops,11112347.100000056\nPhones,4310215.799999972\nMonitors,2264028.4499999955\nAudio,965462.3400000116\nAccessories,256274.2600000008\n"
+  },
+  {
+   "question": "Monthly revenue by product category using order_date",
+   "kind": "example",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 3.6,
+   "sql": "SELECT\n    p.category,\n    DATE_TRUNC('month', o.order_date) AS month,\n    SUM(o.revenue) AS total_revenue\nFROM\n    orders AS o\nJOIN\n    products AS p\n    ON o.product_id = p.product_id\nGROUP BY\n    p.category,\n    DATE_TRUNC('month', o.order_date)\nORDER BY\n    month,\n    p.category",
+   "error": null,
+   "n_rows": 115,
+   "columns": [
+    "category",
+    "month",
+    "total_revenue"
+   ],
+   "csv": "category,month,total_revenue\nAccessories,2024-01-01T00:00:00.000000,11950.210000000003\nAudio,2024-01-01T00:00:00.000000,43107.21999999995\nLaptops,2024-01-01T00:00:00.000000,573552.3299999998\nMonitors,2024-01-01T00:00:00.000000,109956.41\nPhones,2024-01-01T00:00:00.000000,230578.88999999998\nAccessories,2024-02-01T00:00:00.000000,8878.470000000003\nAudio,2024-02-01T00:00:00.000000,37379.76999999999\nLaptops,2024-02-01T00:00:00.000000,472006.54000000004\nMonitors,2024-02-01T00:00:00.000000,100093.97999999995\nPhones,2024-02-01T00:00:00.000000,181750.96999999997\nAccessories,2024-03-01T00:00:00.000000,11939.140000000003\nAudio,2024-03-01T00:00:00.000000,45448.85\nLaptops,2024-03-01T00:00:00.000000,513595.28000000026\nMonitors,2024-03-01T00:00:00.000000,92768.28999999998\nPhones,2024-03-01T00:00:00.000000,231464.01\nAccessories,2024-04-01T00:00:00.000000,10837.300000000005\nAudio,2024-04-01T00:00:00.000000,40038.27999999996\nLaptops,2024-04-01T00:00:00.000000,533628.1400000002\nMonitors,2024-04-01T00:00:00.000000,93895.57\nPhones,2024-04-01T00:00:00.000000,166405.4\nAccessories,2024-05-01T00:00:00.000000,11469.630000000003\nAudio,2024-05-01T00:00:00.000000,46421.119999999966\nLaptops,2024-05-01T00:00:00.000000,502153.30999999994\nMonitors,2024-05-01T00:00:00.000000,111806.69000000003\nPhones,2024-05-01T00:00:00.000000,221127.11000000004\nAccessories,2024-06-01T00:00:00.000000,13285.300000000003\nAudio,2024-06-01T00:00:00.000000,47719.95999999994\nLaptops,2024-06-01T00:00:00.000000,475329.9899999999\nMonitors,2024-06-01T00:00:00.000000,101291.32999999999\nPhones,2024-06-01T00:00:00.000000,215661.17\n",
+   "full": "category,month,total_revenue\nAccessories,2024-01-01T00:00:00.000000,11950.210000000003\nAudio,2024-01-01T00:00:00.000000,43107.21999999995\nLaptops,2024-01-01T00:00:00.000000,573552.3299999998\nMonitors,2024-01-01T00:00:00.000000,109956.41\nPhones,2024-01-01T00:00:00.000000,230578.88999999998\nAccessories,2024-02-01T00:00:00.000000,8878.470000000003\nAudio,2024-02-01T00:00:00.000000,37379.76999999999\nLaptops,2024-02-01T00:00:00.000000,472006.54000000004\nMonitors,2024-02-01T00:00:00.000000,100093.97999999995\nPhones,2024-02-01T00:00:00.000000,181750.96999999997\nAccessories,2024-03-01T00:00:00.000000,11939.140000000003\nAudio,2024-03-01T00:00:00.000000,45448.85\nLaptops,2024-03-01T00:00:00.000000,513595.28000000026\nMonitors,2024-03-01T00:00:00.000000,92768.28999999998\nPhones,2024-03-01T00:00:00.000000,231464.01\nAccessories,2024-04-01T00:00:00.000000,10837.300000000005\nAudio,2024-04-01T00:00:00.000000,40038.27999999996\nLaptops,2024-04-01T00:00:00.000000,533628.1400000002\nMonitors,2024-04-01T00:00:00.000000,93895.57\nPhones,2024-04-01T00:00:00.000000,166405.4\nAccessories,2024-05-01T00:00:00.000000,11469.630000000003\nAudio,2024-05-01T00:00:00.000000,46421.119999999966\nLaptops,2024-05-01T00:00:00.000000,502153.30999999994\nMonitors,2024-05-01T00:00:00.000000,111806.69000000003\nPhones,2024-05-01T00:00:00.000000,221127.11000000004\nAccessories,2024-06-01T00:00:00.000000,13285.300000000003\nAudio,2024-06-01T00:00:00.000000,47719.95999999994\nLaptops,2024-06-01T00:00:00.000000,475329.9899999999\nMonitors,2024-06-01T00:00:00.000000,101291.32999999999\nPhones,2024-06-01T00:00:00.000000,215661.17\nAccessories,2024-07-01T00:00:00.000000,14603.420000000011\nAudio,2024-07-01T00:00:00.000000,40223.31999999996\nLaptops,2024-07-01T00:00:00.000000,547278.52\nMonitors,2024-07-01T00:00:00.000000,98710.70999999996\nPhones,2024-07-01T00:00:00.000000,181965.31999999995\nAccessories,2024-08-01T00:00:00.000000,12593.550000000007\nAudio,2024-08-01T00:00:00.000000,49363.27999999998\nLaptops,2024-08-01T00:00:00.000000,506814.93000000005\nMonitors,2024-08-01T00:00:00.000000,96675.33\nPhones,2024-08-01T00:00:00.000000,234774.46000000014\nAccessories,2024-09-01T00:00:00.000000,11823.550000000003\nAudio,2024-09-01T00:00:00.000000,40151.01999999997\nLaptops,2024-09-01T00:00:00.000000,470133.62000000064\nMonitors,2024-09-01T00:00:00.000000,103674.35999999997\nPhones,2024-09-01T00:00:00.000000,160300.96000000002\nAccessories,2024-10-01T00:00:00.000000,11277.52\nAudio,2024-10-01T00:00:00.000000,52301.45000000002\nLaptops,2024-10-01T00:00:00.000000,526621.2500000003\nMonitors,2024-10-01T00:00:00.000000,108998.93999999989\nPhones,2024-10-01T00:00:00.000000,185344.81000000003\nAccessories,2024-11-01T00:00:00.000000,11527.960000000005\nAudio,2024-11-01T00:00:00.000000,40348.87999999998\nLaptops,2024-11-01T00:00:00.000000,484399.03000000014\nMonitors,2024-11-01T00:00:00.000000,98696.4599999999\nPhones,2024-11-01T00:00:00.000000,192173.64000000004\nAccessories,2024-12-01T00:00:00.000000,12237.83\nAudio,2024-12-01T00:00:00.000000,43946.059999999976\nLaptops,2024-12-01T00:00:00.000000,489506.5100000004\nMonitors,2024-12-01T00:00:00.000000,107541.76999999997\nPhones,2024-12-01T00:00:00.000000,207699.66999999998\nAccessories,2025-01-01T00:00:00.000000,11310.029999999995\nAudio,2025-01-01T00:00:00.000000,46313.929999999964\nLaptops,2025-01-01T00:00:00.000000,515866.7300000001\nMonitors,2025-01-01T00:00:00.000000,109676.75\nPhones,2025-01-01T00:00:00.000000,191007.62000000002\nAccessories,2025-02-01T00:00:00.000000,9799.820000000003\nAudio,2025-02-01T00:00:00.000000,30810.12999999999\nLaptops,2025-02-01T00:00:00.000000,467904.7799999998\nMonitors,2025-02-01T00:00:00.000000,92327.08999999997\nPhones,2025-02-01T00:00:00.000000,170002.70000000007\nAccessories,2025-03-01T00:00:00.000000,12590.42000000001\nAudio,2025-03-01T00:00:00.000000,47408.02999999997\nLaptops,2025-03-01T00:00:00.000000,461893.06\nMonitors,2025-03-01T00:00:00.000000,99593.20000000004\nPhones,2025-03-01T00:00:00.000000,206079.80999999997\nAccessories,2025-04-01T00:00:00.000000,11806.180000000006\nAudio,2025-04-01T00:00:00.000000,43807.26999999997\nLaptops,2025-04-01T00:00:00.000000,566869.62\nMonitors,2025-04-01T00:00:00.000000,108678.51\nPhones,2025-04-01T00:00:00.000000,159547.02999999997\nAccessories,2025-05-01T00:00:00.000000,11286.51000000001\nAudio,2025-05-01T00:00:00.000000,43310.979999999945\nLaptops,2025-05-01T00:00:00.000000,470285.97000000003\nMonitors,2025-05-01T00:00:00.000000,117836.77000000003\nPhones,2025-05-01T00:00:00.000000,186099.01000000007\nAccessories,2025-06-01T00:00:00.000000,12993.460000000003\nAudio,2025-06-01T00:00:00.000000,39323.41999999999\nLaptops,2025-06-01T00:00:00.000000,460593.97\nMonitors,2025-06-01T00:00:00.000000,100096.55000000002\nPhones,2025-06-01T00:00:00.000000,162432.53\nAccessories,2025-07-01T00:00:00.000000,11457.580000000005\nAudio,2025-07-01T00:00:00.000000,42668.269999999975\nLaptops,2025-07-01T00:00:00.000000,506242.64000000036\nMonitors,2025-07-01T00:00:00.000000,99895.75999999998\nPhones,2025-07-01T00:00:00.000000,206134.02000000002\nAccessories,2025-08-01T00:00:00.000000,10352.890000000003\nAudio,2025-08-01T00:00:00.000000,45502.24999999995\nLaptops,2025-08-01T00:00:00.000000,599102.3600000001\nMonitors,2025-08-01T00:00:00.000000,95687.51000000004\nPhones,2025-08-01T00:00:00.000000,235170.34000000008\nAccessories,2025-09-01T00:00:00.000000,11451.609999999995\nAudio,2025-09-01T00:00:00.000000,48775.49999999997\nLaptops,2025-09-01T00:00:00.000000,404500.1600000001\nMonitors,2025-09-01T00:00:00.000000,100867.58999999988\nPhones,2025-09-01T00:00:00.000000,192231.68999999997\nAccessories,2025-10-01T00:00:00.000000,9513.499999999995\nAudio,2025-10-01T00:00:00.000000,46990.90999999997\nLaptops,2025-10-01T00:00:00.000000,546329.9600000003\nMonitors,2025-10-01T00:00:00.000000,112081.10999999991\nPhones,2025-10-01T00:00:00.000000,178624.68000000002\nAccessories,2025-11-01T00:00:00.000000,1288.38\nAudio,2025-11-01T00:00:00.000000,4102.44\nLaptops,2025-11-01T00:00:00.000000,17738.4\nMonitors,2025-11-01T00:00:00.000000,3177.7699999999995\nPhones,2025-11-01T00:00:00.000000,13639.96\n"
+  },
+  {
+   "question": "Number of employees by city",
+   "kind": "example",
+   "source": "data/test/lake",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.4,
+   "sql": "SELECT city, COUNT(*) AS employee_count\nFROM employees\nGROUP BY city\nORDER BY employee_count DESC",
+   "error": null,
+   "n_rows": 4,
+   "columns": [
+    "city",
+    "employee_count"
+   ],
+   "csv": "city,employee_count\nBangkok,36\nTokyo,31\nChiang Mai,27\nSingapore,26\n",
+   "full": "city,employee_count\nBangkok,36\nTokyo,31\nChiang Mai,27\nSingapore,26\n"
+  },
+  {
+   "question": "How many employees were hired each year in Bangkok?",
+   "kind": "example",
+   "source": "data/test/lake",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.9,
+   "sql": "SELECT hire_date::VARCHAR AS hire_year, COUNT(*) AS employee_count\nFROM employees\nWHERE city = 'Bangkok'\nGROUP BY hire_date::VARCHAR\nORDER BY hire_year",
+   "error": null,
+   "n_rows": 35,
+   "columns": [
+    "hire_year",
+    "employee_count"
+   ],
+   "csv": "hire_year,employee_count\n2019-01-28,1\n2019-03-20,1\n2019-04-12,1\n2019-05-29,1\n2019-11-02,1\n2019-12-06,1\n2020-02-10,1\n2020-04-07,1\n2020-06-16,1\n2021-03-27,1\n2021-04-19,1\n2021-07-06,1\n2021-07-16,1\n2021-12-08,1\n2021-12-27,1\n2022-02-01,2\n2022-02-07,1\n2022-02-25,1\n2022-08-05,1\n2022-08-30,1\n2022-11-06,1\n2022-11-28,1\n2023-12-11,1\n2024-01-03,1\n2024-01-20,1\n2024-02-01,1\n2024-03-14,1\n2024-04-14,1\n2024-04-18,1\n2024-04-30,1\n",
+   "full": "hire_year,employee_count\n2019-01-28,1\n2019-03-20,1\n2019-04-12,1\n2019-05-29,1\n2019-11-02,1\n2019-12-06,1\n2020-02-10,1\n2020-04-07,1\n2020-06-16,1\n2021-03-27,1\n2021-04-19,1\n2021-07-06,1\n2021-07-16,1\n2021-12-08,1\n2021-12-27,1\n2022-02-01,2\n2022-02-07,1\n2022-02-25,1\n2022-08-05,1\n2022-08-30,1\n2022-11-06,1\n2022-11-28,1\n2023-12-11,1\n2024-01-03,1\n2024-01-20,1\n2024-02-01,1\n2024-03-14,1\n2024-04-14,1\n2024-04-18,1\n2024-04-30,1\n2024-08-11,1\n2024-11-01,1\n2024-12-30,1\n2025-03-02,1\n2025-04-29,1\n"
+  },
+  {
+   "question": "Average monthly salary by department, highest first",
+   "kind": "example",
+   "source": "data/test/lake",
+   "success": true,
+   "attempts": 1,
+   "seconds": 2.5,
+   "sql": "SELECT \n    d.department_name,\n    AVG(e.monthly_salary) AS avg_monthly_salary\nFROM \n    employees e\nJOIN \n    departments d ON e.department_id = d.department_id\nGROUP BY \n    d.department_name\nORDER BY \n    avg_monthly_salary DESC",
+   "error": null,
+   "n_rows": 5,
+   "columns": [
+    "department_name",
+    "avg_monthly_salary"
+   ],
+   "csv": "department_name,avg_monthly_salary\nSupport,127558.82352941176\nMarketing,114633.33333333333\nSales,112765.625\nEngineering,109448.97959183673\nFinance,99500.0\n",
+   "full": "department_name,avg_monthly_salary\nSupport,127558.82352941176\nMarketing,114633.33333333333\nSales,112765.625\nEngineering,109448.97959183673\nFinance,99500.0\n"
+  },
+  {
+   "question": "Total hours worked per month in 2026",
+   "kind": "example",
+   "source": "data/test/lake",
+   "success": true,
+   "attempts": 1,
+   "seconds": 2.1,
+   "sql": "SELECT\n    month,\n    SUM(hours_worked) AS total_hours_worked\nFROM\n    attendance\nWHERE\n    year = 2026\nGROUP BY\n    month\nORDER BY\n    month",
+   "error": null,
+   "n_rows": 6,
+   "columns": [
+    "month",
+    "total_hours_worked"
+   ],
+   "csv": "month,total_hours_worked\n1,9894.6\n2,9847.599999999995\n3,9896.6\n4,9929.300000000008\n5,9927.799999999996\n6,9980.399999999996\n",
+   "full": "month,total_hours_worked\n1,9894.6\n2,9847.599999999995\n3,9896.6\n4,9929.300000000008\n5,9927.799999999996\n6,9980.399999999996\n"
+  },
+  {
+   "question": "Average hours worked per day by city",
+   "kind": "example",
+   "source": "data/test/lake",
+   "success": true,
+   "attempts": 1,
+   "seconds": 2.2,
+   "sql": "SELECT \n    e.city,\n    AVG(a.hours_worked) AS average_hours_worked_per_day\nFROM \n    attendance a\nJOIN \n    employees e ON a.employee_id = e.employee_id\nGROUP BY \n    e.city",
+   "error": null,
+   "n_rows": 4,
+   "columns": [
+    "city",
+    "average_hours_worked_per_day"
+   ],
+   "csv": "city,average_hours_worked_per_day\nChiang Mai,8.237160493827158\nSingapore,8.29916666666666\nTokyo,8.236989247311822\nBangkok,8.270648148148151\n",
+   "full": "city,average_hours_worked_per_day\nChiang Mai,8.237160493827158\nSingapore,8.29916666666666\nTokyo,8.236989247311822\nBangkok,8.270648148148151\n"
+  },
+  {
+   "question": "Total invoiced amount by customer",
+   "kind": "example",
+   "source": "data/test/warehouse.duckdb",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.2,
+   "sql": "SELECT customer, SUM(amount) AS total_invoiced_amount\nFROM invoices\nGROUP BY customer",
+   "error": null,
+   "n_rows": 6,
+   "columns": [
+    "customer",
+    "total_invoiced_amount"
+   ],
+   "csv": "customer,total_invoiced_amount\nKanto Labs,8706944.909999998\nSiam Retail,9906099.069999998\nNorthwind,7557422.899999999\nAcme Co,7871603.16\nBlue Ocean Ltd,8033638.000000001\nLotus Foods,9355980.049999999\n",
+   "full": "customer,total_invoiced_amount\nKanto Labs,8706944.909999998\nSiam Retail,9906099.069999998\nNorthwind,7557422.899999999\nAcme Co,7871603.16\nBlue Ocean Ltd,8033638.000000001\nLotus Foods,9355980.049999999\n"
+  },
+  {
+   "question": "Monthly invoiced amount by issue_date",
+   "kind": "example",
+   "source": "data/test/warehouse.duckdb",
+   "success": true,
+   "attempts": 1,
+   "seconds": 2.2,
+   "sql": "SELECT \n    \"issue_date\" AS \"issue_date\",\n    SUM(\"amount\") AS \"monthly_invoiced_amount\"\nFROM \n    \"invoices\"\nGROUP BY \n    \"issue_date\"\nORDER BY \n    \"issue_date\"",
+   "error": null,
+   "n_rows": 299,
+   "columns": [
+    "issue_date",
+    "monthly_invoiced_amount"
+   ],
+   "csv": "issue_date,monthly_invoiced_amount\n2025-01-01,231425.99000000002\n2025-01-02,110051.33\n2025-01-07,172940.71\n2025-01-08,104018.51000000001\n2025-01-09,30237.13\n2025-01-10,64629.11\n2025-01-12,156875.44\n2025-01-15,160113.86\n2025-01-17,13570.22\n2025-01-18,130626.56\n2025-01-23,290020.69999999995\n2025-01-24,21662.38\n2025-01-25,151033.68\n2025-01-27,311303.04000000004\n2025-01-31,123868.01\n2025-02-01,154396.8\n2025-02-02,192510.5\n2025-02-10,246242.43\n2025-02-11,241572.07\n2025-02-13,204509.97\n2025-02-15,431031.5\n2025-02-16,227533.42\n2025-02-20,151063.02\n2025-02-21,144194.54\n2025-02-22,93941.92\n2025-02-23,115624.08\n2025-02-25,26791.0\n2025-02-27,201284.69\n2025-02-28,142432.79\n2025-03-03,112139.31\n",
+   "full": "issue_date,monthly_invoiced_amount\n2025-01-01,231425.99000000002\n2025-01-02,110051.33\n2025-01-07,172940.71\n2025-01-08,104018.51000000001\n2025-01-09,30237.13\n2025-01-10,64629.11\n2025-01-12,156875.44\n2025-01-15,160113.86\n2025-01-17,13570.22\n2025-01-18,130626.56\n2025-01-23,290020.69999999995\n2025-01-24,21662.38\n2025-01-25,151033.68\n2025-01-27,311303.04000000004\n2025-01-31,123868.01\n2025-02-01,154396.8\n2025-02-02,192510.5\n2025-02-10,246242.43\n2025-02-11,241572.07\n2025-02-13,204509.97\n2025-02-15,431031.5\n2025-02-16,227533.42\n2025-02-20,151063.02\n2025-02-21,144194.54\n2025-02-22,93941.92\n2025-02-23,115624.08\n2025-02-25,26791.0\n2025-02-27,201284.69\n2025-02-28,142432.79\n2025-03-03,112139.31\n2025-03-05,116968.73\n2025-03-06,131466.76\n2025-03-07,203159.98\n2025-03-08,270451.68\n2025-03-10,92089.42\n2025-03-12,126992.3\n2025-03-13,210160.74\n2025-03-15,375136.61\n2025-03-16,70826.19\n2025-03-18,25045.81\n2025-03-19,31782.39\n2025-03-21,327732.45\n2025-03-22,228176.71\n2025-03-23,28807.76\n2025-03-26,94350.5\n2025-03-28,130830.82\n2025-03-30,61190.9\n2025-04-03,167744.71\n2025-04-05,182199.19\n2025-04-06,156968.16\n2025-04-07,195718.6\n2025-04-09,109068.03\n2025-04-10,231961.35\n2025-04-14,357152.48\n2025-04-15,288419.8\n2025-04-18,13161.91\n2025-04-19,326564.31\n2025-04-20,221105.35\n2025-04-21,145661.06\n2025-04-22,244082.14\n2025-04-23,322943.68999999994\n2025-04-24,220944.4\n2025-04-25,73722.77\n2025-04-26,320244.44\n2025-04-30,123669.06\n2025-05-01,29125.69\n2025-05-02,548935.89\n2025-05-04,116655.71\n2025-05-05,218961.56\n2025-05-06,158672.27\n2025-05-07,46345.16\n2025-05-08,152512.81\n2025-05-10,210599.32\n2025-05-12,228682.7\n2025-05-19,215575.96\n2025-05-20,101304.95\n2025-05-23,138317.67\n2025-05-30,201970.17\n2025-06-02,97321.4\n2025-06-05,67967.64\n2025-06-10,177207.98\n2025-06-11,36633.44\n2025-06-14,216796.59\n2025-06-19,200779.58000000002\n2025-06-22,34658.89\n2025-06-24,160788.25\n2025-06-25,117409.36\n2025-07-02,140938.97\n2025-07-05,230995.25\n2025-07-08,129015.42\n2025-07-10,35143.0\n2025-07-13,113966.95\n2025-07-19,37203.61\n2025-07-20,57080.24\n2025-07-24,113533.95\n2025-07-28,16772.29\n2025-07-30,240065.11\n2025-08-02,104982.28\n2025-08-05,8432.82\n2025-08-08,246260.41\n2025-08-10,691438.9400000001\n2025-08-12,27952.86\n2025-08-13,39120.06\n2025-08-14,286872.51\n2025-08-15,159290.88\n2025-08-19,198738.69\n2025-08-20,49815.03\n2025-08-21,42922.7\n2025-08-22,116804.91\n2025-08-25,130610.48\n2025-08-27,91292.4\n2025-08-28,90041.23\n2025-09-02,156515.6\n2025-09-03,103156.4\n2025-09-04,189115.15\n2025-09-05,68308.85\n2025-09-08,190450.66\n2025-09-13,121151.91\n2025-09-14,614372.4299999999\n2025-09-15,135497.47\n2025-09-17,382951.64\n2025-09-18,10320.57\n2025-09-19,195818.48\n2025-09-22,165759.02\n2025-09-26,159099.1\n2025-09-28,31739.15\n2025-09-29,474452.1\n2025-10-03,283787.39\n2025-10-09,228774.57\n2025-10-10,28358.57\n2025-10-11,222876.16\n2025-10-13,25574.39\n2025-10-15,323610.5\n2025-10-18,194572.85\n2025-10-19,197056.24\n2025-10-23,64970.23\n2025-10-29,196731.3\n2025-10-30,65257.08\n2025-11-01,208992.11\n2025-11-03,407443.04000000004\n2025-11-04,199946.33\n2025-11-06,541217.06\n2025-11-09,383444.82999999996\n2025-11-13,238587.98\n2025-11-14,372536.06\n2025-11-15,355983.28\n2025-11-18,487550.58999999997\n2025-11-20,300486.89\n2025-11-21,33961.47\n2025-11-23,175147.76\n2025-11-26,125891.77\n2025-12-01,55512.13\n2025-12-02,124065.69\n2025-12-05,383814.15\n2025-12-06,121690.07\n2025-12-11,193590.67\n2025-12-12,165517.38999999998\n2025-12-13,59945.09\n2025-12-15,50263.45\n2025-12-16,171842.88999999998\n2025-12-17,66399.47\n2025-12-18,293486.22\n2025-12-19,227423.35\n2025-12-22,136807.16\n2025-12-26,161669.01\n2025-12-27,128047.29\n2026-01-04,211304.6\n2026-01-05,58131.74\n2026-01-06,245538.36000000002\n2026-01-08,201736.83\n2026-01-10,205961.81\n2026-01-13,218818.95\n2026-01-18,231286.45\n2026-01-19,216428.1\n2026-01-22,277536.82\n2026-01-26,430018.72\n2026-01-27,22604.22\n2026-01-28,486152.98\n2026-01-29,189388.36\n2026-01-30,93230.18\n2026-01-31,614168.98\n2026-02-02,175269.99\n2026-02-04,72412.56\n2026-02-05,294609.2\n2026-02-06,246100.3\n2026-02-08,232498.21\n2026-02-09,301071.33\n2026-02-13,210901.91\n2026-02-14,55881.21\n2026-02-15,303537.93\n2026-02-17,245031.92\n2026-02-18,166474.95\n2026-02-23,420012.07999999996\n2026-02-24,192066.6\n2026-02-25,75599.88\n2026-02-26,470140.03\n2026-02-27,175165.18\n2026-03-05,129768.31\n2026-03-07,80947.67\n2026-03-10,241757.0\n2026-03-12,545719.6799999999\n2026-03-13,69562.87\n2026-03-17,223770.3\n2026-03-19,7509.2\n2026-03-20,58161.29\n2026-03-21,61143.53\n2026-03-27,17115.78\n2026-03-28,182069.69\n2026-03-29,395738.02\n2026-03-30,225470.96\n2026-03-31,105118.99\n2026-04-01,130617.13\n2026-04-04,98466.88\n2026-04-05,453049.43\n2026-04-06,337224.86\n2026-04-07,22339.71\n2026-04-10,157352.44\n2026-04-11,139526.9\n2026-04-14,24458.11\n2026-04-15,137723.96000000002\n2026-04-18,194966.45\n2026-04-20,182757.97\n2026-04-22,130747.35\n2026-04-23,389114.52\n2026-04-26,141032.54\n2026-05-02,33742.94\n2026-05-05,192565.0\n2026-05-06,196397.02\n2026-05-09,86729.21\n2026-05-10,144581.6\n2026-05-11,126803.44\n2026-05-12,82656.04\n2026-05-13,71128.87\n2026-05-15,87169.65\n2026-05-18,22853.83\n2026-05-19,197889.35\n2026-05-23,181022.17\n2026-05-24,127608.79\n2026-05-29,392809.37\n2026-05-31,6265.37\n2026-06-03,117634.52\n2026-06-04,135064.21\n2026-06-05,116632.3\n2026-06-06,189167.55\n2026-06-10,13836.14\n2026-06-11,27521.94\n2026-06-14,18734.26\n2026-06-15,317578.49\n2026-06-16,169055.11\n2026-06-17,125068.31\n2026-06-20,322672.35\n2026-06-22,138526.76\n2026-06-23,96313.27\n2026-06-27,91866.91\n2026-06-29,348357.48\n2026-07-02,41359.69\n2026-07-08,244973.33\n2026-07-15,197726.40000000002\n2026-07-16,25186.83\n2026-07-20,115265.64\n2026-07-23,35579.84\n2026-07-24,88466.42\n2026-07-26,181254.15\n2026-07-28,173880.13\n2026-07-31,130270.39\n2026-08-04,121394.09\n2026-08-06,43600.1\n2026-08-07,141139.45\n2026-08-09,32768.7\n2026-08-11,240333.41\n2026-08-16,214523.21\n2026-08-18,97449.69\n2026-08-19,96751.13\n2026-08-21,179428.77\n2026-08-24,95066.26\n2026-08-26,5458.17\n2026-08-27,185918.95\n2026-08-30,72102.1\n2026-08-31,181853.49\n2026-09-01,214527.0\n2026-09-02,13811.55\n2026-09-05,261197.39999999997\n2026-09-06,491930.78\n2026-09-07,178750.48\n2026-09-09,71729.84\n2026-09-11,42638.46\n2026-09-13,225844.92\n2026-09-17,193796.08\n2026-09-18,22677.62\n2026-09-20,24494.31\n2026-09-21,138657.22999999998\n2026-09-23,41705.02\n2026-09-24,69565.21\n2026-09-26,185905.66\n2026-09-27,248180.1\n2026-09-28,279812.14\n2026-09-29,231674.26\n2026-09-30,138976.21\n2026-10-01,151298.41\n"
+  },
+  {
+   "question": "Which invoices have no payment at all?",
+   "kind": "example",
+   "source": "data/test/warehouse.duckdb",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.9,
+   "sql": "SELECT i.invoice_id, i.customer, i.issue_date, i.due_date, i.amount, i.currency\nFROM invoices i\nWHERE i.invoice_id NOT IN (SELECT DISTINCT invoice_id FROM payments)",
+   "error": null,
+   "n_rows": 39,
+   "columns": [
+    "invoice_id",
+    "customer",
+    "issue_date",
+    "due_date",
+    "amount",
+    "currency"
+   ],
+   "csv": "invoice_id,customer,issue_date,due_date,amount,currency\n4,Siam Retail,2026-08-30,2026-09-29,72102.1,THB\n6,Lotus Foods,2025-04-23,2025-05-23,189688.08,THB\n30,Acme Co,2026-02-26,2026-03-28,74193.91,THB\n32,Lotus Foods,2026-04-10,2026-05-10,157352.44,THB\n33,Northwind,2025-04-03,2025-05-03,167744.71,THB\n41,Kanto Labs,2026-09-18,2026-10-18,22677.62,THB\n74,Blue Ocean Ltd,2026-09-17,2026-10-17,193796.08,THB\n86,Kanto Labs,2026-01-26,2026-02-25,194485.29,THB\n90,Lotus Foods,2025-08-10,2025-09-09,199263.73,THB\n91,Northwind,2026-06-05,2026-07-05,116632.3,THB\n97,Lotus Foods,2025-12-26,2026-01-25,161669.01,THB\n102,Northwind,2026-07-23,2026-08-22,35579.84,THB\n104,Siam Retail,2025-02-28,2025-03-30,142432.79,THB\n112,Siam Retail,2026-05-29,2026-06-28,159094.23,THB\n153,Blue Ocean Ltd,2025-10-03,2025-11-02,15540.48,THB\n165,Lotus Foods,2025-06-10,2025-07-10,177207.98,THB\n179,Lotus Foods,2025-01-12,2025-02-11,156875.44,THB\n192,Blue Ocean Ltd,2025-04-14,2025-05-14,123936.08,THB\n208,Acme Co,2025-04-24,2025-05-24,65382.29,THB\n211,Blue Ocean Ltd,2026-03-12,2026-04-11,80579.51,THB\n220,Lotus Foods,2025-11-15,2025-12-15,127364.85,THB\n229,Siam Retail,2025-09-19,2025-10-19,195818.48,THB\n232,Northwind,2026-06-14,2026-07-14,18734.26,THB\n236,Kanto Labs,2025-02-01,2025-03-03,82890.66,THB\n247,Kanto Labs,2026-05-10,2026-06-09,144581.6,THB\n261,Kanto Labs,2025-12-12,2026-01-11,45132.1,THB\n270,Northwind,2025-05-23,2025-06-22,138317.67,THB\n289,Kanto Labs,2026-03-21,2026-04-20,61143.53,THB\n294,Lotus Foods,2025-02-11,2025-03-13,241572.07,THB\n295,Northwind,2025-03-12,2025-04-11,126992.3,THB\n",
+   "full": "invoice_id,customer,issue_date,due_date,amount,currency\n4,Siam Retail,2026-08-30,2026-09-29,72102.1,THB\n6,Lotus Foods,2025-04-23,2025-05-23,189688.08,THB\n30,Acme Co,2026-02-26,2026-03-28,74193.91,THB\n32,Lotus Foods,2026-04-10,2026-05-10,157352.44,THB\n33,Northwind,2025-04-03,2025-05-03,167744.71,THB\n41,Kanto Labs,2026-09-18,2026-10-18,22677.62,THB\n74,Blue Ocean Ltd,2026-09-17,2026-10-17,193796.08,THB\n86,Kanto Labs,2026-01-26,2026-02-25,194485.29,THB\n90,Lotus Foods,2025-08-10,2025-09-09,199263.73,THB\n91,Northwind,2026-06-05,2026-07-05,116632.3,THB\n97,Lotus Foods,2025-12-26,2026-01-25,161669.01,THB\n102,Northwind,2026-07-23,2026-08-22,35579.84,THB\n104,Siam Retail,2025-02-28,2025-03-30,142432.79,THB\n112,Siam Retail,2026-05-29,2026-06-28,159094.23,THB\n153,Blue Ocean Ltd,2025-10-03,2025-11-02,15540.48,THB\n165,Lotus Foods,2025-06-10,2025-07-10,177207.98,THB\n179,Lotus Foods,2025-01-12,2025-02-11,156875.44,THB\n192,Blue Ocean Ltd,2025-04-14,2025-05-14,123936.08,THB\n208,Acme Co,2025-04-24,2025-05-24,65382.29,THB\n211,Blue Ocean Ltd,2026-03-12,2026-04-11,80579.51,THB\n220,Lotus Foods,2025-11-15,2025-12-15,127364.85,THB\n229,Siam Retail,2025-09-19,2025-10-19,195818.48,THB\n232,Northwind,2026-06-14,2026-07-14,18734.26,THB\n236,Kanto Labs,2025-02-01,2025-03-03,82890.66,THB\n247,Kanto Labs,2026-05-10,2026-06-09,144581.6,THB\n261,Kanto Labs,2025-12-12,2026-01-11,45132.1,THB\n270,Northwind,2025-05-23,2025-06-22,138317.67,THB\n289,Kanto Labs,2026-03-21,2026-04-20,61143.53,THB\n294,Lotus Foods,2025-02-11,2025-03-13,241572.07,THB\n295,Northwind,2025-03-12,2025-04-11,126992.3,THB\n298,Acme Co,2025-03-22,2025-04-21,184300.83,THB\n315,Kanto Labs,2025-04-22,2025-05-22,134913.45,THB\n324,Lotus Foods,2025-03-19,2025-04-18,31782.39,THB\n325,Lotus Foods,2025-02-15,2025-03-17,184559.31,THB\n328,Northwind,2025-08-14,2025-09-13,177494.86,THB\n336,Lotus Foods,2026-08-11,2026-09-10,240333.41,THB\n363,Siam Retail,2025-07-08,2025-08-07,129015.42,THB\n392,Acme Co,2025-09-17,2025-10-17,179976.1,THB\n397,Lotus Foods,2025-12-12,2026-01-11,120385.29,THB\n"
+  },
+  {
+   "question": "Outstanding balance by customer: invoice amount minus payments",
+   "kind": "example",
+   "source": "data/test/warehouse.duckdb",
+   "success": true,
+   "attempts": 1,
+   "seconds": 2.5,
+   "sql": "SELECT\n    i.customer,\n    SUM(i.amount - COALESCE(p.amount, 0)) AS outstanding_balance\nFROM\n    invoices i\nLEFT JOIN\n    payments p ON i.invoice_id = p.invoice_id\nGROUP BY\n    i.customer\nORDER BY\n    outstanding_balance DESC",
+   "error": null,
+   "n_rows": 6,
+   "columns": [
+    "customer",
+    "outstanding_balance"
+   ],
+   "csv": "customer,outstanding_balance\nLotus Foods,2649888.19\nSiam Retail,1681344.7499999998\nNorthwind,1058795.3\nKanto Labs,1010871.3600000001\nAcme Co,930018.24\nBlue Ocean Ltd,687494.1\n",
+   "full": "customer,outstanding_balance\nLotus Foods,2649888.19\nSiam Retail,1681344.7499999998\nNorthwind,1058795.3\nKanto Labs,1010871.3600000001\nAcme Co,930018.24\nBlue Ocean Ltd,687494.1\n"
+  },
+  {
+   "question": "Total Closed Won deal amount by owner",
+   "kind": "example",
+   "source": "data/test/crm.sqlite",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.4,
+   "sql": "SELECT owner, SUM(amount) AS total_closed_won\nFROM deals\nWHERE stage = 'Closed Won'\nGROUP BY owner",
+   "error": null,
+   "n_rows": 4,
+   "columns": [
+    "owner",
+    "total_closed_won"
+   ],
+   "csv": "owner,total_closed_won\nNat,24904251.140000004\nPloy,19906506.659999996\nKen,31750067.010000005\nMai,20970695.74\n",
+   "full": "owner,total_closed_won\nNat,24904251.140000004\nPloy,19906506.659999996\nKen,31750067.010000005\nMai,20970695.74\n"
+  },
+  {
+   "question": "Number of deals by stage",
+   "kind": "example",
+   "source": "data/test/crm.sqlite",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.0,
+   "sql": "SELECT stage, COUNT(*) AS deal_count\nFROM deals\nGROUP BY stage",
+   "error": null,
+   "n_rows": 5,
+   "columns": [
+    "stage",
+    "deal_count"
+   ],
+   "csv": "stage,deal_count\nProspecting,64\nNegotiation,56\nProposal,60\nClosed Won,64\nClosed Lost,56\n",
+   "full": "stage,deal_count\nProspecting,64\nNegotiation,56\nProposal,60\nClosed Won,64\nClosed Lost,56\n"
+  },
+  {
+   "question": "Number of deals by industry and stage",
+   "kind": "example",
+   "source": "data/test/crm.sqlite",
+   "success": true,
+   "attempts": 1,
+   "seconds": 2.5,
+   "sql": "SELECT \n    a.industry,\n    d.stage,\n    COUNT(*) AS deal_count\nFROM \n    accounts a\nJOIN \n    deals d ON a.account_id = d.account_id\nGROUP BY \n    a.industry, d.stage\nORDER BY \n    a.industry, d.stage",
+   "error": null,
+   "n_rows": 25,
+   "columns": [
+    "industry",
+    "stage",
+    "deal_count"
+   ],
+   "csv": "industry,stage,deal_count\nFintech,Closed Lost,8\nFintech,Closed Won,9\nFintech,Negotiation,13\nFintech,Proposal,14\nFintech,Prospecting,7\nHealthcare,Closed Lost,11\nHealthcare,Closed Won,15\nHealthcare,Negotiation,11\nHealthcare,Proposal,15\nHealthcare,Prospecting,12\nLogistics,Closed Lost,12\nLogistics,Closed Won,12\nLogistics,Negotiation,11\nLogistics,Proposal,9\nLogistics,Prospecting,13\nManufacturing,Closed Lost,19\nManufacturing,Closed Won,13\nManufacturing,Negotiation,11\nManufacturing,Proposal,12\nManufacturing,Prospecting,21\nRetail,Closed Lost,6\nRetail,Closed Won,15\nRetail,Negotiation,10\nRetail,Proposal,10\nRetail,Prospecting,11\n",
+   "full": "industry,stage,deal_count\nFintech,Closed Lost,8\nFintech,Closed Won,9\nFintech,Negotiation,13\nFintech,Proposal,14\nFintech,Prospecting,7\nHealthcare,Closed Lost,11\nHealthcare,Closed Won,15\nHealthcare,Negotiation,11\nHealthcare,Proposal,15\nHealthcare,Prospecting,12\nLogistics,Closed Lost,12\nLogistics,Closed Won,12\nLogistics,Negotiation,11\nLogistics,Proposal,9\nLogistics,Prospecting,13\nManufacturing,Closed Lost,19\nManufacturing,Closed Won,13\nManufacturing,Negotiation,11\nManufacturing,Proposal,12\nManufacturing,Prospecting,21\nRetail,Closed Lost,6\nRetail,Closed Won,15\nRetail,Negotiation,10\nRetail,Proposal,10\nRetail,Prospecting,11\n"
+  },
+  {
+   "question": "Total Closed Won deal amount by account country",
+   "kind": "example",
+   "source": "data/test/crm.sqlite",
+   "success": true,
+   "attempts": 1,
+   "seconds": 2.0,
+   "sql": "SELECT a.country, SUM(d.amount) AS total_closed_won_amount\nFROM accounts a\nJOIN deals d ON a.account_id = d.account_id\nWHERE d.stage = 'Closed Won'\nGROUP BY a.country",
+   "error": null,
+   "n_rows": 5,
+   "columns": [
+    "country",
+    "total_closed_won_amount"
+   ],
+   "csv": "country,total_closed_won_amount\nThailand,21625468.02\nIndonesia,17995997.4\nJapan,7131978.39\nVietnam,15143343.639999999\nSingapore,35634733.1\n",
+   "full": "country,total_closed_won_amount\nThailand,21625468.02\nIndonesia,17995997.4\nJapan,7131978.39\nVietnam,15143343.639999999\nSingapore,35634733.1\n"
+  },
+  {
+   "question": "How many tickets are there per channel?",
+   "kind": "example",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.1,
+   "sql": "SELECT channel, COUNT(*) AS ticket_count\nFROM support_tickets\nGROUP BY channel",
+   "error": null,
+   "n_rows": 4,
+   "columns": [
+    "channel",
+    "ticket_count"
+   ],
+   "csv": "channel,ticket_count\nline,124\nphone,124\nemail,124\nchat,128\n",
+   "full": "channel,ticket_count\nline,124\nphone,124\nemail,124\nchat,128\n"
+  },
+  {
+   "question": "Average resolution hours by priority",
+   "kind": "example",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.3,
+   "sql": "SELECT priority, AVG(resolution_hours) AS avg_resolution_hours\nFROM support_tickets\nGROUP BY priority",
+   "error": null,
+   "n_rows": 4,
+   "columns": [
+    "priority",
+    "avg_resolution_hours"
+   ],
+   "csv": "priority,avg_resolution_hours\nhigh,18.648799999999994\nlow,19.792957746478876\nmedium,18.31538461538462\nurgent,19.615533980582526\n",
+   "full": "priority,avg_resolution_hours\nhigh,18.648799999999994\nlow,19.792957746478876\nmedium,18.31538461538462\nurgent,19.615533980582526\n"
+  },
+  {
+   "question": "Average CSAT score by channel, highest first",
+   "kind": "example",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.5,
+   "sql": "SELECT channel, AVG(csat_score) AS avg_csat_score\nFROM support_tickets\nGROUP BY channel\nORDER BY avg_csat_score DESC",
+   "error": null,
+   "n_rows": 4,
+   "columns": [
+    "channel",
+    "avg_csat_score"
+   ],
+   "csv": "channel,avg_csat_score\nline,3.064516129032258\nemail,2.975806451612903\nchat,2.90625\nphone,2.8951612903225805\n",
+   "full": "channel,avg_csat_score\nline,3.064516129032258\nemail,2.975806451612903\nchat,2.90625\nphone,2.8951612903225805\n"
+  },
+  {
+   "question": "Number of tickets opened per month by opened_date",
+   "kind": "example",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 1,
+   "seconds": 2.2,
+   "sql": "SELECT\n    DATE_TRUNC('month', \"opened_date\") AS month,\n    COUNT(*) AS ticket_count\nFROM\n    \"support_tickets\"\nGROUP BY\n    DATE_TRUNC('month', \"opened_date\")\nORDER BY\n    month",
+   "error": null,
+   "n_rows": 10,
+   "columns": [
+    "month",
+    "ticket_count"
+   ],
+   "csv": "month,ticket_count\n2026-01-01T00:00:00.000000,48\n2026-02-01T00:00:00.000000,51\n2026-03-01T00:00:00.000000,50\n2026-04-01T00:00:00.000000,46\n2026-05-01T00:00:00.000000,54\n2026-06-01T00:00:00.000000,56\n2026-07-01T00:00:00.000000,73\n2026-08-01T00:00:00.000000,33\n2026-09-01T00:00:00.000000,41\n2026-10-01T00:00:00.000000,48\n",
+   "full": "month,ticket_count\n2026-01-01T00:00:00.000000,48\n2026-02-01T00:00:00.000000,51\n2026-03-01T00:00:00.000000,50\n2026-04-01T00:00:00.000000,46\n2026-05-01T00:00:00.000000,54\n2026-06-01T00:00:00.000000,56\n2026-07-01T00:00:00.000000,73\n2026-08-01T00:00:00.000000,33\n2026-09-01T00:00:00.000000,41\n2026-10-01T00:00:00.000000,48\n"
+  },
+  {
+   "question": "Monthly average resolution hours by priority using opened_date",
+   "kind": "example",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 1,
+   "seconds": 2.9,
+   "sql": "SELECT\n    \"priority\",\n    DATE_TRUNC('month', \"opened_date\") AS \"month\",\n    AVG(\"resolution_hours\") AS \"avg_resolution_hours\"\nFROM\n    \"support_tickets\"\nGROUP BY\n    \"priority\",\n    DATE_TRUNC('month', \"opened_date\")\nORDER BY\n    \"month\",\n    \"priority\"",
+   "error": null,
+   "n_rows": 40,
+   "columns": [
+    "priority",
+    "month",
+    "avg_resolution_hours"
+   ],
+   "csv": "priority,month,avg_resolution_hours\nhigh,2026-01-01T00:00:00.000000,19.7875\nlow,2026-01-01T00:00:00.000000,25.710526315789476\nmedium,2026-01-01T00:00:00.000000,17.610000000000003\nurgent,2026-01-01T00:00:00.000000,15.363636363636367\nhigh,2026-02-01T00:00:00.000000,16.454545454545453\nlow,2026-02-01T00:00:00.000000,12.833333333333334\nmedium,2026-02-01T00:00:00.000000,11.17727272727273\nurgent,2026-02-01T00:00:00.000000,18.133333333333333\nhigh,2026-03-01T00:00:00.000000,23.24166666666667\nlow,2026-03-01T00:00:00.000000,19.226666666666667\nmedium,2026-03-01T00:00:00.000000,27.366666666666664\nurgent,2026-03-01T00:00:00.000000,27.387500000000003\nhigh,2026-04-01T00:00:00.000000,20.579999999999995\nlow,2026-04-01T00:00:00.000000,14.008333333333331\nmedium,2026-04-01T00:00:00.000000,13.185714285714289\nurgent,2026-04-01T00:00:00.000000,14.84\nhigh,2026-05-01T00:00:00.000000,14.283333333333337\nlow,2026-05-01T00:00:00.000000,21.293333333333333\nmedium,2026-05-01T00:00:00.000000,13.857142857142858\nurgent,2026-05-01T00:00:00.000000,18.25384615384615\nhigh,2026-06-01T00:00:00.000000,27.83571428571429\nlow,2026-06-01T00:00:00.000000,22.16111111111111\nmedium,2026-06-01T00:00:00.000000,19.55\nurgent,2026-06-01T00:00:00.000000,21.041666666666664\nhigh,2026-07-01T00:00:00.000000,11.62857142857143\nlow,2026-07-01T00:00:00.000000,19.792307692307695\nmedium,2026-07-01T00:00:00.000000,18.235714285714284\nurgent,2026-07-01T00:00:00.000000,21.12777777777778\nhigh,2026-08-01T00:00:00.000000,14.79090909090909\nlow,2026-08-01T00:00:00.000000,25.249999999999996\n",
+   "full": "priority,month,avg_resolution_hours\nhigh,2026-01-01T00:00:00.000000,19.7875\nlow,2026-01-01T00:00:00.000000,25.710526315789476\nmedium,2026-01-01T00:00:00.000000,17.610000000000003\nurgent,2026-01-01T00:00:00.000000,15.363636363636367\nhigh,2026-02-01T00:00:00.000000,16.454545454545453\nlow,2026-02-01T00:00:00.000000,12.833333333333334\nmedium,2026-02-01T00:00:00.000000,11.17727272727273\nurgent,2026-02-01T00:00:00.000000,18.133333333333333\nhigh,2026-03-01T00:00:00.000000,23.24166666666667\nlow,2026-03-01T00:00:00.000000,19.226666666666667\nmedium,2026-03-01T00:00:00.000000,27.366666666666664\nurgent,2026-03-01T00:00:00.000000,27.387500000000003\nhigh,2026-04-01T00:00:00.000000,20.579999999999995\nlow,2026-04-01T00:00:00.000000,14.008333333333331\nmedium,2026-04-01T00:00:00.000000,13.185714285714289\nurgent,2026-04-01T00:00:00.000000,14.84\nhigh,2026-05-01T00:00:00.000000,14.283333333333337\nlow,2026-05-01T00:00:00.000000,21.293333333333333\nmedium,2026-05-01T00:00:00.000000,13.857142857142858\nurgent,2026-05-01T00:00:00.000000,18.25384615384615\nhigh,2026-06-01T00:00:00.000000,27.83571428571429\nlow,2026-06-01T00:00:00.000000,22.16111111111111\nmedium,2026-06-01T00:00:00.000000,19.55\nurgent,2026-06-01T00:00:00.000000,21.041666666666664\nhigh,2026-07-01T00:00:00.000000,11.62857142857143\nlow,2026-07-01T00:00:00.000000,19.792307692307695\nmedium,2026-07-01T00:00:00.000000,18.235714285714284\nurgent,2026-07-01T00:00:00.000000,21.12777777777778\nhigh,2026-08-01T00:00:00.000000,14.79090909090909\nlow,2026-08-01T00:00:00.000000,25.249999999999996\nmedium,2026-08-01T00:00:00.000000,39.01666666666666\nurgent,2026-08-01T00:00:00.000000,32.050000000000004\nhigh,2026-09-01T00:00:00.000000,27.075\nlow,2026-09-01T00:00:00.000000,21.540000000000003\nmedium,2026-09-01T00:00:00.000000,17.188888888888886\nurgent,2026-09-01T00:00:00.000000,24.28888888888889\nhigh,2026-10-01T00:00:00.000000,21.91818181818182\nlow,2026-10-01T00:00:00.000000,12.190000000000001\nmedium,2026-10-01T00:00:00.000000,20.8\nurgent,2026-10-01T00:00:00.000000,11.423076923076922\n"
+  },
+  {
+   "question": "Top 5 slowest tickets with their channel and priority",
+   "kind": "example",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.8,
+   "sql": "SELECT\n    ticket_id,\n    channel,\n    priority,\n    resolution_hours\nFROM\n    support_tickets\nORDER BY\n    resolution_hours DESC\nLIMIT 5",
+   "error": null,
+   "n_rows": 5,
+   "columns": [
+    "ticket_id",
+    "channel",
+    "priority",
+    "resolution_hours"
+   ],
+   "csv": "ticket_id,channel,priority,resolution_hours\n239,phone,high,163.3\n255,email,high,97.4\n71,line,low,94.7\n77,phone,low,82.2\n457,line,low,75.1\n",
+   "full": "ticket_id,channel,priority,resolution_hours\n239,phone,high,163.3\n255,email,high,97.4\n71,line,low,94.7\n77,phone,low,82.2\n457,line,low,75.1\n"
+  },
+  {
+   "question": "Which priority has the most tickets resolved in under 4 hours?",
+   "kind": "example",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.7,
+   "sql": "SELECT priority, COUNT(*) AS ticket_count\nFROM support_tickets\nWHERE resolution_hours < 4\nGROUP BY priority\nORDER BY ticket_count DESC\nLIMIT 1",
+   "error": null,
+   "n_rows": 1,
+   "columns": [
+    "priority",
+    "ticket_count"
+   ],
+   "csv": "priority,ticket_count\nlow,25\n",
+   "full": "priority,ticket_count\nlow,25\n"
+  },
+  {
+   "question": "Total sessions by page, highest first",
+   "kind": "example",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.4,
+   "sql": "SELECT page, SUM(sessions) AS total_sessions\nFROM web_traffic\nGROUP BY page\nORDER BY total_sessions DESC",
+   "error": null,
+   "n_rows": 5,
+   "columns": [
+    "page",
+    "total_sessions"
+   ],
+   "csv": "page,total_sessions\n/pricing,174189\n/signup,166549\n/docs,165318\n/,161209\n/blog,159828\n",
+   "full": "page,total_sessions\n/pricing,174189\n/signup,166549\n/docs,165318\n/,161209\n/blog,159828\n"
+  },
+  {
+   "question": "Total sessions by source",
+   "kind": "example",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.2,
+   "sql": "SELECT source, SUM(sessions) AS total_sessions\nFROM web_traffic\nGROUP BY source",
+   "error": null,
+   "n_rows": 5,
+   "columns": [
+    "source",
+    "total_sessions"
+   ],
+   "csv": "source,total_sessions\nfacebook,166517\ngoogle,157751\nnewsletter,167922\ndirect,162360\nline,172543\n",
+   "full": "source,total_sessions\nfacebook,166517\ngoogle,157751\nnewsletter,167922\ndirect,162360\nline,172543\n"
+  },
+  {
+   "question": "Average bounce rate by page",
+   "kind": "example",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.3,
+   "sql": "SELECT page, AVG(bounce_rate) AS avg_bounce_rate\nFROM web_traffic\nGROUP BY page",
+   "error": null,
+   "n_rows": 5,
+   "columns": [
+    "page",
+    "avg_bounce_rate"
+   ],
+   "csv": "page,avg_bounce_rate\n/,0.4969444444444448\n/blog,0.5178611111111117\n/docs,0.5084444444444447\n/pricing,0.49319444444444505\n/signup,0.5009999999999997\n",
+   "full": "page,avg_bounce_rate\n/,0.4969444444444448\n/blog,0.5178611111111117\n/docs,0.5084444444444447\n/pricing,0.49319444444444505\n/signup,0.5009999999999997\n"
+  },
+  {
+   "question": "Daily total sessions by visit_date and source",
+   "kind": "example",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.4,
+   "sql": "SELECT visit_date, source, SUM(sessions) AS total_sessions\nFROM web_traffic\nGROUP BY visit_date, source",
+   "error": null,
+   "n_rows": 828,
+   "columns": [
+    "visit_date",
+    "source",
+    "total_sessions"
+   ],
+   "csv": "visit_date,source,total_sessions\n2026-01-01,direct,552\n2026-01-02,direct,1531\n2026-01-03,line,656\n2026-01-04,line,297\n2026-01-05,newsletter,1577\n2026-01-06,direct,352\n2026-01-07,line,589\n2026-01-08,direct,1735\n2026-01-09,facebook,665\n2026-01-09,google,1438\n2026-01-10,direct,1390\n2026-01-11,facebook,1076\n2026-01-12,line,1267\n2026-01-13,direct,1072\n2026-01-14,newsletter,2344\n2026-01-15,newsletter,961\n2026-01-16,google,1184\n2026-01-17,facebook,89\n2026-01-17,google,1884\n2026-01-18,google,359\n2026-01-18,facebook,2073\n2026-01-19,newsletter,1559\n2026-01-20,newsletter,286\n2026-01-21,direct,1291\n2026-01-22,line,484\n2026-01-24,direct,526\n2026-01-25,direct,568\n2026-01-26,newsletter,1248\n2026-01-27,newsletter,708\n2026-01-28,google,915\n",
+   "full": "visit_date,source,total_sessions\n2026-01-01,direct,552\n2026-01-02,direct,1531\n2026-01-03,line,656\n2026-01-04,line,297\n2026-01-05,newsletter,1577\n2026-01-06,direct,352\n2026-01-07,line,589\n2026-01-08,direct,1735\n2026-01-09,facebook,665\n2026-01-09,google,1438\n2026-01-10,direct,1390\n2026-01-11,facebook,1076\n2026-01-12,line,1267\n2026-01-13,direct,1072\n2026-01-14,newsletter,2344\n2026-01-15,newsletter,961\n2026-01-16,google,1184\n2026-01-17,facebook,89\n2026-01-17,google,1884\n2026-01-18,google,359\n2026-01-18,facebook,2073\n2026-01-19,newsletter,1559\n2026-01-20,newsletter,286\n2026-01-21,direct,1291\n2026-01-22,line,484\n2026-01-24,direct,526\n2026-01-25,direct,568\n2026-01-26,newsletter,1248\n2026-01-27,newsletter,708\n2026-01-28,google,915\n2026-01-28,facebook,454\n2026-01-29,direct,1658\n2026-01-30,line,1324\n2026-01-31,line,2128\n2026-02-01,line,825\n2026-02-02,direct,1274\n2026-02-03,line,1104\n2026-02-04,direct,87\n2026-02-05,direct,1287\n2026-02-06,direct,64\n2026-02-07,facebook,2006\n2026-02-07,google,1731\n2026-02-08,line,521\n2026-02-09,direct,823\n2026-02-10,direct,720\n2026-02-11,direct,1210\n2026-02-12,facebook,824\n2026-02-12,google,868\n2026-02-13,line,1380\n2026-02-14,newsletter,1681\n2026-02-15,google,815\n2026-02-16,google,608\n2026-02-16,facebook,782\n2026-02-17,google,939\n2026-02-17,facebook,306\n2026-02-18,direct,1076\n2026-02-19,direct,1369\n2026-02-20,line,1213\n2026-02-21,direct,500\n2026-02-22,direct,2398\n2026-02-23,newsletter,454\n2026-02-24,direct,1119\n2026-02-25,newsletter,602\n2026-02-26,google,1640\n2026-02-26,facebook,1705\n2026-02-27,direct,757\n2026-02-28,google,106\n2026-03-01,line,872\n2026-03-02,facebook,462\n2026-03-03,newsletter,414\n2026-03-04,facebook,926\n2026-03-04,google,1613\n2026-03-05,google,892\n2026-03-05,facebook,2388\n2026-03-06,newsletter,798\n2026-03-07,facebook,642\n2026-03-07,google,1619\n2026-03-08,direct,2358\n2026-03-09,direct,733\n2026-03-10,direct,765\n2026-03-11,line,183\n2026-03-12,direct,288\n2026-03-13,newsletter,320\n2026-03-14,line,1044\n2026-03-15,direct,314\n2026-03-16,line,578\n2026-03-17,facebook,817\n2026-03-17,google,413\n2026-03-18,newsletter,1784\n2026-03-19,line,1720\n2026-03-20,direct,922\n2026-03-21,line,1696\n2026-03-22,newsletter,963\n2026-03-23,facebook,251\n2026-03-23,google,1016\n2026-03-24,facebook,1311\n2026-03-24,google,1074\n2026-03-25,google,2336\n2026-03-25,facebook,921\n2026-03-26,line,731\n2026-03-27,line,1234\n2026-03-28,newsletter,1409\n2026-03-30,newsletter,622\n2026-03-31,newsletter,1013\n2026-04-01,facebook,1632\n2026-04-02,line,749\n2026-04-03,newsletter,1422\n2026-04-04,google,1927\n2026-04-04,facebook,684\n2026-04-05,facebook,1979\n2026-04-05,google,497\n2026-04-06,line,972\n2026-04-07,direct,147\n2026-04-08,line,1269\n2026-04-09,direct,726\n2026-04-10,google,782\n2026-04-11,line,800\n2026-04-12,newsletter,829\n2026-04-13,direct,568\n2026-04-14,direct,679\n2026-04-15,line,389\n2026-04-16,line,853\n2026-04-17,direct,210\n2026-04-18,line,832\n2026-04-19,line,1205\n2026-04-20,direct,722\n2026-04-21,facebook,511\n2026-04-21,google,1194\n2026-04-22,direct,386\n2026-04-23,newsletter,1026\n2026-04-24,google,1060\n2026-04-25,line,103\n2026-04-26,newsletter,414\n2026-04-29,line,820\n2026-04-30,google,845\n2026-04-30,facebook,745\n2026-05-01,line,1473\n2026-05-02,newsletter,1040\n2026-05-03,newsletter,97\n2026-05-04,facebook,648\n2026-05-04,google,705\n2026-05-05,newsletter,1441\n2026-05-06,newsletter,351\n2026-05-07,line,948\n2026-05-08,line,1208\n2026-05-09,line,971\n2026-05-10,line,1285\n2026-05-11,direct,1391\n2026-05-12,direct,824\n2026-05-13,facebook,690\n2026-05-13,google,579\n2026-05-14,google,1185\n2026-05-14,facebook,1849\n2026-05-15,line,273\n2026-05-16,facebook,1658\n2026-05-17,direct,1392\n2026-05-19,direct,282\n2026-05-20,newsletter,669\n2026-05-21,newsletter,734\n2026-05-22,line,1932\n2026-05-23,google,1454\n2026-05-23,facebook,55\n2026-05-24,newsletter,443\n2026-05-25,line,921\n2026-05-26,direct,1539\n2026-05-27,direct,997\n2026-05-28,google,601\n2026-05-29,newsletter,1118\n2026-05-30,direct,335\n2026-05-31,direct,333\n2026-06-01,line,1662\n2026-06-02,newsletter,1562\n2026-06-03,facebook,1284\n2026-06-03,google,1372\n2026-06-04,newsletter,892\n2026-06-05,direct,745\n2026-06-06,newsletter,1725\n2026-06-07,google,1207\n2026-06-07,facebook,2361\n2026-06-08,line,1704\n2026-06-09,line,982\n2026-06-11,direct,566\n2026-06-13,newsletter,1616\n2026-06-14,google,368\n2026-06-14,facebook,340\n2026-06-16,direct,263\n2026-06-17,line,581\n2026-06-18,line,1606\n2026-06-20,newsletter,1559\n2026-06-21,direct,190\n2026-06-22,newsletter,588\n2026-06-23,newsletter,65\n2026-06-24,line,360\n2026-06-25,line,951\n2026-06-26,line,879\n2026-06-27,direct,1063\n2026-06-28,newsletter,1799\n2026-06-29,line,870\n2026-01-01,line,511\n2026-01-02,line,1176\n2026-01-03,direct,706\n2026-01-04,direct,1237\n2026-01-05,google,1100\n2026-01-05,facebook,808\n2026-01-06,line,1404\n2026-01-07,direct,936\n2026-01-08,line,1587\n2026-01-09,newsletter,1974\n2026-01-10,line,510\n2026-01-11,newsletter,1004\n2026-01-12,direct,1018\n2026-01-13,line,734\n2026-01-14,google,686\n2026-01-15,facebook,765\n2026-01-15,google,524\n2026-01-16,newsletter,672\n2026-01-17,newsletter,1519\n2026-01-18,newsletter,829\n2026-01-19,facebook,93\n2026-01-19,google,520\n2026-01-20,google,1314\n2026-01-20,facebook,1024\n2026-01-21,line,1260\n2026-01-22,direct,2502\n2026-01-23,line,1121\n2026-01-24,line,1279\n2026-01-25,line,593\n2026-01-26,facebook,1680\n2026-01-27,google,1053\n2026-01-27,facebook,1996\n2026-01-28,newsletter,733\n2026-01-29,line,508\n2026-01-31,direct,1496\n2026-02-01,direct,139\n2026-02-02,line,1536\n2026-02-03,direct,864\n2026-02-04,line,2671\n2026-02-05,line,830\n2026-02-06,line,715\n2026-02-07,newsletter,745\n2026-02-08,direct,2430\n2026-02-09,line,1028\n2026-02-10,line,877\n2026-02-11,line,939\n2026-02-12,newsletter,1117\n2026-02-13,direct,311\n2026-02-14,google,2043\n2026-02-14,facebook,475\n2026-02-15,newsletter,523\n2026-02-16,newsletter,1415\n2026-02-17,newsletter,345\n2026-02-18,line,1063\n2026-02-19,line,939\n2026-02-20,direct,338\n2026-02-21,line,107\n2026-02-22,line,722\n2026-02-23,google,222\n2026-02-24,line,1178\n2026-02-25,facebook,1377\n2026-02-26,newsletter,195\n2026-02-27,line,523\n2026-02-28,newsletter,610\n2026-03-01,direct,1847\n2026-03-02,newsletter,1357\n2026-03-03,google,1736\n2026-03-03,facebook,603\n2026-03-04,newsletter,573\n2026-03-05,newsletter,739\n2026-03-06,facebook,1989\n2026-03-06,google,1111\n2026-03-07,newsletter,1679\n2026-03-08,line,510\n2026-03-09,line,938\n2026-03-10,line,1369\n2026-03-11,direct,550\n2026-03-12,line,1293\n2026-03-13,google,843\n2026-03-13,facebook,384\n2026-03-14,direct,1299\n2026-03-15,line,2362\n2026-03-16,direct,837\n2026-03-17,newsletter,845\n2026-03-18,google,637\n2026-03-18,facebook,1087\n2026-03-19,direct,1267\n2026-03-20,line,1175\n2026-03-21,direct,639\n2026-03-22,google,36\n2026-03-22,facebook,507\n2026-03-23,newsletter,1533\n2026-03-25,newsletter,480\n2026-03-26,direct,1320\n2026-03-27,direct,1238\n2026-03-28,google,1193\n2026-03-28,facebook,600\n2026-03-29,line,1627\n2026-03-30,facebook,1702\n2026-03-30,google,942\n2026-03-31,google,740\n2026-03-31,facebook,830\n2026-04-01,newsletter,1880\n2026-04-02,direct,552\n2026-04-03,google,1481\n2026-04-03,facebook,1284\n2026-04-05,newsletter,889\n2026-04-06,direct,479\n2026-04-07,line,605\n2026-04-08,direct,951\n2026-04-09,line,1331\n2026-04-10,newsletter,1777\n2026-04-11,direct,572\n2026-04-12,google,1534\n2026-04-12,facebook,989\n2026-04-13,line,609\n2026-04-14,line,2055\n2026-04-15,direct,742\n2026-04-16,direct,1199\n2026-04-17,line,1814\n2026-04-18,direct,360\n2026-04-19,direct,1246\n2026-04-20,line,480\n2026-04-21,newsletter,996\n2026-04-22,line,428\n2026-04-23,google,1216\n2026-04-23,facebook,850\n2026-04-24,newsletter,376\n2026-04-25,direct,78\n2026-04-26,facebook,807\n2026-04-26,google,1720\n2026-04-27,direct,692\n2026-04-28,direct,1269\n2026-04-29,direct,1456\n2026-04-30,newsletter,1050\n2026-05-01,direct,140\n2026-05-02,google,1377\n2026-05-03,facebook,1724\n2026-05-03,google,1221\n2026-05-04,newsletter,1230\n2026-05-05,facebook,1137\n2026-05-05,google,1199\n2026-05-06,facebook,1284\n2026-05-07,direct,564\n2026-05-08,direct,691\n2026-05-09,direct,597\n2026-05-10,direct,487\n2026-05-11,line,1911\n2026-05-12,line,1868\n2026-05-13,newsletter,877\n2026-05-14,newsletter,1754\n2026-05-15,direct,563\n2026-05-16,newsletter,871\n2026-05-18,direct,1361\n2026-05-19,line,527\n2026-05-20,google,853\n2026-05-20,facebook,448\n2026-05-21,google,1537\n2026-05-21,facebook,168\n2026-05-22,direct,1674\n2026-05-23,newsletter,1276\n2026-05-24,google,566\n2026-05-24,facebook,720\n2026-05-25,direct,1550\n2026-05-26,line,353\n2026-05-27,line,804\n2026-05-28,newsletter,1064\n2026-05-29,facebook,621\n2026-05-29,google,387\n2026-05-30,line,802\n2026-05-31,line,725\n2026-06-01,direct,651\n2026-06-02,facebook,1036\n2026-06-02,google,562\n2026-06-03,newsletter,202\n2026-06-04,google,83\n2026-06-04,facebook,124\n2026-06-05,line,824\n2026-06-06,facebook,1098\n2026-06-06,google,256\n2026-06-08,direct,642\n2026-06-09,direct,285\n2026-06-10,direct,588\n2026-06-11,line,1336\n2026-06-12,facebook,2264\n2026-06-12,google,647\n2026-06-13,facebook,644\n2026-06-13,google,150\n2026-06-14,newsletter,473\n2026-06-15,direct,90\n2026-06-16,line,873\n2026-06-17,direct,1043\n2026-06-19,line,2280\n2026-06-20,google,680\n2026-06-20,facebook,104\n2026-06-21,line,1020\n2026-06-22,facebook,1168\n2026-06-23,google,1387\n2026-06-23,facebook,342\n2026-06-24,direct,1441\n2026-06-25,direct,874\n2026-06-26,direct,1105\n2026-06-27,line,242\n2026-06-28,google,233\n2026-06-28,facebook,423\n2026-06-29,direct,969\n2026-01-01,newsletter,866\n2026-01-02,newsletter,317\n2026-01-03,facebook,941\n2026-01-03,google,675\n2026-01-04,facebook,260\n2026-01-04,google,787\n2026-01-05,direct,2203\n2026-01-06,newsletter,603\n2026-01-07,facebook,449\n2026-01-07,google,505\n2026-01-08,newsletter,790\n2026-01-09,line,591\n2026-01-10,newsletter,443\n2026-01-11,line,1157\n2026-01-12,facebook,580\n2026-01-12,google,1162\n2026-01-13,newsletter,831\n2026-01-14,direct,1300\n2026-01-15,direct,115\n2026-01-16,line,1455\n2026-01-17,line,674\n2026-01-18,line,586\n2026-01-19,direct,2051\n2026-01-20,direct,357\n2026-01-21,newsletter,47\n2026-01-22,facebook,537\n2026-01-22,google,1331\n2026-01-23,newsletter,1614\n2026-01-24,newsletter,640\n2026-01-26,direct,978\n2026-01-27,direct,426\n2026-01-28,line,1516\n2026-01-30,google,631\n2026-01-30,facebook,1494\n2026-01-31,facebook,569\n2026-02-01,facebook,917\n2026-02-01,google,671\n2026-02-02,newsletter,559\n2026-02-03,google,942\n2026-02-03,facebook,679\n2026-02-04,newsletter,841\n2026-02-05,newsletter,1061\n2026-02-06,newsletter,1459\n2026-02-07,line,176\n2026-02-08,google,250\n2026-02-09,newsletter,1246\n2026-02-10,newsletter,822\n2026-02-11,newsletter,1212\n2026-02-12,line,676\n2026-02-13,google,464\n2026-02-13,facebook,580\n2026-02-14,direct,990\n2026-02-15,line,1967\n2026-02-16,line,625\n2026-02-17,line,679\n2026-02-18,newsletter,1854\n2026-02-19,newsletter,1203\n2026-02-20,facebook,1255\n2026-02-21,newsletter,1266\n2026-02-22,newsletter,339\n2026-02-23,direct,1273\n2026-02-24,newsletter,851\n2026-02-25,direct,470\n2026-02-26,line,218\n2026-02-27,newsletter,597\n2026-02-28,line,697\n2026-03-01,google,335\n2026-03-01,facebook,195\n2026-03-02,line,1870\n2026-03-03,direct,921\n2026-03-04,line,105\n2026-03-05,line,743\n2026-03-06,direct,564\n2026-03-07,line,465\n2026-03-09,newsletter,256\n2026-03-10,newsletter,145\n2026-03-11,facebook,2941\n2026-03-11,google,750\n2026-03-12,newsletter,1124\n2026-03-13,direct,1821\n2026-03-14,facebook,1052\n2026-03-14,google,950\n2026-03-15,newsletter,533\n2026-03-16,google,1190\n2026-03-16,facebook,923\n2026-03-17,line,689\n2026-03-18,direct,92\n2026-03-19,facebook,409\n2026-03-19,google,1390\n2026-03-20,newsletter,836\n2026-03-21,facebook,2325\n2026-03-21,google,1195\n2026-03-22,direct,497\n2026-03-23,line,856\n2026-03-24,line,1752\n2026-03-25,line,430\n2026-03-26,facebook,1010\n2026-03-26,google,375\n2026-03-27,facebook,796\n2026-03-27,google,874\n2026-03-28,direct,807\n2026-03-29,newsletter,571\n2026-03-30,direct,778\n2026-03-31,direct,47\n2026-04-01,line,151\n2026-04-02,google,1201\n2026-04-02,facebook,1353\n2026-04-03,direct,1500\n2026-04-04,line,407\n2026-04-05,line,162\n2026-04-06,facebook,2217\n2026-04-06,google,155\n2026-04-07,newsletter,1430\n2026-04-08,google,1563\n2026-04-08,facebook,1170\n2026-04-09,newsletter,771\n2026-04-10,line,1171\n2026-04-11,google,606\n2026-04-12,direct,847\n2026-04-13,newsletter,1811\n2026-04-14,newsletter,645\n2026-04-15,facebook,1295\n2026-04-15,google,1268\n2026-04-16,facebook,2111\n2026-04-16,google,1119\n2026-04-17,newsletter,1000\n2026-04-18,google,1131\n2026-04-18,facebook,557\n2026-04-19,facebook,350\n2026-04-19,google,826\n2026-04-20,newsletter,964\n2026-04-22,newsletter,1613\n2026-04-23,direct,790\n2026-04-24,line,1326\n2026-04-25,google,2116\n2026-04-25,facebook,830\n2026-04-26,direct,383\n2026-04-27,google,1831\n2026-04-27,facebook,639\n2026-04-28,facebook,1452\n2026-04-29,facebook,868\n2026-05-01,facebook,1118\n2026-05-01,google,526\n2026-05-02,direct,970\n2026-05-03,direct,549\n2026-05-04,line,955\n2026-05-05,direct,167\n2026-05-06,direct,2077\n2026-05-07,google,2393\n2026-05-07,facebook,551\n2026-05-08,facebook,1077\n2026-05-08,google,1580\n2026-05-09,google,2354\n2026-05-10,facebook,1418\n2026-05-11,newsletter,793\n2026-05-12,newsletter,2191\n2026-05-13,line,942\n2026-05-14,line,117\n2026-05-15,google,1262\n2026-05-15,facebook,532\n2026-05-16,line,957\n2026-05-18,facebook,1644\n2026-05-18,google,374\n2026-05-19,newsletter,2304\n2026-05-20,direct,601\n2026-05-21,direct,1025\n2026-05-22,facebook,641\n2026-05-22,google,823\n2026-05-23,line,1314\n2026-05-24,direct,2087\n2026-05-25,facebook,1577\n2026-05-27,newsletter,867\n2026-05-28,line,191\n2026-05-29,direct,485\n2026-05-30,newsletter,781\n2026-05-31,newsletter,870\n2026-06-01,facebook,1468\n2026-06-02,direct,723\n2026-06-03,line,1155\n2026-06-04,direct,1593\n2026-06-05,newsletter,1478\n2026-06-06,direct,276\n2026-06-07,line,541\n2026-06-08,google,810\n2026-06-08,facebook,634\n2026-06-09,google,558\n2026-06-09,facebook,481\n2026-06-10,facebook,846\n2026-06-10,google,1469\n2026-06-11,newsletter,66\n2026-06-12,direct,863\n2026-06-13,direct,353\n2026-06-14,line,241\n2026-06-15,google,439\n2026-06-15,facebook,842\n2026-06-16,newsletter,45\n2026-06-17,facebook,875\n2026-06-17,google,1288\n2026-06-18,facebook,1921\n2026-06-18,google,1455\n2026-06-19,newsletter,1843\n2026-06-20,direct,1288\n2026-06-21,newsletter,463\n2026-06-22,direct,955\n2026-06-24,google,891\n2026-06-25,facebook,1427\n2026-06-25,google,723\n2026-06-26,facebook,884\n2026-06-26,google,1041\n2026-06-27,newsletter,839\n2026-06-28,direct,337\n2026-06-29,facebook,1972\n2026-06-29,google,1058\n2026-01-01,facebook,2462\n2026-01-01,google,384\n2026-01-02,facebook,138\n2026-01-02,google,809\n2026-01-03,newsletter,1087\n2026-01-04,newsletter,554\n2026-01-06,google,2233\n2026-01-07,newsletter,1731\n2026-01-08,google,86\n2026-01-09,direct,859\n2026-01-10,facebook,1115\n2026-01-10,google,267\n2026-01-11,direct,1744\n2026-01-12,newsletter,835\n2026-01-13,google,907\n2026-01-13,facebook,841\n2026-01-14,line,443\n2026-01-15,line,2472\n2026-01-16,direct,1026\n2026-01-18,direct,1810\n2026-01-19,line,871\n2026-01-20,line,1751\n2026-01-21,google,612\n2026-01-21,facebook,832\n2026-01-22,newsletter,359\n2026-01-23,facebook,1163\n2026-01-23,google,677\n2026-01-24,google,1552\n2026-01-24,facebook,173\n2026-01-25,google,1147\n2026-01-25,facebook,1629\n2026-01-26,line,1638\n2026-01-27,line,166\n2026-01-28,direct,898\n2026-01-29,facebook,1231\n2026-01-29,google,2438\n2026-01-30,newsletter,2095\n2026-01-31,newsletter,1603\n2026-02-01,newsletter,2701\n2026-02-02,facebook,1189\n2026-02-02,google,440\n2026-02-03,newsletter,539\n2026-02-04,google,758\n2026-02-04,facebook,88\n2026-02-05,google,664\n2026-02-05,facebook,543\n2026-02-06,google,817\n2026-02-06,facebook,1103\n2026-02-07,direct,599\n2026-02-08,newsletter,1483\n2026-02-09,google,636\n2026-02-09,facebook,1381\n2026-02-10,facebook,2794\n2026-02-10,google,287\n2026-02-11,google,1009\n2026-02-11,facebook,696\n2026-02-12,direct,1702\n2026-02-13,newsletter,741\n2026-02-15,direct,1049\n2026-02-16,direct,1667\n2026-02-17,direct,933\n2026-02-18,facebook,905\n2026-02-19,google,139\n2026-02-19,facebook,883\n2026-02-20,newsletter,2028\n2026-02-21,google,1660\n2026-02-22,facebook,399\n2026-02-23,line,2401\n2026-02-24,google,604\n2026-02-24,facebook,724\n2026-02-25,line,1617\n2026-02-26,direct,760\n2026-02-27,facebook,1287\n2026-02-27,google,1215\n2026-02-28,direct,1531\n2026-03-01,newsletter,811\n2026-03-02,direct,1311\n2026-03-03,line,2156\n2026-03-04,direct,1974\n2026-03-06,line,1489\n2026-03-07,direct,28\n2026-03-08,google,2140\n2026-03-08,facebook,861\n2026-03-09,google,1715\n2026-03-09,facebook,613\n2026-03-10,google,856\n2026-03-10,facebook,1390\n2026-03-11,newsletter,667\n2026-03-12,facebook,1252\n2026-03-12,google,116\n2026-03-13,line,58\n2026-03-14,newsletter,727\n2026-03-15,facebook,524\n2026-03-15,google,1101\n2026-03-16,newsletter,167\n2026-03-17,direct,457\n2026-03-18,line,1150\n2026-03-19,newsletter,1032\n2026-03-20,google,1358\n2026-03-20,facebook,526\n2026-03-22,line,1255\n2026-03-23,direct,1505\n2026-03-24,direct,985\n2026-03-25,direct,1542\n2026-03-26,newsletter,1569\n2026-03-29,facebook,1736\n2026-03-29,google,831\n2026-03-30,line,587\n2026-03-31,line,1426\n2026-04-01,direct,1460\n2026-04-02,newsletter,809\n2026-04-03,line,1592\n2026-04-04,direct,1963\n2026-04-05,direct,414\n2026-04-06,newsletter,703\n2026-04-07,google,1636\n2026-04-07,facebook,111\n2026-04-08,newsletter,770\n2026-04-09,facebook,568\n2026-04-09,google,617\n2026-04-10,direct,1440\n2026-04-11,newsletter,1393\n2026-04-12,line,599\n2026-04-13,facebook,806\n2026-04-13,google,1552\n2026-04-14,google,54\n2026-04-15,newsletter,48\n2026-04-16,newsletter,1327\n2026-04-17,facebook,807\n2026-04-17,google,1209\n2026-04-18,newsletter,1979\n2026-04-19,newsletter,342\n2026-04-20,facebook,1489\n2026-04-20,google,521\n2026-04-21,direct,817\n2026-04-22,facebook,376\n2026-04-22,google,1100\n2026-04-24,direct,1440\n2026-04-25,newsletter,1314\n2026-04-26,line,1313\n2026-04-27,newsletter,672\n2026-04-28,newsletter,925\n2026-04-29,newsletter,1507\n2026-04-30,direct,414\n2026-05-01,newsletter,532\n2026-05-02,line,718\n2026-05-03,line,2004\n2026-05-04,direct,429\n2026-05-05,line,1305\n2026-05-06,line,906\n2026-05-07,newsletter,1679\n2026-05-08,newsletter,585\n2026-05-09,newsletter,882\n2026-05-10,newsletter,638\n2026-05-11,facebook,1421\n2026-05-12,facebook,597\n2026-05-13,direct,568\n2026-05-15,newsletter,1923\n2026-05-16,direct,3083\n2026-05-17,google,2068\n2026-05-17,facebook,1663\n2026-05-18,newsletter,1895\n2026-05-19,facebook,1543\n2026-05-20,line,2162\n2026-05-21,line,889\n2026-05-22,newsletter,360\n2026-05-23,direct,129\n2026-05-24,line,443\n2026-05-25,newsletter,904\n2026-05-26,facebook,1002\n2026-05-26,google,1028\n2026-05-27,facebook,2161\n2026-05-28,direct,2417\n2026-05-29,line,1059\n2026-05-30,facebook,1038\n2026-05-30,google,1451\n2026-05-31,facebook,1902\n2026-05-31,google,369\n2026-06-01,newsletter,786\n2026-06-02,line,285\n2026-06-03,direct,598\n2026-06-04,line,1670\n2026-06-05,facebook,1807\n2026-06-05,google,156\n2026-06-06,line,1652\n2026-06-07,direct,419\n2026-06-08,newsletter,1496\n2026-06-09,newsletter,1151\n2026-06-10,newsletter,1427\n2026-06-11,facebook,796\n2026-06-11,google,301\n2026-06-12,line,1397\n2026-06-13,line,1383\n2026-06-14,direct,2848\n2026-06-15,newsletter,2562\n2026-06-16,google,1932\n2026-06-16,facebook,1723\n2026-06-17,newsletter,1807\n2026-06-18,newsletter,483\n2026-06-19,facebook,558\n2026-06-19,google,1521\n2026-06-20,line,1353\n2026-06-21,facebook,1590\n2026-06-21,google,1072\n2026-06-22,line,1299\n2026-06-23,line,992\n2026-06-24,newsletter,519\n2026-06-26,newsletter,340\n2026-06-27,google,1354\n2026-06-27,facebook,130\n2026-06-28,line,2069\n"
+  },
+  {
+   "question": "Weekly total sessions by visit_date using date_trunc",
+   "kind": "example",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 1,
+   "seconds": 2.4,
+   "sql": "SELECT\n    date_trunc('week', \"web_traffic\".\"visit_date\") AS \"week\",\n    SUM(\"web_traffic\".\"sessions\") AS \"total_sessions\"\nFROM\n    \"web_traffic\"\nGROUP BY\n    \"week\"\nORDER BY\n    \"week\"",
+   "error": null,
+   "n_rows": 27,
+   "columns": [
+    "week",
+    "total_sessions"
+   ],
+   "csv": "week,total_sessions\n2025-12-29T00:00:00.000000,15946\n2026-01-05T00:00:00.000000,32921\n2026-01-12T00:00:00.000000,33017\n2026-01-19T00:00:00.000000,31763\n2026-01-26T00:00:00.000000,36837\n2026-02-02T00:00:00.000000,32055\n2026-02-09T00:00:00.000000,33886\n2026-02-16T00:00:00.000000,29955\n2026-02-23T00:00:00.000000,28793\n2026-03-02T00:00:00.000000,37036\n2026-03-09T00:00:00.000000,31276\n2026-03-16T00:00:00.000000,31414\n2026-03-23T00:00:00.000000,33913\n2026-03-30T00:00:00.000000,34675\n2026-04-06T00:00:00.000000,31530\n2026-04-13T00:00:00.000000,32998\n2026-04-20T00:00:00.000000,28759\n2026-04-27T00:00:00.000000,28674\n2026-05-04T00:00:00.000000,33742\n2026-05-11T00:00:00.000000,35802\n2026-05-18T00:00:00.000000,32933\n2026-05-25T00:00:00.000000,30252\n2026-06-01T00:00:00.000000,32253\n2026-06-08T00:00:00.000000,29725\n2026-06-15T00:00:00.000000,35349\n2026-06-22T00:00:00.000000,26720\n2026-06-29T00:00:00.000000,4869\n",
+   "full": "week,total_sessions\n2025-12-29T00:00:00.000000,15946\n2026-01-05T00:00:00.000000,32921\n2026-01-12T00:00:00.000000,33017\n2026-01-19T00:00:00.000000,31763\n2026-01-26T00:00:00.000000,36837\n2026-02-02T00:00:00.000000,32055\n2026-02-09T00:00:00.000000,33886\n2026-02-16T00:00:00.000000,29955\n2026-02-23T00:00:00.000000,28793\n2026-03-02T00:00:00.000000,37036\n2026-03-09T00:00:00.000000,31276\n2026-03-16T00:00:00.000000,31414\n2026-03-23T00:00:00.000000,33913\n2026-03-30T00:00:00.000000,34675\n2026-04-06T00:00:00.000000,31530\n2026-04-13T00:00:00.000000,32998\n2026-04-20T00:00:00.000000,28759\n2026-04-27T00:00:00.000000,28674\n2026-05-04T00:00:00.000000,33742\n2026-05-11T00:00:00.000000,35802\n2026-05-18T00:00:00.000000,32933\n2026-05-25T00:00:00.000000,30252\n2026-06-01T00:00:00.000000,32253\n2026-06-08T00:00:00.000000,29725\n2026-06-15T00:00:00.000000,35349\n2026-06-22T00:00:00.000000,26720\n2026-06-29T00:00:00.000000,4869\n"
+  },
+  {
+   "question": "Which source brings the most sessions to /pricing?",
+   "kind": "example",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.7,
+   "sql": "SELECT source, SUM(sessions) AS total_sessions\nFROM web_traffic\nWHERE page = '/pricing'\nGROUP BY source\nORDER BY total_sessions DESC\nLIMIT 1",
+   "error": null,
+   "n_rows": 1,
+   "columns": [
+    "source",
+    "total_sessions"
+   ],
+   "csv": "source,total_sessions\nline,39040\n",
+   "full": "source,total_sessions\nline,39040\n"
+  },
+  {
+   "question": "Daily sessions trend by source",
+   "kind": "hard",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.5,
+   "sql": "SELECT\n    visit_date,\n    source,\n    sessions\nFROM\n    web_traffic\nORDER BY\n    visit_date,\n    source",
+   "error": null,
+   "n_rows": 1800,
+   "columns": [
+    "visit_date",
+    "source",
+    "sessions"
+   ],
+   "csv": "visit_date,source,sessions\n2026-01-01,direct,193\n2026-01-01,direct,359\n2026-01-01,facebook,569\n2026-01-01,facebook,287\n2026-01-01,facebook,432\n2026-01-01,facebook,816\n2026-01-01,facebook,358\n2026-01-01,google,384\n2026-01-01,line,511\n2026-01-01,newsletter,866\n2026-01-02,direct,768\n2026-01-02,direct,471\n2026-01-02,direct,292\n2026-01-02,facebook,115\n2026-01-02,facebook,23\n2026-01-02,google,809\n2026-01-02,line,278\n2026-01-02,line,898\n2026-01-02,newsletter,76\n2026-01-02,newsletter,241\n2026-01-03,direct,706\n2026-01-03,facebook,558\n2026-01-03,facebook,106\n2026-01-03,facebook,277\n2026-01-03,google,675\n2026-01-03,line,111\n2026-01-03,line,364\n2026-01-03,line,181\n2026-01-03,newsletter,318\n2026-01-03,newsletter,769\n",
+   "full": "visit_date,source,sessions\n2026-01-01,direct,193\n2026-01-01,direct,359\n2026-01-01,facebook,569\n2026-01-01,facebook,287\n2026-01-01,facebook,432\n2026-01-01,facebook,816\n2026-01-01,facebook,358\n2026-01-01,google,384\n2026-01-01,line,511\n2026-01-01,newsletter,866\n2026-01-02,direct,768\n2026-01-02,direct,471\n2026-01-02,direct,292\n2026-01-02,facebook,115\n2026-01-02,facebook,23\n2026-01-02,google,809\n2026-01-02,line,278\n2026-01-02,line,898\n2026-01-02,newsletter,76\n2026-01-02,newsletter,241\n2026-01-03,direct,706\n2026-01-03,facebook,558\n2026-01-03,facebook,106\n2026-01-03,facebook,277\n2026-01-03,google,675\n2026-01-03,line,111\n2026-01-03,line,364\n2026-01-03,line,181\n2026-01-03,newsletter,318\n2026-01-03,newsletter,769\n2026-01-04,direct,354\n2026-01-04,direct,211\n2026-01-04,direct,325\n2026-01-04,direct,347\n2026-01-04,facebook,73\n2026-01-04,facebook,187\n2026-01-04,google,102\n2026-01-04,google,685\n2026-01-04,line,297\n2026-01-04,newsletter,554\n2026-01-05,direct,866\n2026-01-05,direct,694\n2026-01-05,direct,643\n2026-01-05,facebook,609\n2026-01-05,facebook,199\n2026-01-05,google,715\n2026-01-05,google,114\n2026-01-05,google,271\n2026-01-05,newsletter,765\n2026-01-05,newsletter,812\n2026-01-06,direct,180\n2026-01-06,direct,172\n2026-01-06,google,776\n2026-01-06,google,741\n2026-01-06,google,716\n2026-01-06,line,144\n2026-01-06,line,74\n2026-01-06,line,810\n2026-01-06,line,376\n2026-01-06,newsletter,603\n2026-01-07,direct,224\n2026-01-07,direct,216\n2026-01-07,direct,496\n2026-01-07,facebook,449\n2026-01-07,google,505\n2026-01-07,line,589\n2026-01-07,newsletter,189\n2026-01-07,newsletter,126\n2026-01-07,newsletter,659\n2026-01-07,newsletter,757\n2026-01-08,direct,722\n2026-01-08,direct,662\n2026-01-08,direct,150\n2026-01-08,direct,201\n2026-01-08,google,86\n2026-01-08,line,857\n2026-01-08,line,61\n2026-01-08,line,669\n2026-01-08,newsletter,752\n2026-01-08,newsletter,38\n2026-01-09,direct,859\n2026-01-09,facebook,303\n2026-01-09,facebook,362\n2026-01-09,google,880\n2026-01-09,google,558\n2026-01-09,line,555\n2026-01-09,line,36\n2026-01-09,newsletter,777\n2026-01-09,newsletter,355\n2026-01-09,newsletter,842\n2026-01-10,direct,50\n2026-01-10,direct,460\n2026-01-10,direct,880\n2026-01-10,facebook,478\n2026-01-10,facebook,637\n2026-01-10,google,267\n2026-01-10,line,247\n2026-01-10,line,263\n2026-01-10,newsletter,364\n2026-01-10,newsletter,79\n2026-01-11,direct,632\n2026-01-11,direct,393\n2026-01-11,direct,719\n2026-01-11,facebook,297\n2026-01-11,facebook,779\n2026-01-11,line,336\n2026-01-11,line,85\n2026-01-11,line,736\n2026-01-11,newsletter,106\n2026-01-11,newsletter,898\n2026-01-12,direct,817\n2026-01-12,direct,201\n2026-01-12,facebook,288\n2026-01-12,facebook,292\n2026-01-12,google,865\n2026-01-12,google,297\n2026-01-12,line,641\n2026-01-12,line,626\n2026-01-12,newsletter,304\n2026-01-12,newsletter,531\n2026-01-13,direct,228\n2026-01-13,direct,844\n2026-01-13,facebook,820\n2026-01-13,facebook,21\n2026-01-13,google,803\n2026-01-13,google,104\n2026-01-13,line,714\n2026-01-13,line,20\n2026-01-13,newsletter,62\n2026-01-13,newsletter,769\n2026-01-14,direct,413\n2026-01-14,direct,239\n2026-01-14,direct,648\n2026-01-14,google,219\n2026-01-14,google,467\n2026-01-14,line,443\n2026-01-14,newsletter,394\n2026-01-14,newsletter,760\n2026-01-14,newsletter,867\n2026-01-14,newsletter,323\n2026-01-15,direct,115\n2026-01-15,facebook,765\n2026-01-15,google,374\n2026-01-15,google,150\n2026-01-15,line,708\n2026-01-15,line,380\n2026-01-15,line,717\n2026-01-15,line,667\n2026-01-15,newsletter,155\n2026-01-15,newsletter,806\n2026-01-16,direct,549\n2026-01-16,direct,64\n2026-01-16,direct,192\n2026-01-16,direct,221\n2026-01-16,google,574\n2026-01-16,google,20\n2026-01-16,google,590\n2026-01-16,line,884\n2026-01-16,line,571\n2026-01-16,newsletter,672\n2026-01-17,facebook,50\n2026-01-17,facebook,39\n2026-01-17,google,531\n2026-01-17,google,631\n2026-01-17,google,722\n2026-01-17,line,298\n2026-01-17,line,140\n2026-01-17,line,236\n2026-01-17,newsletter,783\n2026-01-17,newsletter,736\n2026-01-18,direct,527\n2026-01-18,direct,544\n2026-01-18,direct,739\n2026-01-18,facebook,669\n2026-01-18,facebook,897\n2026-01-18,facebook,507\n2026-01-18,google,359\n2026-01-18,line,586\n2026-01-18,newsletter,308\n2026-01-18,newsletter,521\n2026-01-19,direct,894\n2026-01-19,direct,499\n2026-01-19,direct,658\n2026-01-19,facebook,30\n2026-01-19,facebook,63\n2026-01-19,google,109\n2026-01-19,google,411\n2026-01-19,line,871\n2026-01-19,newsletter,674\n2026-01-19,newsletter,885\n2026-01-20,direct,357\n2026-01-20,facebook,197\n2026-01-20,facebook,827\n2026-01-20,google,872\n2026-01-20,google,442\n2026-01-20,line,821\n2026-01-20,line,681\n2026-01-20,line,249\n2026-01-20,newsletter,75\n2026-01-20,newsletter,211\n2026-01-21,direct,642\n2026-01-21,direct,649\n2026-01-21,facebook,171\n2026-01-21,facebook,661\n2026-01-21,google,429\n2026-01-21,google,183\n2026-01-21,line,487\n2026-01-21,line,298\n2026-01-21,line,475\n2026-01-21,newsletter,47\n2026-01-22,direct,433\n2026-01-22,direct,892\n2026-01-22,direct,780\n2026-01-22,direct,397\n2026-01-22,facebook,537\n2026-01-22,google,824\n2026-01-22,google,507\n2026-01-22,line,341\n2026-01-22,line,143\n2026-01-22,newsletter,359\n2026-01-23,facebook,761\n2026-01-23,facebook,402\n2026-01-23,google,83\n2026-01-23,google,74\n2026-01-23,google,520\n2026-01-23,line,384\n2026-01-23,line,737\n2026-01-23,newsletter,81\n2026-01-23,newsletter,759\n2026-01-23,newsletter,774\n2026-01-24,direct,526\n2026-01-24,facebook,173\n2026-01-24,google,455\n2026-01-24,google,739\n2026-01-24,google,358\n2026-01-24,line,554\n2026-01-24,line,725\n2026-01-24,newsletter,307\n2026-01-24,newsletter,59\n2026-01-24,newsletter,274\n2026-01-25,direct,229\n2026-01-25,direct,339\n2026-01-25,facebook,661\n2026-01-25,facebook,470\n2026-01-25,facebook,498\n2026-01-25,google,205\n2026-01-25,google,785\n2026-01-25,google,157\n2026-01-25,line,260\n2026-01-25,line,333\n2026-01-26,direct,850\n2026-01-26,direct,128\n2026-01-26,facebook,842\n2026-01-26,facebook,673\n2026-01-26,facebook,165\n2026-01-26,line,800\n2026-01-26,line,389\n2026-01-26,line,449\n2026-01-26,newsletter,827\n2026-01-26,newsletter,421\n2026-01-27,direct,341\n2026-01-27,direct,85\n2026-01-27,facebook,599\n2026-01-27,facebook,672\n2026-01-27,facebook,725\n2026-01-27,google,180\n2026-01-27,google,833\n2026-01-27,google,40\n2026-01-27,line,166\n2026-01-27,newsletter,708\n2026-01-28,direct,77\n2026-01-28,direct,161\n2026-01-28,direct,660\n2026-01-28,facebook,454\n2026-01-28,google,29\n2026-01-28,google,886\n2026-01-28,line,558\n2026-01-28,line,864\n2026-01-28,line,94\n2026-01-28,newsletter,733\n2026-01-29,direct,488\n2026-01-29,direct,684\n2026-01-29,direct,486\n2026-01-29,facebook,190\n2026-01-29,facebook,485\n2026-01-29,facebook,556\n2026-01-29,google,843\n2026-01-29,google,738\n2026-01-29,google,857\n2026-01-29,line,508\n2026-01-30,facebook,273\n2026-01-30,facebook,645\n2026-01-30,facebook,576\n2026-01-30,google,631\n2026-01-30,line,505\n2026-01-30,line,819\n2026-01-30,newsletter,192\n2026-01-30,newsletter,661\n2026-01-30,newsletter,857\n2026-01-30,newsletter,385\n2026-01-31,direct,231\n2026-01-31,direct,673\n2026-01-31,direct,592\n2026-01-31,facebook,85\n2026-01-31,facebook,484\n2026-01-31,line,844\n2026-01-31,line,499\n2026-01-31,line,785\n2026-01-31,newsletter,814\n2026-01-31,newsletter,789\n2026-02-01,direct,139\n2026-02-01,facebook,121\n2026-02-01,facebook,796\n2026-02-01,google,671\n2026-02-01,line,147\n2026-02-01,line,678\n2026-02-01,newsletter,451\n2026-02-01,newsletter,563\n2026-02-01,newsletter,798\n2026-02-01,newsletter,889\n2026-02-02,direct,828\n2026-02-02,direct,446\n2026-02-02,facebook,470\n2026-02-02,facebook,719\n2026-02-02,google,319\n2026-02-02,google,121\n2026-02-02,line,49\n2026-02-02,line,724\n2026-02-02,line,763\n2026-02-02,newsletter,559\n2026-02-03,direct,864\n2026-02-03,facebook,463\n2026-02-03,facebook,216\n2026-02-03,google,127\n2026-02-03,google,483\n2026-02-03,google,332\n2026-02-03,line,521\n2026-02-03,line,583\n2026-02-03,newsletter,438\n2026-02-03,newsletter,101\n2026-02-04,direct,87\n2026-02-04,facebook,88\n2026-02-04,google,696\n2026-02-04,google,62\n2026-02-04,line,847\n2026-02-04,line,589\n2026-02-04,line,631\n2026-02-04,line,604\n2026-02-04,newsletter,223\n2026-02-04,newsletter,618\n2026-02-05,direct,770\n2026-02-05,direct,517\n2026-02-05,facebook,543\n2026-02-05,google,664\n2026-02-05,line,375\n2026-02-05,line,103\n2026-02-05,line,352\n2026-02-05,newsletter,324\n2026-02-05,newsletter,667\n2026-02-05,newsletter,70\n2026-02-06,direct,36\n2026-02-06,direct,28\n2026-02-06,facebook,314\n2026-02-06,facebook,377\n2026-02-06,facebook,412\n2026-02-06,google,817\n2026-02-06,line,715\n2026-02-06,newsletter,422\n2026-02-06,newsletter,506\n2026-02-06,newsletter,531\n2026-02-07,direct,599\n2026-02-07,facebook,836\n2026-02-07,facebook,618\n2026-02-07,facebook,552\n2026-02-07,google,500\n2026-02-07,google,333\n2026-02-07,google,898\n2026-02-07,line,107\n2026-02-07,line,69\n2026-02-07,newsletter,745\n2026-02-08,direct,747\n2026-02-08,direct,276\n2026-02-08,direct,563\n2026-02-08,direct,844\n2026-02-08,google,250\n2026-02-08,line,26\n2026-02-08,line,495\n2026-02-08,newsletter,479\n2026-02-08,newsletter,609\n2026-02-08,newsletter,395\n2026-02-09,direct,235\n2026-02-09,direct,588\n2026-02-09,facebook,855\n2026-02-09,facebook,526\n2026-02-09,google,317\n2026-02-09,google,319\n2026-02-09,line,344\n2026-02-09,line,684\n2026-02-09,newsletter,376\n2026-02-09,newsletter,870\n2026-02-10,direct,100\n2026-02-10,direct,73\n2026-02-10,direct,547\n2026-02-10,facebook,685\n2026-02-10,facebook,791\n2026-02-10,facebook,444\n2026-02-10,facebook,874\n2026-02-10,google,287\n2026-02-10,line,877\n2026-02-10,newsletter,822\n2026-02-11,direct,861\n2026-02-11,direct,157\n2026-02-11,direct,192\n2026-02-11,facebook,696\n2026-02-11,google,844\n2026-02-11,google,165\n2026-02-11,line,298\n2026-02-11,line,641\n2026-02-11,newsletter,849\n2026-02-11,newsletter,363\n2026-02-12,direct,803\n2026-02-12,direct,46\n2026-02-12,direct,853\n2026-02-12,facebook,658\n2026-02-12,facebook,166\n2026-02-12,google,868\n2026-02-12,line,676\n2026-02-12,newsletter,142\n2026-02-12,newsletter,130\n2026-02-12,newsletter,845\n2026-02-13,direct,311\n2026-02-13,facebook,298\n2026-02-13,facebook,282\n2026-02-13,google,60\n2026-02-13,google,404\n2026-02-13,line,766\n2026-02-13,line,410\n2026-02-13,line,204\n2026-02-13,newsletter,496\n2026-02-13,newsletter,245\n2026-02-14,direct,224\n2026-02-14,direct,541\n2026-02-14,direct,225\n2026-02-14,facebook,475\n2026-02-14,google,527\n2026-02-14,google,756\n2026-02-14,google,760\n2026-02-14,newsletter,549\n2026-02-14,newsletter,247\n2026-02-14,newsletter,885\n2026-02-15,direct,135\n2026-02-15,direct,571\n2026-02-15,direct,343\n2026-02-15,google,615\n2026-02-15,google,200\n2026-02-15,line,220\n2026-02-15,line,900\n2026-02-15,line,847\n2026-02-15,newsletter,275\n2026-02-15,newsletter,248\n2026-02-16,direct,798\n2026-02-16,direct,869\n2026-02-16,facebook,782\n2026-02-16,google,62\n2026-02-16,google,546\n2026-02-16,line,224\n2026-02-16,line,401\n2026-02-16,newsletter,428\n2026-02-16,newsletter,745\n2026-02-16,newsletter,242\n2026-02-17,direct,43\n2026-02-17,direct,890\n2026-02-17,facebook,306\n2026-02-17,google,381\n2026-02-17,google,558\n2026-02-17,line,399\n2026-02-17,line,110\n2026-02-17,line,170\n2026-02-17,newsletter,201\n2026-02-17,newsletter,144\n2026-02-18,direct,749\n2026-02-18,direct,208\n2026-02-18,direct,119\n2026-02-18,facebook,253\n2026-02-18,facebook,652\n2026-02-18,line,752\n2026-02-18,line,311\n2026-02-18,newsletter,213\n2026-02-18,newsletter,749\n2026-02-18,newsletter,892\n2026-02-19,direct,82\n2026-02-19,direct,620\n2026-02-19,direct,547\n2026-02-19,direct,120\n2026-02-19,facebook,883\n2026-02-19,google,139\n2026-02-19,line,365\n2026-02-19,line,574\n2026-02-19,newsletter,379\n2026-02-19,newsletter,824\n2026-02-20,direct,262\n2026-02-20,direct,76\n2026-02-20,facebook,542\n2026-02-20,facebook,713\n2026-02-20,line,775\n2026-02-20,line,438\n2026-02-20,newsletter,523\n2026-02-20,newsletter,561\n2026-02-20,newsletter,812\n2026-02-20,newsletter,132\n2026-02-21,direct,208\n2026-02-21,direct,292\n2026-02-21,google,382\n2026-02-21,google,42\n2026-02-21,google,568\n2026-02-21,google,668\n2026-02-21,line,107\n2026-02-21,newsletter,787\n2026-02-21,newsletter,358\n2026-02-21,newsletter,121\n2026-02-22,direct,780\n2026-02-22,direct,513\n2026-02-22,direct,402\n2026-02-22,direct,152\n2026-02-22,direct,551\n2026-02-22,facebook,399\n2026-02-22,line,104\n2026-02-22,line,618\n2026-02-22,newsletter,150\n2026-02-22,newsletter,189\n2026-02-23,direct,363\n2026-02-23,direct,71\n2026-02-23,direct,839\n2026-02-23,google,154\n2026-02-23,google,68\n2026-02-23,line,895\n2026-02-23,line,166\n2026-02-23,line,531\n2026-02-23,line,809\n2026-02-23,newsletter,454\n2026-02-24,direct,792\n2026-02-24,direct,327\n2026-02-24,facebook,44\n2026-02-24,facebook,680\n2026-02-24,google,320\n2026-02-24,google,284\n2026-02-24,line,451\n2026-02-24,line,727\n2026-02-24,newsletter,385\n2026-02-24,newsletter,466\n2026-02-25,direct,470\n2026-02-25,facebook,125\n2026-02-25,facebook,218\n2026-02-25,facebook,422\n2026-02-25,facebook,612\n2026-02-25,line,293\n2026-02-25,line,874\n2026-02-25,line,122\n2026-02-25,line,328\n2026-02-25,newsletter,602\n2026-02-26,direct,760\n2026-02-26,facebook,770\n2026-02-26,facebook,231\n2026-02-26,facebook,151\n2026-02-26,facebook,553\n2026-02-26,google,695\n2026-02-26,google,573\n2026-02-26,google,372\n2026-02-26,line,218\n2026-02-26,newsletter,195\n2026-02-27,direct,185\n2026-02-27,direct,373\n2026-02-27,direct,199\n2026-02-27,facebook,482\n2026-02-27,facebook,629\n2026-02-27,facebook,176\n2026-02-27,google,715\n2026-02-27,google,500\n2026-02-27,line,523\n2026-02-27,newsletter,597\n2026-02-28,direct,446\n2026-02-28,direct,655\n2026-02-28,direct,338\n2026-02-28,direct,92\n2026-02-28,google,106\n2026-02-28,line,219\n2026-02-28,line,199\n2026-02-28,line,279\n2026-02-28,newsletter,329\n2026-02-28,newsletter,281\n2026-03-01,direct,474\n2026-03-01,direct,351\n2026-03-01,direct,435\n2026-03-01,direct,587\n2026-03-01,facebook,195\n2026-03-01,google,151\n2026-03-01,google,184\n2026-03-01,line,592\n2026-03-01,line,280\n2026-03-01,newsletter,811\n2026-03-02,direct,867\n2026-03-02,direct,72\n2026-03-02,direct,372\n2026-03-02,facebook,212\n2026-03-02,facebook,250\n2026-03-02,line,359\n2026-03-02,line,669\n2026-03-02,line,842\n2026-03-02,newsletter,827\n2026-03-02,newsletter,530\n2026-03-03,direct,683\n2026-03-03,direct,238\n2026-03-03,facebook,131\n2026-03-03,facebook,472\n2026-03-03,google,885\n2026-03-03,google,851\n2026-03-03,line,446\n2026-03-03,line,817\n2026-03-03,line,893\n2026-03-03,newsletter,414\n2026-03-04,direct,625\n2026-03-04,direct,676\n2026-03-04,direct,673\n2026-03-04,facebook,143\n2026-03-04,facebook,783\n2026-03-04,google,624\n2026-03-04,google,543\n2026-03-04,google,446\n2026-03-04,line,105\n2026-03-04,newsletter,573\n2026-03-05,facebook,716\n2026-03-05,facebook,689\n2026-03-05,facebook,568\n2026-03-05,facebook,415\n2026-03-05,google,425\n2026-03-05,google,467\n2026-03-05,line,393\n2026-03-05,line,350\n2026-03-05,newsletter,426\n2026-03-05,newsletter,313\n2026-03-06,direct,564\n2026-03-06,facebook,749\n2026-03-06,facebook,335\n2026-03-06,facebook,48\n2026-03-06,facebook,857\n2026-03-06,google,585\n2026-03-06,google,526\n2026-03-06,line,748\n2026-03-06,line,741\n2026-03-06,newsletter,798\n2026-03-07,direct,28\n2026-03-07,facebook,642\n2026-03-07,google,670\n2026-03-07,google,403\n2026-03-07,google,546\n2026-03-07,line,106\n2026-03-07,line,359\n2026-03-07,newsletter,665\n2026-03-07,newsletter,627\n2026-03-07,newsletter,387\n2026-03-08,direct,529\n2026-03-08,direct,545\n2026-03-08,direct,729\n2026-03-08,direct,555\n2026-03-08,facebook,861\n2026-03-08,google,881\n2026-03-08,google,612\n2026-03-08,google,647\n2026-03-08,line,67\n2026-03-08,line,443\n2026-03-09,direct,123\n2026-03-09,direct,338\n2026-03-09,direct,272\n2026-03-09,facebook,613\n2026-03-09,google,152\n2026-03-09,google,855\n2026-03-09,google,708\n2026-03-09,line,672\n2026-03-09,line,266\n2026-03-09,newsletter,256\n2026-03-10,direct,765\n2026-03-10,facebook,586\n2026-03-10,facebook,741\n2026-03-10,facebook,63\n2026-03-10,google,240\n2026-03-10,google,616\n2026-03-10,line,834\n2026-03-10,line,183\n2026-03-10,line,352\n2026-03-10,newsletter,145\n2026-03-11,direct,550\n2026-03-11,facebook,620\n2026-03-11,facebook,834\n2026-03-11,facebook,785\n2026-03-11,facebook,702\n2026-03-11,google,447\n2026-03-11,google,303\n2026-03-11,line,76\n2026-03-11,line,107\n2026-03-11,newsletter,667\n2026-03-12,direct,288\n2026-03-12,facebook,119\n2026-03-12,facebook,694\n2026-03-12,facebook,439\n2026-03-12,google,116\n2026-03-12,line,252\n2026-03-12,line,730\n2026-03-12,line,311\n2026-03-12,newsletter,582\n2026-03-12,newsletter,542\n2026-03-13,direct,68\n2026-03-13,direct,81\n2026-03-13,direct,662\n2026-03-13,direct,251\n2026-03-13,direct,759\n2026-03-13,facebook,384\n2026-03-13,google,244\n2026-03-13,google,599\n2026-03-13,line,58\n2026-03-13,newsletter,320\n2026-03-14,direct,253\n2026-03-14,direct,249\n2026-03-14,direct,797\n2026-03-14,facebook,269\n2026-03-14,facebook,783\n2026-03-14,google,215\n2026-03-14,google,735\n2026-03-14,line,200\n2026-03-14,line,844\n2026-03-14,newsletter,727\n2026-03-15,direct,314\n2026-03-15,facebook,524\n2026-03-15,google,227\n2026-03-15,google,874\n2026-03-15,line,208\n2026-03-15,line,722\n2026-03-15,line,715\n2026-03-15,line,717\n2026-03-15,newsletter,239\n2026-03-15,newsletter,294\n2026-03-16,direct,585\n2026-03-16,direct,89\n2026-03-16,direct,163\n2026-03-16,facebook,240\n2026-03-16,facebook,160\n2026-03-16,facebook,523\n2026-03-16,google,605\n2026-03-16,google,585\n2026-03-16,line,578\n2026-03-16,newsletter,167\n2026-03-17,direct,184\n2026-03-17,direct,273\n2026-03-17,facebook,114\n2026-03-17,facebook,703\n2026-03-17,google,140\n2026-03-17,google,273\n2026-03-17,line,689\n2026-03-17,newsletter,65\n2026-03-17,newsletter,673\n2026-03-17,newsletter,107\n2026-03-18,direct,92\n2026-03-18,facebook,321\n2026-03-18,facebook,766\n2026-03-18,google,637\n2026-03-18,line,413\n2026-03-18,line,737\n2026-03-18,newsletter,481\n2026-03-18,newsletter,409\n2026-03-18,newsletter,483\n2026-03-18,newsletter,411\n2026-03-19,direct,844\n2026-03-19,direct,423\n2026-03-19,facebook,409\n2026-03-19,google,394\n2026-03-19,google,734\n2026-03-19,google,262\n2026-03-19,line,876\n2026-03-19,line,844\n2026-03-19,newsletter,273\n2026-03-19,newsletter,759\n2026-03-20,direct,741\n2026-03-20,direct,181\n2026-03-20,facebook,372\n2026-03-20,facebook,154\n2026-03-20,google,862\n2026-03-20,google,496\n2026-03-20,line,501\n2026-03-20,line,674\n2026-03-20,newsletter,418\n2026-03-20,newsletter,418\n2026-03-21,direct,639\n2026-03-21,facebook,891\n2026-03-21,facebook,698\n2026-03-21,facebook,736\n2026-03-21,google,418\n2026-03-21,google,777\n2026-03-21,line,167\n2026-03-21,line,847\n2026-03-21,line,64\n2026-03-21,line,618\n2026-03-22,direct,497\n2026-03-22,facebook,507\n2026-03-22,google,36\n2026-03-22,line,270\n2026-03-22,line,135\n2026-03-22,line,391\n2026-03-22,line,459\n2026-03-22,newsletter,302\n2026-03-22,newsletter,172\n2026-03-22,newsletter,489\n2026-03-23,direct,623\n2026-03-23,direct,882\n2026-03-23,facebook,251\n2026-03-23,google,766\n2026-03-23,google,250\n2026-03-23,line,578\n2026-03-23,line,278\n2026-03-23,newsletter,797\n2026-03-23,newsletter,595\n2026-03-23,newsletter,141\n2026-03-24,direct,96\n2026-03-24,direct,526\n2026-03-24,direct,363\n2026-03-24,facebook,493\n2026-03-24,facebook,818\n2026-03-24,google,894\n2026-03-24,google,180\n2026-03-24,line,395\n2026-03-24,line,726\n2026-03-24,line,631\n2026-03-25,direct,704\n2026-03-25,direct,838\n2026-03-25,facebook,683\n2026-03-25,facebook,238\n2026-03-25,google,766\n2026-03-25,google,780\n2026-03-25,google,790\n2026-03-25,line,430\n2026-03-25,newsletter,29\n2026-03-25,newsletter,451\n2026-03-26,direct,527\n2026-03-26,direct,793\n2026-03-26,facebook,158\n2026-03-26,facebook,533\n2026-03-26,facebook,319\n2026-03-26,google,375\n2026-03-26,line,731\n2026-03-26,newsletter,849\n2026-03-26,newsletter,152\n2026-03-26,newsletter,568\n2026-03-27,direct,738\n2026-03-27,direct,317\n2026-03-27,direct,183\n2026-03-27,facebook,576\n2026-03-27,facebook,33\n2026-03-27,facebook,187\n2026-03-27,google,874\n2026-03-27,line,357\n2026-03-27,line,549\n2026-03-27,line,328\n2026-03-28,direct,787\n2026-03-28,direct,20\n2026-03-28,facebook,434\n2026-03-28,facebook,166\n2026-03-28,google,792\n2026-03-28,google,401\n2026-03-28,newsletter,418\n2026-03-28,newsletter,871\n2026-03-28,newsletter,42\n2026-03-28,newsletter,78\n2026-03-29,facebook,397\n2026-03-29,facebook,472\n2026-03-29,facebook,794\n2026-03-29,facebook,73\n2026-03-29,google,831\n2026-03-29,line,190\n2026-03-29,line,171\n2026-03-29,line,570\n2026-03-29,line,696\n2026-03-29,newsletter,571\n2026-03-30,direct,307\n2026-03-30,direct,471\n2026-03-30,facebook,259\n2026-03-30,facebook,584\n2026-03-30,facebook,859\n2026-03-30,google,587\n2026-03-30,google,355\n2026-03-30,line,587\n2026-03-30,newsletter,295\n2026-03-30,newsletter,327\n2026-03-31,direct,47\n2026-03-31,facebook,830\n2026-03-31,google,572\n2026-03-31,google,123\n2026-03-31,google,45\n2026-03-31,line,704\n2026-03-31,line,569\n2026-03-31,line,153\n2026-03-31,newsletter,732\n2026-03-31,newsletter,281\n2026-04-01,direct,482\n2026-04-01,direct,190\n2026-04-01,direct,788\n2026-04-01,facebook,646\n2026-04-01,facebook,488\n2026-04-01,facebook,498\n2026-04-01,line,151\n2026-04-01,newsletter,221\n2026-04-01,newsletter,762\n2026-04-01,newsletter,897\n2026-04-02,direct,552\n2026-04-02,facebook,893\n2026-04-02,facebook,460\n2026-04-02,google,467\n2026-04-02,google,187\n2026-04-02,google,547\n2026-04-02,line,449\n2026-04-02,line,300\n2026-04-02,newsletter,629\n2026-04-02,newsletter,180\n2026-04-03,direct,662\n2026-04-03,direct,838\n2026-04-03,facebook,525\n2026-04-03,facebook,759\n2026-04-03,google,713\n2026-04-03,google,768\n2026-04-03,line,849\n2026-04-03,line,743\n2026-04-03,newsletter,613\n2026-04-03,newsletter,809\n2026-04-04,direct,97\n2026-04-04,direct,809\n2026-04-04,direct,629\n2026-04-04,direct,428\n2026-04-04,facebook,684\n2026-04-04,google,752\n2026-04-04,google,550\n2026-04-04,google,625\n2026-04-04,line,262\n2026-04-04,line,145\n2026-04-05,direct,106\n2026-04-05,direct,308\n2026-04-05,facebook,757\n2026-04-05,facebook,615\n2026-04-05,facebook,607\n2026-04-05,google,497\n2026-04-05,line,139\n2026-04-05,line,23\n2026-04-05,newsletter,686\n2026-04-05,newsletter,203\n2026-04-06,direct,479\n2026-04-06,facebook,307\n2026-04-06,facebook,641\n2026-04-06,facebook,478\n2026-04-06,facebook,791\n2026-04-06,google,155\n2026-04-06,line,263\n2026-04-06,line,709\n2026-04-06,newsletter,324\n2026-04-06,newsletter,379\n2026-04-07,direct,147\n2026-04-07,facebook,84\n2026-04-07,facebook,27\n2026-04-07,google,836\n2026-04-07,google,800\n2026-04-07,line,506\n2026-04-07,line,99\n2026-04-07,newsletter,591\n2026-04-07,newsletter,748\n2026-04-07,newsletter,91\n2026-04-08,direct,52\n2026-04-08,direct,899\n2026-04-08,facebook,734\n2026-04-08,facebook,436\n2026-04-08,google,294\n2026-04-08,google,426\n2026-04-08,google,843\n2026-04-08,line,427\n2026-04-08,line,842\n2026-04-08,newsletter,770\n2026-04-09,direct,414\n2026-04-09,direct,64\n2026-04-09,direct,248\n2026-04-09,facebook,374\n2026-04-09,facebook,194\n2026-04-09,google,526\n2026-04-09,google,91\n2026-04-09,line,496\n2026-04-09,line,835\n2026-04-09,newsletter,771\n2026-04-10,direct,787\n2026-04-10,direct,384\n2026-04-10,direct,269\n2026-04-10,google,581\n2026-04-10,google,201\n2026-04-10,line,172\n2026-04-10,line,175\n2026-04-10,line,824\n2026-04-10,newsletter,885\n2026-04-10,newsletter,892\n2026-04-11,direct,178\n2026-04-11,direct,37\n2026-04-11,direct,357\n2026-04-11,google,606\n2026-04-11,line,190\n2026-04-11,line,255\n2026-04-11,line,355\n2026-04-11,newsletter,874\n2026-04-11,newsletter,226\n2026-04-11,newsletter,293\n2026-04-12,direct,847\n2026-04-12,facebook,313\n2026-04-12,facebook,676\n2026-04-12,google,200\n2026-04-12,google,589\n2026-04-12,google,745\n2026-04-12,line,169\n2026-04-12,line,430\n2026-04-12,newsletter,382\n2026-04-12,newsletter,447\n2026-04-13,direct,568\n2026-04-13,facebook,806\n2026-04-13,google,767\n2026-04-13,google,785\n2026-04-13,line,609\n2026-04-13,newsletter,433\n2026-04-13,newsletter,323\n2026-04-13,newsletter,253\n2026-04-13,newsletter,214\n2026-04-13,newsletter,588\n2026-04-14,direct,210\n2026-04-14,direct,469\n2026-04-14,google,28\n2026-04-14,google,26\n2026-04-14,line,485\n2026-04-14,line,21\n2026-04-14,line,868\n2026-04-14,line,681\n2026-04-14,newsletter,377\n2026-04-14,newsletter,268\n2026-04-15,direct,581\n2026-04-15,direct,161\n2026-04-15,facebook,746\n2026-04-15,facebook,127\n2026-04-15,facebook,422\n2026-04-15,google,821\n2026-04-15,google,447\n2026-04-15,line,333\n2026-04-15,line,56\n2026-04-15,newsletter,48\n2026-04-16,direct,595\n2026-04-16,direct,604\n2026-04-16,facebook,632\n2026-04-16,facebook,705\n2026-04-16,facebook,774\n2026-04-16,google,677\n2026-04-16,google,442\n2026-04-16,line,853\n2026-04-16,newsletter,495\n2026-04-16,newsletter,832\n2026-04-17,direct,210\n2026-04-17,facebook,807\n2026-04-17,google,735\n2026-04-17,google,160\n2026-04-17,google,314\n2026-04-17,line,591\n2026-04-17,line,754\n2026-04-17,line,469\n2026-04-17,newsletter,773\n2026-04-17,newsletter,227\n2026-04-18,direct,360\n2026-04-18,facebook,146\n2026-04-18,facebook,411\n2026-04-18,google,485\n2026-04-18,google,646\n2026-04-18,line,337\n2026-04-18,line,495\n2026-04-18,newsletter,670\n2026-04-18,newsletter,742\n2026-04-18,newsletter,567\n2026-04-19,direct,148\n2026-04-19,direct,677\n2026-04-19,direct,421\n2026-04-19,facebook,179\n2026-04-19,facebook,171\n2026-04-19,google,826\n2026-04-19,line,541\n2026-04-19,line,664\n2026-04-19,newsletter,71\n2026-04-19,newsletter,271\n2026-04-20,direct,472\n2026-04-20,direct,250\n2026-04-20,facebook,857\n2026-04-20,facebook,632\n2026-04-20,google,521\n2026-04-20,line,87\n2026-04-20,line,342\n2026-04-20,line,51\n2026-04-20,newsletter,531\n2026-04-20,newsletter,433\n2026-04-21,direct,52\n2026-04-21,direct,279\n2026-04-21,direct,486\n2026-04-21,facebook,385\n2026-04-21,facebook,126\n2026-04-21,google,50\n2026-04-21,google,659\n2026-04-21,google,485\n2026-04-21,newsletter,691\n2026-04-21,newsletter,305\n2026-04-22,direct,257\n2026-04-22,direct,129\n2026-04-22,facebook,376\n2026-04-22,google,596\n2026-04-22,google,504\n2026-04-22,line,428\n2026-04-22,newsletter,73\n2026-04-22,newsletter,352\n2026-04-22,newsletter,348\n2026-04-22,newsletter,840\n2026-04-23,direct,264\n2026-04-23,direct,526\n2026-04-23,facebook,141\n2026-04-23,facebook,583\n2026-04-23,facebook,126\n2026-04-23,google,790\n2026-04-23,google,43\n2026-04-23,google,383\n2026-04-23,newsletter,688\n2026-04-23,newsletter,338\n2026-04-24,direct,815\n2026-04-24,direct,242\n2026-04-24,direct,383\n2026-04-24,google,385\n2026-04-24,google,675\n2026-04-24,line,225\n2026-04-24,line,461\n2026-04-24,line,640\n2026-04-24,newsletter,260\n2026-04-24,newsletter,116\n2026-04-25,direct,78\n2026-04-25,facebook,649\n2026-04-25,facebook,181\n2026-04-25,google,768\n2026-04-25,google,894\n2026-04-25,google,454\n2026-04-25,line,103\n2026-04-25,newsletter,138\n2026-04-25,newsletter,442\n2026-04-25,newsletter,734\n2026-04-26,direct,40\n2026-04-26,direct,343\n2026-04-26,facebook,105\n2026-04-26,facebook,702\n2026-04-26,google,846\n2026-04-26,google,874\n2026-04-26,line,456\n2026-04-26,line,518\n2026-04-26,line,339\n2026-04-26,newsletter,414\n2026-04-27,direct,399\n2026-04-27,direct,238\n2026-04-27,direct,55\n2026-04-27,facebook,204\n2026-04-27,facebook,435\n2026-04-27,google,398\n2026-04-27,google,871\n2026-04-27,google,425\n2026-04-27,google,137\n2026-04-27,newsletter,672\n2026-04-28,direct,528\n2026-04-28,direct,741\n2026-04-28,facebook,126\n2026-04-28,facebook,357\n2026-04-28,facebook,356\n2026-04-28,facebook,613\n2026-04-28,newsletter,41\n2026-04-28,newsletter,193\n2026-04-28,newsletter,378\n2026-04-28,newsletter,313\n2026-04-29,direct,826\n2026-04-29,direct,163\n2026-04-29,direct,467\n2026-04-29,facebook,50\n2026-04-29,facebook,358\n2026-04-29,facebook,460\n2026-04-29,line,820\n2026-04-29,newsletter,364\n2026-04-29,newsletter,327\n2026-04-29,newsletter,816\n2026-04-30,direct,180\n2026-04-30,direct,234\n2026-04-30,facebook,157\n2026-04-30,facebook,64\n2026-04-30,facebook,524\n2026-04-30,google,268\n2026-04-30,google,577\n2026-04-30,newsletter,577\n2026-04-30,newsletter,230\n2026-04-30,newsletter,243\n2026-05-01,direct,140\n2026-05-01,facebook,342\n2026-05-01,facebook,776\n2026-05-01,google,347\n2026-05-01,google,179\n2026-05-01,line,649\n2026-05-01,line,331\n2026-05-01,line,493\n2026-05-01,newsletter,73\n2026-05-01,newsletter,459\n2026-05-02,direct,170\n2026-05-02,direct,800\n2026-05-02,google,306\n2026-05-02,google,767\n2026-05-02,google,304\n2026-05-02,line,184\n2026-05-02,line,534\n2026-05-02,newsletter,303\n2026-05-02,newsletter,522\n2026-05-02,newsletter,215\n2026-05-03,direct,549\n2026-05-03,facebook,841\n2026-05-03,facebook,883\n2026-05-03,google,372\n2026-05-03,google,849\n2026-05-03,line,288\n2026-05-03,line,864\n2026-05-03,line,852\n2026-05-03,newsletter,70\n2026-05-03,newsletter,27\n2026-05-04,direct,121\n2026-05-04,direct,308\n2026-05-04,facebook,200\n2026-05-04,facebook,448\n2026-05-04,google,390\n2026-05-04,google,315\n2026-05-04,line,240\n2026-05-04,line,715\n2026-05-04,newsletter,616\n2026-05-04,newsletter,614\n2026-05-05,direct,167\n2026-05-05,facebook,564\n2026-05-05,facebook,573\n2026-05-05,google,734\n2026-05-05,google,465\n2026-05-05,line,365\n2026-05-05,line,684\n2026-05-05,line,256\n2026-05-05,newsletter,867\n2026-05-05,newsletter,574\n2026-05-06,direct,569\n2026-05-06,direct,197\n2026-05-06,direct,822\n2026-05-06,direct,489\n2026-05-06,facebook,478\n2026-05-06,facebook,806\n2026-05-06,line,65\n2026-05-06,line,495\n2026-05-06,line,346\n2026-05-06,newsletter,351\n2026-05-07,direct,564\n2026-05-07,facebook,551\n2026-05-07,google,900\n2026-05-07,google,667\n2026-05-07,google,826\n2026-05-07,line,562\n2026-05-07,line,386\n2026-05-07,newsletter,730\n2026-05-07,newsletter,177\n2026-05-07,newsletter,772\n2026-05-08,direct,76\n2026-05-08,direct,379\n2026-05-08,direct,236\n2026-05-08,facebook,710\n2026-05-08,facebook,367\n2026-05-08,google,805\n2026-05-08,google,775\n2026-05-08,line,711\n2026-05-08,line,497\n2026-05-08,newsletter,585\n2026-05-09,direct,267\n2026-05-09,direct,330\n2026-05-09,google,572\n2026-05-09,google,664\n2026-05-09,google,761\n2026-05-09,google,357\n2026-05-09,line,85\n2026-05-09,line,251\n2026-05-09,line,635\n2026-05-09,newsletter,882\n2026-05-10,direct,253\n2026-05-10,direct,234\n2026-05-10,facebook,113\n2026-05-10,facebook,858\n2026-05-10,facebook,270\n2026-05-10,facebook,177\n2026-05-10,line,645\n2026-05-10,line,349\n2026-05-10,line,291\n2026-05-10,newsletter,638\n2026-05-11,direct,664\n2026-05-11,direct,183\n2026-05-11,direct,544\n2026-05-11,facebook,640\n2026-05-11,facebook,781\n2026-05-11,line,668\n2026-05-11,line,209\n2026-05-11,line,815\n2026-05-11,line,219\n2026-05-11,newsletter,793\n2026-05-12,direct,352\n2026-05-12,direct,265\n2026-05-12,direct,207\n2026-05-12,facebook,597\n2026-05-12,line,213\n2026-05-12,line,768\n2026-05-12,line,887\n2026-05-12,newsletter,629\n2026-05-12,newsletter,859\n2026-05-12,newsletter,703\n2026-05-13,direct,250\n2026-05-13,direct,298\n2026-05-13,direct,20\n2026-05-13,facebook,690\n2026-05-13,google,473\n2026-05-13,google,106\n2026-05-13,line,672\n2026-05-13,line,108\n2026-05-13,line,162\n2026-05-13,newsletter,877\n2026-05-14,facebook,855\n2026-05-14,facebook,542\n2026-05-14,facebook,452\n2026-05-14,google,322\n2026-05-14,google,863\n2026-05-14,line,117\n2026-05-14,newsletter,840\n2026-05-14,newsletter,258\n2026-05-14,newsletter,546\n2026-05-14,newsletter,110\n2026-05-15,direct,563\n2026-05-15,facebook,116\n2026-05-15,facebook,416\n2026-05-15,google,277\n2026-05-15,google,169\n2026-05-15,google,816\n2026-05-15,line,273\n2026-05-15,newsletter,616\n2026-05-15,newsletter,649\n2026-05-15,newsletter,658\n2026-05-16,direct,864\n2026-05-16,direct,846\n2026-05-16,direct,687\n2026-05-16,direct,686\n2026-05-16,facebook,775\n2026-05-16,facebook,883\n2026-05-16,line,208\n2026-05-16,line,749\n2026-05-16,newsletter,70\n2026-05-16,newsletter,801\n2026-05-17,direct,427\n2026-05-17,direct,699\n2026-05-17,direct,266\n2026-05-17,facebook,729\n2026-05-17,facebook,549\n2026-05-17,facebook,385\n2026-05-17,google,252\n2026-05-17,google,696\n2026-05-17,google,223\n2026-05-17,google,897\n2026-05-18,direct,768\n2026-05-18,direct,593\n2026-05-18,facebook,279\n2026-05-18,facebook,834\n2026-05-18,facebook,531\n2026-05-18,google,56\n2026-05-18,google,318\n2026-05-18,newsletter,795\n2026-05-18,newsletter,697\n2026-05-18,newsletter,403\n2026-05-19,direct,282\n2026-05-19,facebook,489\n2026-05-19,facebook,868\n2026-05-19,facebook,186\n2026-05-19,line,362\n2026-05-19,line,165\n2026-05-19,newsletter,818\n2026-05-19,newsletter,709\n2026-05-19,newsletter,514\n2026-05-19,newsletter,263\n2026-05-20,direct,22\n2026-05-20,direct,579\n2026-05-20,facebook,448\n2026-05-20,google,853\n2026-05-20,line,365\n2026-05-20,line,481\n2026-05-20,line,893\n2026-05-20,line,423\n2026-05-20,newsletter,315\n2026-05-20,newsletter,354\n2026-05-21,direct,238\n2026-05-21,direct,787\n2026-05-21,facebook,168\n2026-05-21,google,489\n2026-05-21,google,650\n2026-05-21,google,398\n2026-05-21,line,594\n2026-05-21,line,295\n2026-05-21,newsletter,599\n2026-05-21,newsletter,135\n2026-05-22,direct,674\n2026-05-22,direct,742\n2026-05-22,direct,258\n2026-05-22,facebook,641\n2026-05-22,google,823\n2026-05-22,line,565\n2026-05-22,line,596\n2026-05-22,line,771\n2026-05-22,newsletter,115\n2026-05-22,newsletter,245\n2026-05-23,direct,129\n2026-05-23,facebook,55\n2026-05-23,google,656\n2026-05-23,google,296\n2026-05-23,google,502\n2026-05-23,line,599\n2026-05-23,line,59\n2026-05-23,line,656\n2026-05-23,newsletter,869\n2026-05-23,newsletter,407\n2026-05-24,direct,561\n2026-05-24,direct,442\n2026-05-24,direct,353\n2026-05-24,direct,731\n2026-05-24,facebook,578\n2026-05-24,facebook,142\n2026-05-24,google,239\n2026-05-24,google,327\n2026-05-24,line,443\n2026-05-24,newsletter,443\n2026-05-25,direct,793\n2026-05-25,direct,346\n2026-05-25,direct,411\n2026-05-25,facebook,798\n2026-05-25,facebook,779\n2026-05-25,line,613\n2026-05-25,line,308\n2026-05-25,newsletter,63\n2026-05-25,newsletter,221\n2026-05-25,newsletter,620\n2026-05-26,direct,890\n2026-05-26,direct,383\n2026-05-26,direct,266\n2026-05-26,facebook,269\n2026-05-26,facebook,357\n2026-05-26,facebook,189\n2026-05-26,facebook,187\n2026-05-26,google,380\n2026-05-26,google,648\n2026-05-26,line,353\n2026-05-27,direct,554\n2026-05-27,direct,73\n2026-05-27,direct,370\n2026-05-27,facebook,435\n2026-05-27,facebook,827\n2026-05-27,facebook,899\n2026-05-27,line,584\n2026-05-27,line,220\n2026-05-27,newsletter,700\n2026-05-27,newsletter,167\n2026-05-28,direct,538\n2026-05-28,direct,896\n2026-05-28,direct,439\n2026-05-28,direct,544\n2026-05-28,google,473\n2026-05-28,google,128\n2026-05-28,line,191\n2026-05-28,newsletter,118\n2026-05-28,newsletter,812\n2026-05-28,newsletter,134\n2026-05-29,direct,485\n2026-05-29,facebook,514\n2026-05-29,facebook,107\n2026-05-29,google,162\n2026-05-29,google,225\n2026-05-29,line,641\n2026-05-29,line,418\n2026-05-29,newsletter,621\n2026-05-29,newsletter,160\n2026-05-29,newsletter,337\n2026-05-30,direct,335\n2026-05-30,facebook,753\n2026-05-30,facebook,209\n2026-05-30,facebook,76\n2026-05-30,google,253\n2026-05-30,google,681\n2026-05-30,google,517\n2026-05-30,line,802\n2026-05-30,newsletter,674\n2026-05-30,newsletter,107\n2026-05-31,direct,186\n2026-05-31,direct,147\n2026-05-31,facebook,302\n2026-05-31,facebook,729\n2026-05-31,facebook,871\n2026-05-31,google,300\n2026-05-31,google,69\n2026-05-31,line,725\n2026-05-31,newsletter,847\n2026-05-31,newsletter,23\n2026-06-01,direct,304\n2026-06-01,direct,347\n2026-06-01,facebook,406\n2026-06-01,facebook,717\n2026-06-01,facebook,345\n2026-06-01,line,298\n2026-06-01,line,753\n2026-06-01,line,611\n2026-06-01,newsletter,476\n2026-06-01,newsletter,310\n2026-06-02,direct,201\n2026-06-02,direct,291\n2026-06-02,direct,231\n2026-06-02,facebook,199\n2026-06-02,facebook,837\n2026-06-02,google,562\n2026-06-02,line,135\n2026-06-02,line,150\n2026-06-02,newsletter,838\n2026-06-02,newsletter,724\n2026-06-03,direct,348\n2026-06-03,direct,250\n2026-06-03,facebook,808\n2026-06-03,facebook,476\n2026-06-03,google,728\n2026-06-03,google,644\n2026-06-03,line,81\n2026-06-03,line,841\n2026-06-03,line,233\n2026-06-03,newsletter,202\n2026-06-04,direct,515\n2026-06-04,direct,530\n2026-06-04,direct,548\n2026-06-04,facebook,124\n2026-06-04,google,83\n2026-06-04,line,745\n2026-06-04,line,302\n2026-06-04,line,623\n2026-06-04,newsletter,854\n2026-06-04,newsletter,38\n2026-06-05,direct,51\n2026-06-05,direct,694\n2026-06-05,facebook,881\n2026-06-05,facebook,347\n2026-06-05,facebook,272\n2026-06-05,facebook,307\n2026-06-05,google,156\n2026-06-05,line,824\n2026-06-05,newsletter,748\n2026-06-05,newsletter,730\n2026-06-06,direct,276\n2026-06-06,facebook,459\n2026-06-06,facebook,639\n2026-06-06,google,256\n2026-06-06,line,733\n2026-06-06,line,789\n2026-06-06,line,130\n2026-06-06,newsletter,864\n2026-06-06,newsletter,258\n2026-06-06,newsletter,603\n2026-06-07,direct,213\n2026-06-07,direct,206\n2026-06-07,facebook,252\n2026-06-07,facebook,827\n2026-06-07,facebook,894\n2026-06-07,facebook,388\n2026-06-07,google,488\n2026-06-07,google,125\n2026-06-07,google,594\n2026-06-07,line,541\n2026-06-08,direct,21\n2026-06-08,direct,455\n2026-06-08,direct,166\n2026-06-08,facebook,634\n2026-06-08,google,781\n2026-06-08,google,29\n2026-06-08,line,839\n2026-06-08,line,865\n2026-06-08,newsletter,806\n2026-06-08,newsletter,690\n2026-06-09,direct,285\n2026-06-09,facebook,481\n2026-06-09,google,276\n2026-06-09,google,221\n2026-06-09,google,61\n2026-06-09,line,592\n2026-06-09,line,70\n2026-06-09,line,320\n2026-06-09,newsletter,562\n2026-06-09,newsletter,589\n2026-06-10,direct,279\n2026-06-10,direct,149\n2026-06-10,direct,160\n2026-06-10,facebook,563\n2026-06-10,facebook,283\n2026-06-10,google,719\n2026-06-10,google,750\n2026-06-10,newsletter,840\n2026-06-10,newsletter,447\n2026-06-10,newsletter,140\n2026-06-11,direct,65\n2026-06-11,direct,501\n2026-06-11,facebook,796\n2026-06-11,google,210\n2026-06-11,google,91\n2026-06-11,line,347\n2026-06-11,line,318\n2026-06-11,line,112\n2026-06-11,line,559\n2026-06-11,newsletter,66\n2026-06-12,direct,369\n2026-06-12,direct,494\n2026-06-12,facebook,521\n2026-06-12,facebook,896\n2026-06-12,facebook,847\n2026-06-12,google,647\n2026-06-12,line,809\n2026-06-12,line,245\n2026-06-12,line,68\n2026-06-12,line,275\n2026-06-13,direct,353\n2026-06-13,facebook,311\n2026-06-13,facebook,333\n2026-06-13,google,150\n2026-06-13,line,294\n2026-06-13,line,427\n2026-06-13,line,662\n2026-06-13,newsletter,801\n2026-06-13,newsletter,493\n2026-06-13,newsletter,322\n2026-06-14,direct,525\n2026-06-14,direct,757\n2026-06-14,direct,874\n2026-06-14,direct,692\n2026-06-14,facebook,257\n2026-06-14,facebook,83\n2026-06-14,google,368\n2026-06-14,line,241\n2026-06-14,newsletter,345\n2026-06-14,newsletter,128\n2026-06-15,direct,23\n2026-06-15,direct,67\n2026-06-15,facebook,369\n2026-06-15,facebook,473\n2026-06-15,google,112\n2026-06-15,google,327\n2026-06-15,newsletter,803\n2026-06-15,newsletter,473\n2026-06-15,newsletter,615\n2026-06-15,newsletter,671\n2026-06-16,direct,263\n2026-06-16,facebook,324\n2026-06-16,facebook,711\n2026-06-16,facebook,688\n2026-06-16,google,613\n2026-06-16,google,421\n2026-06-16,google,898\n2026-06-16,line,448\n2026-06-16,line,425\n2026-06-16,newsletter,45\n2026-06-17,direct,213\n2026-06-17,direct,830\n2026-06-17,facebook,742\n2026-06-17,facebook,133\n2026-06-17,google,424\n2026-06-17,google,864\n2026-06-17,line,581\n2026-06-17,newsletter,771\n2026-06-17,newsletter,712\n2026-06-17,newsletter,324\n2026-06-18,facebook,386\n2026-06-18,facebook,582\n2026-06-18,facebook,401\n2026-06-18,facebook,552\n2026-06-18,google,899\n2026-06-18,google,556\n2026-06-18,line,494\n2026-06-18,line,472\n2026-06-18,line,640\n2026-06-18,newsletter,483\n2026-06-19,facebook,558\n2026-06-19,google,900\n2026-06-19,google,621\n2026-06-19,line,653\n2026-06-19,line,413\n2026-06-19,line,446\n2026-06-19,line,768\n2026-06-19,newsletter,896\n2026-06-19,newsletter,571\n2026-06-19,newsletter,376\n2026-06-20,direct,617\n2026-06-20,direct,671\n2026-06-20,facebook,104\n2026-06-20,google,680\n2026-06-20,line,825\n2026-06-20,line,528\n2026-06-20,newsletter,270\n2026-06-20,newsletter,104\n2026-06-20,newsletter,632\n2026-06-20,newsletter,553\n2026-06-21,direct,190\n2026-06-21,facebook,439\n2026-06-21,facebook,577\n2026-06-21,facebook,204\n2026-06-21,facebook,370\n2026-06-21,google,475\n2026-06-21,google,597\n2026-06-21,line,498\n2026-06-21,line,522\n2026-06-21,newsletter,463\n2026-06-22,direct,81\n2026-06-22,direct,874\n2026-06-22,facebook,24\n2026-06-22,facebook,478\n2026-06-22,facebook,66\n2026-06-22,facebook,600\n2026-06-22,line,332\n2026-06-22,line,796\n2026-06-22,line,171\n2026-06-22,newsletter,588\n2026-06-23,facebook,233\n2026-06-23,facebook,109\n2026-06-23,google,209\n2026-06-23,google,860\n2026-06-23,google,318\n2026-06-23,line,330\n2026-06-23,line,227\n2026-06-23,line,435\n2026-06-23,newsletter,38\n2026-06-23,newsletter,27\n2026-06-24,direct,508\n2026-06-24,direct,200\n2026-06-24,direct,104\n2026-06-24,direct,629\n2026-06-24,google,118\n2026-06-24,google,773\n2026-06-24,line,117\n2026-06-24,line,210\n2026-06-24,line,33\n2026-06-24,newsletter,519\n2026-06-25,direct,522\n2026-06-25,direct,352\n2026-06-25,facebook,415\n2026-06-25,facebook,331\n2026-06-25,facebook,94\n2026-06-25,facebook,587\n2026-06-25,google,78\n2026-06-25,google,645\n2026-06-25,line,558\n2026-06-25,line,393\n2026-06-26,direct,831\n2026-06-26,direct,274\n2026-06-26,facebook,884\n2026-06-26,google,450\n2026-06-26,google,130\n2026-06-26,google,461\n2026-06-26,line,879\n2026-06-26,newsletter,81\n2026-06-26,newsletter,100\n2026-06-26,newsletter,159\n2026-06-27,direct,768\n2026-06-27,direct,227\n2026-06-27,direct,68\n2026-06-27,facebook,130\n2026-06-27,google,887\n2026-06-27,google,250\n2026-06-27,google,217\n2026-06-27,line,242\n2026-06-27,newsletter,338\n2026-06-27,newsletter,501\n2026-06-28,direct,194\n2026-06-28,direct,143\n2026-06-28,facebook,423\n2026-06-28,google,233\n2026-06-28,line,863\n2026-06-28,line,869\n2026-06-28,line,337\n2026-06-28,newsletter,479\n2026-06-28,newsletter,670\n2026-06-28,newsletter,650\n2026-06-29,direct,658\n2026-06-29,direct,311\n2026-06-29,facebook,864\n2026-06-29,facebook,636\n2026-06-29,facebook,21\n2026-06-29,facebook,451\n2026-06-29,google,328\n2026-06-29,google,594\n2026-06-29,google,136\n2026-06-29,line,870\n"
+  },
+  {
+   "question": "Order counts by customer region",
+   "kind": "hard",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 2.4,
+   "sql": "SELECT \n    c.region,\n    COUNT(o.order_id) AS order_count\nFROM \n    customers c\nJOIN \n    orders o ON c.customer_id = o.customer_id\nGROUP BY \n    c.region\nORDER BY \n    order_count DESC",
+   "error": null,
+   "n_rows": 4,
+   "columns": [
+    "region",
+    "order_count"
+   ],
+   "csv": "region,order_count\nNorth America,5465\nEurope,5156\nLATAM,4776\nAPAC,4603\n",
+   "full": "region,order_count\nNorth America,5465\nEurope,5156\nLATAM,4776\nAPAC,4603\n"
+  },
+  {
+   "question": "Win rate by owner, counting only closed deals",
+   "kind": "hard",
+   "source": "data/test/crm.sqlite",
+   "success": true,
+   "attempts": 1,
+   "seconds": 3.7,
+   "sql": "SELECT\n    d.owner,\n    COUNT(*) AS total_deals,\n    SUM(CASE WHEN d.stage = 'Closed' THEN 1 ELSE 0 END) AS closed_deals,\n    CAST(SUM(CASE WHEN d.stage = 'Closed' THEN 1 ELSE 0 END) AS DOUBLE) / COUNT(*) AS win_rate\nFROM\n    deals d\nWHERE\n    d.stage = 'Closed'\nGROUP BY\n    d.owner",
+   "error": null,
+   "n_rows": 0,
+   "columns": [
+    "owner",
+    "total_deals",
+    "closed_deals",
+    "win_rate"
+   ],
+   "csv": "owner,total_deals,closed_deals,win_rate\n",
+   "full": "owner,total_deals,closed_deals,win_rate\n"
+  },
+  {
+   "question": "Month-over-month change in completed revenue during 2025",
+   "kind": "hard",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 8.7,
+   "sql": "WITH monthly_revenue AS (\n    SELECT\n        DATE_TRUNC('month', o.order_date) AS month,\n        SUM(CASE WHEN o.status = 'completed' THEN o.revenue ELSE 0.0 END) AS completed_revenue\n    FROM \"orders\" o\n    WHERE o.order_date >= DATE '2025-01-01'\n      AND o.order_date <= DATE '2025-12-31'\n    GROUP BY 1\n),\nranked AS (\n    SELECT\n        month,\n        completed_revenue,\n        ROW_NUMBER() OVER (ORDER BY month) AS rn\n    FROM monthly_revenue\n)\nSELECT\n    r1.month AS month_1,\n    r2.month AS month_2,\n    r1.completed_revenue AS revenue_month_1,\n    r2.completed_revenue AS revenue_month_2,\n    r2.completed_revenue - r1.completed_revenue AS mom_change\nFROM ranked r1\nJOIN ranked r2 ON r1.rn = r2.rn - 1\nWHERE r1.rn > 1\nORDER BY r1.month",
+   "error": null,
+   "n_rows": 9,
+   "columns": [
+    "month_1",
+    "month_2",
+    "revenue_month_1",
+    "revenue_month_2",
+    "mom_change"
+   ],
+   "csv": "month_1,month_2,revenue_month_1,revenue_month_2,mom_change\n2025-02-01T00:00:00.000000,2025-03-01T00:00:00.000000,680867.5300000003,762949.7500000005,82082.2200000002\n2025-03-01T00:00:00.000000,2025-04-01T00:00:00.000000,762949.7500000005,802672.46,39722.7099999995\n2025-04-01T00:00:00.000000,2025-05-01T00:00:00.000000,802672.46,744458.5199999998,-58213.94000000018\n2025-05-01T00:00:00.000000,2025-06-01T00:00:00.000000,744458.5199999998,686537.13,-57921.38999999978\n2025-06-01T00:00:00.000000,2025-07-01T00:00:00.000000,686537.13,770269.2600000001,83732.13000000012\n2025-07-01T00:00:00.000000,2025-08-01T00:00:00.000000,770269.2600000001,893092.9999999994,122823.73999999929\n2025-08-01T00:00:00.000000,2025-09-01T00:00:00.000000,893092.9999999994,679035.78,-214057.2199999994\n2025-09-01T00:00:00.000000,2025-10-01T00:00:00.000000,679035.78,803081.3500000002,124045.57000000018\n2025-10-01T00:00:00.000000,2025-11-01T00:00:00.000000,803081.3500000002,35883.92,-767197.4300000002\n",
+   "full": "month_1,month_2,revenue_month_1,revenue_month_2,mom_change\n2025-02-01T00:00:00.000000,2025-03-01T00:00:00.000000,680867.5300000003,762949.7500000005,82082.2200000002\n2025-03-01T00:00:00.000000,2025-04-01T00:00:00.000000,762949.7500000005,802672.46,39722.7099999995\n2025-04-01T00:00:00.000000,2025-05-01T00:00:00.000000,802672.46,744458.5199999998,-58213.94000000018\n2025-05-01T00:00:00.000000,2025-06-01T00:00:00.000000,744458.5199999998,686537.13,-57921.38999999978\n2025-06-01T00:00:00.000000,2025-07-01T00:00:00.000000,686537.13,770269.2600000001,83732.13000000012\n2025-07-01T00:00:00.000000,2025-08-01T00:00:00.000000,770269.2600000001,893092.9999999994,122823.73999999929\n2025-08-01T00:00:00.000000,2025-09-01T00:00:00.000000,893092.9999999994,679035.78,-214057.2199999994\n2025-09-01T00:00:00.000000,2025-10-01T00:00:00.000000,679035.78,803081.3500000002,124045.57000000018\n2025-10-01T00:00:00.000000,2025-11-01T00:00:00.000000,803081.3500000002,35883.92,-767197.4300000002\n"
+  },
+  {
+   "question": "Average number of days between invoice issue date and payment date, per customer",
+   "kind": "hard",
+   "source": "data/test/warehouse.duckdb",
+   "success": true,
+   "attempts": 1,
+   "seconds": 3.0,
+   "sql": "SELECT\n    customer,\n    AVG(\n        CAST(\"payments\".\"paid_date\" AS DATE) - CAST(\"invoices\".\"issue_date\" AS DATE)\n    ) AS avg_days_to_payment\nFROM\n    \"invoices\"\nJOIN\n    \"payments\"\n    ON \"invoices\".\"invoice_id\" = \"payments\".\"invoice_id\"\nGROUP BY\n    customer",
+   "error": null,
+   "n_rows": 6,
+   "columns": [
+    "customer",
+    "avg_days_to_payment"
+   ],
+   "csv": "customer,avg_days_to_payment\nSiam Retail,28.043478260869566\nNorthwind,26.904761904761905\nAcme Co,27.396551724137932\nBlue Ocean Ltd,27.625\nLotus Foods,29.333333333333332\nKanto Labs,25.442622950819672\n",
+   "full": "customer,avg_days_to_payment\nSiam Retail,28.043478260869566\nNorthwind,26.904761904761905\nAcme Co,27.396551724137932\nBlue Ocean Ltd,27.625\nLotus Foods,29.333333333333332\nKanto Labs,25.442622950819672\n"
+  },
+  {
+   "question": "Which customers placed orders in 2024 but none in 2025?",
+   "kind": "hard",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 6.0,
+   "sql": "SELECT\n    c.customer_id,\n    c.customer_name,\n    c.region,\n    c.segment,\n    c.signup_date\nFROM\n    customers c\nINNER JOIN\n    orders o ON c.customer_id = o.customer_id\nWHERE\n    o.order_date >= DATE '2024-01-01'\n    AND o.order_date <= DATE '2024-12-31'\n    AND NOT EXISTS (\n        SELECT 1\n        FROM orders o2\n        WHERE o2.customer_id = c.customer_id\n          AND o2.order_date >= DATE '2025-01-01'\n          AND o2.order_date <= DATE '2025-12-31'\n    )",
+   "error": null,
+   "n_rows": 0,
+   "columns": [
+    "customer_id",
+    "customer_name",
+    "region",
+    "segment",
+    "signup_date"
+   ],
+   "csv": "customer_id,customer_name,region,segment,signup_date\n",
+   "full": "customer_id,customer_name,region,segment,signup_date\n"
+  },
+  {
+   "question": "Percentage of tickets resolved in under 24 hours for each priority",
+   "kind": "hard",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 1,
+   "seconds": 4.0,
+   "sql": "SELECT\n    priority,\n    COUNT(*) AS total_tickets,\n    SUM(CASE WHEN resolution_hours < 24 THEN 1 ELSE 0 END) AS tickets_under_24h,\n    ROUND(\n        100.0 * SUM(CASE WHEN resolution_hours < 24 THEN 1 ELSE 0 END) / COUNT(*),\n        2\n    ) AS percentage_under_24h\nFROM\n    support_tickets\nGROUP BY\n    priority\nORDER BY\n    priority",
+   "error": null,
+   "n_rows": 4,
+   "columns": [
+    "priority",
+    "total_tickets",
+    "tickets_under_24h",
+    "percentage_under_24h"
+   ],
+   "csv": "priority,total_tickets,tickets_under_24h,percentage_under_24h\nhigh,125,95,76.0\nlow,142,101,71.13\nmedium,130,94,72.31\nurgent,103,69,66.99\n",
+   "full": "priority,total_tickets,tickets_under_24h,percentage_under_24h\nhigh,125,95,76.0\nlow,142,101,71.13\nmedium,130,94,72.31\nurgent,103,69,66.99\n"
+  },
+  {
+   "question": "Which department spends the largest share of its annual budget on salaries?",
+   "kind": "hard",
+   "source": "data/test/lake",
+   "success": true,
+   "attempts": 1,
+   "seconds": 4.7,
+   "sql": "SELECT \n    d.department_name,\n    d.annual_budget,\n    SUM(e.monthly_salary) AS total_monthly_salary,\n    SUM(e.monthly_salary) * 12 AS total_annual_salary,\n    (SUM(e.monthly_salary) * 12.0 / d.annual_budget) * 100 AS salary_share_percentage\nFROM \n    departments d\nJOIN \n    employees e ON d.department_id = e.department_id\nGROUP BY \n    d.department_id, d.department_name, d.annual_budget\nORDER BY \n    salary_share_percentage DESC\nLIMIT 1",
+   "error": null,
+   "n_rows": 1,
+   "columns": [
+    "department_name",
+    "annual_budget",
+    "total_monthly_salary",
+    "total_annual_salary",
+    "salary_share_percentage"
+   ],
+   "csv": "department_name,annual_budget,total_monthly_salary,total_annual_salary,salary_share_percentage\nSupport,800000,2168500,26022000,3252.7500000000005\n",
+   "full": "department_name,annual_budget,total_monthly_salary,total_annual_salary,salary_share_percentage\nSupport,800000,2168500,26022000,3252.7500000000005\n"
+  },
+  {
+   "question": "Running total of Closed Won deal amount by close month",
+   "kind": "hard",
+   "source": "data/test/crm.sqlite",
+   "success": true,
+   "attempts": 2,
+   "seconds": 12.7,
+   "sql": "WITH deal_months AS (\n    SELECT\n        deal_id,\n        account_id,\n        stage,\n        amount,\n        date_trunc('month', CAST(close_date AS TIMESTAMP)) AS close_month\n    FROM deals\n    WHERE stage = 'Closed Won'\n),\nranked_deals AS (\n    SELECT\n        deal_id,\n        account_id,\n        stage,\n        amount,\n        close_month,\n        ROW_NUMBER() OVER (PARTITION BY account_id ORDER BY close_month) AS rn\n    FROM deal_months\n)\nSELECT\n    account_id,\n    close_month,\n    SUM(amount) AS running_total\nFROM ranked_deals\nWHERE rn = 1\nGROUP BY account_id, close_month\nORDER BY account_id, close_month",
+   "error": null,
+   "n_rows": 40,
+   "columns": [
+    "account_id",
+    "close_month",
+    "running_total"
+   ],
+   "csv": "account_id,close_month,running_total\n1,2025-06-01T00:00:00.000000,2945175.47\n2,2025-11-01T00:00:00.000000,70834.68\n3,2025-07-01T00:00:00.000000,823537.52\n4,2025-10-01T00:00:00.000000,1765036.57\n7,2026-04-01T00:00:00.000000,130231.32\n8,2025-09-01T00:00:00.000000,2203525.3\n10,2026-03-01T00:00:00.000000,1761631.53\n11,2026-01-01T00:00:00.000000,1199348.48\n12,2025-06-01T00:00:00.000000,295254.12\n13,2026-03-01T00:00:00.000000,220453.42\n15,2025-08-01T00:00:00.000000,543347.62\n18,2026-03-01T00:00:00.000000,1801701.84\n20,2025-07-01T00:00:00.000000,1384665.53\n22,2025-06-01T00:00:00.000000,2521089.2\n23,2026-01-01T00:00:00.000000,615977.65\n27,2025-11-01T00:00:00.000000,1495112.03\n28,2026-03-01T00:00:00.000000,236768.11\n31,2026-02-01T00:00:00.000000,1395684.0\n32,2026-03-01T00:00:00.000000,2411005.46\n33,2026-09-01T00:00:00.000000,1378335.3\n35,2025-12-01T00:00:00.000000,2313314.18\n36,2025-06-01T00:00:00.000000,2351829.63\n37,2026-07-01T00:00:00.000000,2727191.86\n38,2025-12-01T00:00:00.000000,127103.02\n39,2025-10-01T00:00:00.000000,1573830.45\n40,2025-09-01T00:00:00.000000,553241.35\n41,2025-09-01T00:00:00.000000,2887493.04\n44,2026-03-01T00:00:00.000000,1869490.76\n45,2025-12-01T00:00:00.000000,2914713.27\n46,2026-08-01T00:00:00.000000,799023.8\n",
+   "full": "account_id,close_month,running_total\n1,2025-06-01T00:00:00.000000,2945175.47\n2,2025-11-01T00:00:00.000000,70834.68\n3,2025-07-01T00:00:00.000000,823537.52\n4,2025-10-01T00:00:00.000000,1765036.57\n7,2026-04-01T00:00:00.000000,130231.32\n8,2025-09-01T00:00:00.000000,2203525.3\n10,2026-03-01T00:00:00.000000,1761631.53\n11,2026-01-01T00:00:00.000000,1199348.48\n12,2025-06-01T00:00:00.000000,295254.12\n13,2026-03-01T00:00:00.000000,220453.42\n15,2025-08-01T00:00:00.000000,543347.62\n18,2026-03-01T00:00:00.000000,1801701.84\n20,2025-07-01T00:00:00.000000,1384665.53\n22,2025-06-01T00:00:00.000000,2521089.2\n23,2026-01-01T00:00:00.000000,615977.65\n27,2025-11-01T00:00:00.000000,1495112.03\n28,2026-03-01T00:00:00.000000,236768.11\n31,2026-02-01T00:00:00.000000,1395684.0\n32,2026-03-01T00:00:00.000000,2411005.46\n33,2026-09-01T00:00:00.000000,1378335.3\n35,2025-12-01T00:00:00.000000,2313314.18\n36,2025-06-01T00:00:00.000000,2351829.63\n37,2026-07-01T00:00:00.000000,2727191.86\n38,2025-12-01T00:00:00.000000,127103.02\n39,2025-10-01T00:00:00.000000,1573830.45\n40,2025-09-01T00:00:00.000000,553241.35\n41,2025-09-01T00:00:00.000000,2887493.04\n44,2026-03-01T00:00:00.000000,1869490.76\n45,2025-12-01T00:00:00.000000,2914713.27\n46,2026-08-01T00:00:00.000000,799023.8\n47,2026-09-01T00:00:00.000000,1274607.2\n48,2025-09-01T00:00:00.000000,951233.48\n52,2025-08-01T00:00:00.000000,2527865.17\n53,2025-08-01T00:00:00.000000,351815.15\n55,2025-06-01T00:00:00.000000,2395942.12\n56,2025-09-01T00:00:00.000000,2109042.01\n57,2025-09-01T00:00:00.000000,2913037.77\n58,2025-09-01T00:00:00.000000,1905881.66\n59,2026-07-01T00:00:00.000000,2570349.27\n60,2025-10-01T00:00:00.000000,725584.62\n"
+  },
+  {
+   "question": "Revenue lost to cancelled and returned orders by product category",
+   "kind": "hard",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 5.7,
+   "sql": "WITH order_status AS (\n    SELECT\n        o.order_id,\n        o.customer_id,\n        o.product_id,\n        o.order_date,\n        o.quantity,\n        o.revenue,\n        o.status,\n        p.category\n    FROM orders o\n    JOIN products p ON o.product_id = p.product_id\n),\ncancelled_returned AS (\n    SELECT\n        category,\n        SUM(quantity) AS quantity_lost,\n        SUM(revenue) AS revenue_lost\n    FROM order_status\n    WHERE status IN ('cancelled', 'returned')\n    GROUP BY category\n)\nSELECT\n    category,\n    quantity_lost,\n    revenue_lost\nFROM cancelled_returned\nORDER BY revenue_lost DESC",
+   "error": null,
+   "n_rows": 5,
+   "columns": [
+    "category",
+    "quantity_lost",
+    "revenue_lost"
+   ],
+   "csv": "category,quantity_lost,revenue_lost\nLaptops,989,1065798.909999999\nPhones,509,418705.07000000007\nMonitors,910,258645.4400000005\nAudio,554,97269.41999999985\nAccessories,541,23434.719999999994\n",
+   "full": "category,quantity_lost,revenue_lost\nLaptops,989,1065798.909999999\nPhones,509,418705.07000000007\nMonitors,910,258645.4400000005\nAudio,554,97269.41999999985\nAccessories,541,23434.719999999994\n"
+  }
+ ]
+}
