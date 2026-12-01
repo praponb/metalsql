@@ -1,7 +1,9 @@
+from datetime import date
+
 import polars as pl
 import pytest
 
-from agent.orchestrator import SQLAgent
+from agent.orchestrator import SQLAgent, missing_time_grains, requested_time_grains
 from engine.db import DuckDBEngine
 from engine.sql_guard import extract_sql
 
@@ -106,3 +108,72 @@ def test_repeat_after_resamples_is_not_executed(db, monkeypatch):
     assert "identical to an earlier attempt" in result.attempts[1].error
     assert "identical to an earlier attempt" in llm.sql_prompts[-1][1]
     assert executed == [bad, "SELECT region FROM sales GROUP BY region"]
+
+
+@pytest.mark.parametrize(
+    ("question", "grains"),
+    [
+        ("Monthly total hours worked by department", ["month"]),
+        ("Total deal amount by close year and owner", ["year"]),
+        ("How many employees were hired in each quarter of 2024?", ["quarter"]),
+        ("Month-over-month change in completed revenue", ["month"]),
+        ("Weekly order count in the first quarter of 2025", ["week"]),  # "first quarter" is a filter
+        ("Revenue by region", []),
+        ("Average days late per customer", []),
+    ],
+)
+def test_requested_time_grains(question, grains):
+    assert requested_time_grains(question) == grains
+
+
+def test_grain_adjective_that_names_a_column_is_ignored():
+    cols = ("monthly_salary", "hours_worked")
+    assert requested_time_grains("Average monthly salary by department", cols) == []
+    assert requested_time_grains("Monthly total hours worked by department", cols) == ["month"]
+
+
+def test_missing_time_grains():
+    q = "Yearly revenue by category"
+    assert missing_time_grains(q, pl.DataFrame({"category": ["a"], "yearly_revenue": [1.0]})) == ["year"]
+    assert missing_time_grains(q, pl.DataFrame({"category": ["a"], "order_year": [2025], "rev": [1.0]})) == []
+    assert missing_time_grains(q, pl.DataFrame({"category": ["a"], "y": [date(2025, 1, 1)], "rev": [1.0]})) == []
+
+
+@pytest.fixture
+def daily_db(tmp_path):
+    pl.DataFrame(
+        {"day": [date(2025, 1, 1), date(2025, 1, 1), date(2025, 1, 2)], "region": ["EU", "US", "EU"], "amount": [1.0, 2.0, 3.0]}
+    ).write_parquet(tmp_path / "sales.parquet")
+    return DuckDBEngine(str(tmp_path))
+
+
+def test_retries_when_time_breakdown_is_missing(daily_db):
+    llm = FakeLLM(
+        [
+            "SELECT region, sum(amount) AS daily_total FROM sales GROUP BY region",
+            "SELECT day, region, sum(amount) AS total FROM sales GROUP BY day, region ORDER BY day, region",
+        ]
+    )
+    result = SQLAgent(llm, daily_db).run("Daily total by region", summarize=False)
+    assert result.success and [a.success for a in result.attempts] == [False, True]
+    assert "breakdown by day" in result.attempts[0].error
+    assert "breakdown by day" in llm.sql_prompts[1][1]
+    assert result.dataframe.height == 3
+
+
+def test_returns_first_result_when_no_retry_adds_the_breakdown(daily_db):
+    first = "SELECT region, sum(amount) AS total FROM sales GROUP BY region ORDER BY region"
+    llm = FakeLLM([first] + [f"SELECT region, count(*) AS n{i} FROM sales GROUP BY region" for i in range(3)])
+    result = SQLAgent(llm, daily_db).run("Daily total by region", summarize=False)
+    assert result.success and result.error is None
+    assert len(result.attempts) == 4 and not any(a.success for a in result.attempts)
+    assert result.sql == first and result.dataframe["total"].to_list() == [4.0, 2.0]
+
+
+def test_time_check_can_be_turned_off(daily_db, monkeypatch):
+    import config
+
+    monkeypatch.setattr(config, "CHECK_TIME_GRAIN", False)
+    llm = FakeLLM(["SELECT region, sum(amount) AS total FROM sales GROUP BY region"])
+    result = SQLAgent(llm, daily_db).run("Daily total by region", summarize=False)
+    assert result.success and len(result.attempts) == 1

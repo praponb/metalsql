@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import re
 import time
 from dataclasses import dataclass, field
 from typing import Protocol
@@ -33,6 +34,81 @@ class LLM(Protocol):
 
 def _normalize_sql(sql: str) -> str:
     return " ".join(sql.split()).lower()
+
+
+# Time breakdowns a question can ask for, and the column-name stems that show a result has one.
+_GRAIN_WORDS = {"daily": "day", "weekly": "week", "monthly": "month", "quarterly": "quarter", "yearly": "year"}
+_GRAIN_STEMS = {
+    "day": ("day",),
+    "week": ("week", "wk"),
+    "month": ("month", "mon", "ym"),
+    "quarter": ("quarter", "qtr"),
+    "year": ("year", "yr"),
+}
+_GRAIN_EXAMPLE = {
+    "day": "CAST(<date column> AS DATE) AS day",
+    "week": "date_trunc('week', <date column>) AS week",
+    "month": "date_trunc('month', <date column>) AS month",
+    "quarter": "date_trunc('quarter', <date column>) AS quarter",
+    "year": "year(<date column>) AS year",
+}
+_GRAIN_RE = re.compile(
+    r"\b(?:(?P<adj>daily|weekly|monthly|quarterly|yearly)"
+    r"|(?P<over>day|week|month|quarter|year)-over-(?P=over)"
+    r"|(?:by|each|every)\s+(?:\w+\s+)?(?P<noun>day|week|month|quarter|year)s?)\b",
+    re.IGNORECASE,
+)
+
+
+def requested_time_grains(question: str, column_names: tuple[str, ...] = ()) -> list[str]:
+    """Time breakdowns the question asks for: "monthly", "by close year", "in each quarter of 2024"...
+
+    "In the first quarter of 2025" is a filter, not a breakdown, so it doesn't count. Neither does an
+    adjective that is part of a column name: "average monthly salary" with a ``monthly_salary`` column.
+    """
+    names = {c.lower() for c in column_names}
+    grains: list[str] = []
+    for m in _GRAIN_RE.finditer(question):
+        if m["adj"]:
+            following = re.match(r"\s+(\w+)", question[m.end() :])
+            if following and f"{m['adj']}_{following[1]}".lower() in names:
+                continue
+        grain = _GRAIN_WORDS[m["adj"].lower()] if m["adj"] else (m["over"] or m["noun"]).lower()
+        if grain not in grains:
+            grains.append(grain)
+    return grains
+
+
+def missing_time_grains(question: str, df: pl.DataFrame, column_names: tuple[str, ...] = ()) -> list[str]:
+    """Requested time breakdowns that no result column provides.
+
+    A date/time column satisfies any breakdown. Otherwise a non-decimal column must be named after the
+    period ("month", "close_year"); a measure alias like "yearly_revenue" or "weekly_avg" doesn't count.
+    """
+    if any(dtype.is_temporal() for dtype in df.schema.values()):
+        return []
+    names = []
+    for name, dtype in df.schema.items():
+        if dtype.is_float():
+            continue
+        name = name.lower()
+        for adjective in _GRAIN_WORDS:
+            name = name.replace(adjective, "")
+        names.append(name)
+    return [
+        g
+        for g in requested_time_grains(question, column_names)
+        if not any(stem in name for name in names for stem in (*_GRAIN_STEMS[g], "date", "period"))
+    ]
+
+
+def _time_grain_error(missing: list[str]) -> str:
+    what = " and ".join(missing)
+    examples = "; ".join(_GRAIN_EXAMPLE[g] for g in missing)
+    return (
+        f"The query ran, but the question asks for a breakdown by {what} and the result has no {what} column. "
+        f"GROUP BY the {what} and include it in the SELECT, for example: {examples}."
+    )
 
 
 @dataclass
@@ -73,6 +149,8 @@ class SQLAgent:
         user_prompt = prompts.sql_user_prompt(question)
 
         failed: dict[str, str] = {}  # normalised SQL -> its error, to catch repeats
+        # First query that ran but missed a requested time breakdown; returned if no retry does better.
+        fallback: tuple[str, pl.DataFrame, bool] | None = None
 
         # One initial attempt plus up to ``max_retries`` self-healing rounds.
         for number in range(1, self.max_retries + 2):
@@ -93,6 +171,12 @@ class SQLAgent:
                 )
             else:
                 ok, df, error = self.db.execute_query(sql)
+                if ok and df is not None and config.CHECK_TIME_GRAIN:
+                    missing = missing_time_grains(question, df, self.db.column_names())
+                    if missing:
+                        if fallback is None:
+                            fallback = (sql, df, self.db.last_result_truncated)
+                        ok, error = False, _time_grain_error(missing)
             attempt = Attempt(number, sql, ok, error, time.perf_counter() - started, temperature)
             result.attempts.append(attempt)
 
@@ -108,10 +192,15 @@ class SQLAgent:
             failed.setdefault(_normalize_sql(sql), error)
             user_prompt = prompts.remediation_prompt(question, sql, error)
         else:
-            last = result.attempts[-1]
-            result.sql = last.sql
-            result.error = f"Could not produce a working query after {len(result.attempts)} attempts. Last error: {last.error}"
-            return result
+            if fallback is not None:
+                logger.info("No retry added the requested time breakdown; returning the first result")
+                result.success = True
+                result.sql, result.dataframe, result.truncated = fallback
+            else:
+                last = result.attempts[-1]
+                result.sql = last.sql
+                result.error = f"Could not produce a working query after {len(result.attempts)} attempts. Last error: {last.error}"
+                return result
 
         if summarize and result.dataframe is not None:
             result.summary = self._summarize(result)
