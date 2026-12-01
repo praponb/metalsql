@@ -1,0 +1,74 @@
+
+### keXjos/Qwen3.8-9B-mlx-4Bit
+  [fail] Daily sessions trend by source  -- rows 1800 vs ref 828
+  [PASS] Order counts by customer region  -- match
+  [fail] Win rate by owner, counting only closed deals  -- rows 0 vs ref 4
+  [fail] Month-over-month change in completed revenue during 2025  -- no column equals the monthly changes
+  [PASS] Average number of days between invoice issue date and payment date, per customer  -- match
+  [PASS] Which customers placed orders in 2024 but none in 2025?  -- match
+  [PASS] Percentage of tickets resolved in under 24 hours for each priority  -- match
+  [PASS] Which department spends the largest share of its annual budget on salaries?  -- want top='Support', got first row ('Support', '800000', '2168500', '26022000', '3252.7500000000005')
+  [fail] Running total of Closed Won deal amount by close month  -- rows 40 vs ref 17
+  [PASS] Revenue lost to cancelled and returned orders by product category  -- match
+  hard score: 6/10
+  examples matching the checked answers: 31/33
+    differs (check by hand): How many employees were hired each year in Bangkok?
+    differs (check by hand): Monthly invoiced amount by issue_date
+
+### keXjos/Qwen3.8-9B-mlx-4Bit + epoch1
+  [fail] Daily sessions trend by source  -- rows 35 vs ref 828
+  [fail] Order counts by customer region  -- rows 1705 vs ref 4
+  [fail] Win rate by owner, counting only closed deals  -- ref columns ["avg(CASE  WHEN ((stage = 'Closed Won')) THEN (1.0) ELSE 0.0 END)"] not matched
+  [fail] Month-over-month change in completed revenue during 2025  -- no result
+  [fail] Average number of days between invoice issue date and payment date, per customer  -- rows 0 vs ref 6
+  [fail] Which customers placed orders in 2024 but none in 2025?  -- rows 10994 vs ref 0
+  [fail] Percentage of tickets resolved in under 24 hours for each priority  -- ref columns ['(100.0 * avg(CASE  WHEN ((resolution_hours < 24)) THEN (1) ELSE 0 END))'] not matched
+  [fail] Which department spends the largest share of its annual budget on salaries?  -- want top='Support', got first row ('Finance', '99500.0', '696500', '6300000', '0.015793650793650794')
+  [fail] Running total of Closed Won deal amount by close month  -- no result
+  [fail] Revenue lost to cancelled and returned orders by product category  -- no result
+  hard score: 0/10
+  examples matching the checked answers: 26/33
+    differs (check by hand): Monthly completed revenue in 2025 by order_date
+    differs (check by hand): Total revenue by customer region, highest first (no result)
+    differs (check by hand): Top 10 customers by total revenue (no result)
+    differs (check by hand): Average order revenue by customer segment (no result)
+    differs (check by hand): Monthly revenue by product category using order_date
+    differs (check by hand): Outstanding balance by customer: invoice amount minus payments
+    differs (check by hand): Daily total sessions by visit_date and source
+
+### keXjos/Qwen3.8-9B-mlx-4Bit + epoch2
+  [PASS] Daily sessions trend by source  -- match
+  [PASS] Order counts by customer region  -- match
+  [fail] Win rate by owner, counting only closed deals  -- rows 0 vs ref 4
+  [fail] Month-over-month change in completed revenue during 2025  -- no column equals the monthly changes
+  [fail] Average number of days between invoice issue date and payment date, per customer  -- ref columns ['avg((p.paid_date - i.issue_date))'] not matched
+  [PASS] Which customers placed orders in 2024 but none in 2025?  -- match
+  [PASS] Percentage of tickets resolved in under 24 hours for each priority  -- match
+  [PASS] Which department spends the largest share of its annual budget on salaries?  -- want top='Support', got first row ('Support', '15.944852941176471')
+  [fail] Running total of Closed Won deal amount by close month  -- no result
+  [PASS] Revenue lost to cancelled and returned orders by product category  -- match
+  hard score: 6/10
+  examples matching the checked answers: 30/33
+    differs (check by hand): Total hours worked per month in 2026
+    differs (check by hand): Outstanding balance by customer: invoice amount minus payments
+    differs (check by hand): Top 5 slowest tickets with their channel and priority
+
+### keXjos/Qwen3.8-9B-mlx-4Bit + epoch3
+  [PASS] Daily sessions trend by source  -- match
+  [PASS] Order counts by customer region  -- match
+  [fail] Win rate by owner, counting only closed deals  -- ref columns ["avg(CASE  WHEN ((stage = 'Closed Won')) THEN (1.0) ELSE 0.0 END)"] not matched
+  [fail] Month-over-month change in completed revenue during 2025  -- no column equals the monthly changes
+  [fail] Average number of days between invoice issue date and payment date, per customer  -- ref columns ['avg((p.paid_date - i.issue_date))'] not matched
+  [fail] Which customers placed orders in 2024 but none in 2025?  -- no result
+  [PASS] Percentage of tickets resolved in under 24 hours for each priority  -- match
+  [fail] Which department spends the largest share of its annual budget on salaries?  -- want top='Support', got first row ('Finance', '1.5793650793650793')
+  [fail] Running total of Closed Won deal amount by close month  -- no result
+  [PASS] Revenue lost to cancelled and returned orders by product category  -- match
+  hard score: 4/10
+  examples matching the checked answers: 27/33
+    differs (check by hand): Top 10 customers by total revenue
+    differs (check by hand): Total hours worked per month in 2026
+    differs (check by hand): Which invoices have no payment at all?
+    differs (check by hand): Outstanding balance by customer: invoice amount minus payments
+    differs (check by hand): Top 5 slowest tickets with their channel and priority
+    differs (check by hand): Which source brings the most sessions to /pricing?
