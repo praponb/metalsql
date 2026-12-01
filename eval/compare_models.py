@@ -53,9 +53,12 @@ def main(out: str) -> None:
 
     sys.path.insert(0, str(Path(__file__).parent))
     from hard_questions import HARD
+    from heldout_questions import HELDOUT
 
     work = [(source_for(tables), q, "example") for tables, qs in EXAMPLES for q in qs]
     work += [(h["src"], h["q"], "hard") for h in HARD]
+    if os.environ.get("METALSQL_EVAL_HELDOUT", "1") != "0":  # METALSQL_EVAL_HELDOUT=0 skips them
+        work += [(h["src"], h["q"], "heldout") for h in HELDOUT]
     if os.environ.get("METALSQL_EVAL_LIMIT"):  # quick pipeline check only
         work = work[: int(os.environ["METALSQL_EVAL_LIMIT"])]
 

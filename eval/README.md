@@ -78,3 +78,29 @@ batch 1 and 512 tokens. Use the 32 GB Mac mini, preferably when no other trainin
 
 To rebuild, download `sql_create_context_v4.json` into `eval/public_data/` (git-ignored) and run
 `.venv/bin/python -I eval/build_train.py eval/ft_data`.
+
+## Held-out questions and training data v2 (Qwen3-4B fine-tune, 2026-12-01)
+
+- **`heldout_questions.py`:** 30 more questions with reference SQL, never used for training. They cover
+  time periods, rates with a filtered denominator, "A but not B", and DuckDB date handling.
+  `compare_models.py` runs them by default (`METALSQL_EVAL_HELDOUT=0` skips them), and `grade.py`
+  prints a `heldout score` and the average attempts per question.
+- **`build_train_v2.py` → `ft_data_v2/`:**
+  - v1's own pairs
+  - time-period, rate, anti-join and DuckDB-date pairs
+  - 150 fix-the-error examples in the app's retry format (`remediation_prompt` with a real DuckDB error)
+  - 100 public pairs reused from `ft_data/` (`N_PUBLIC=0` for none)
+
+  Its leakage guard also covers the held-out questions.
+- **`run_ft.sh` settings** (environment variables): `MODEL_ID`, `DATA_DIR`, `OUT_DIR`, `LEARNING_RATE`,
+  `EPOCHS`, `SAVES_PER_EPOCH`, `LAYER_CANDIDATES`, `EVAL_MLX_GB`, `MAX_SEQ`. Run without them, it repeats
+  the Qwen3.8-9B run.
+
+```bash
+MODEL_ID=mlx-community/Qwen3-4B-Instruct-2507-4bit DATA_DIR=eval/ft_data_v2 OUT_DIR=/tmp/ft4b \
+  LEARNING_RATE=2e-5 EPOCHS=2 SAVES_PER_EPOCH=2 LAYER_CANDIDATES="16 8 4" EVAL_MLX_GB=6 MAX_SEQ=1280 \
+  zsh eval/run_ft.sh
+```
+
+Results are in `results_macmini/qwen3_4b_ft/README.md`. No checkpoint was a reliable improvement, so
+Qwen3-4B stays unchanged.
