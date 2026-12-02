@@ -132,6 +132,15 @@ def test_grain_adjective_that_names_a_column_is_ignored():
     assert requested_time_grains("Monthly total hours worked by department", cols) == ["month"]
 
 
+def test_grain_adjective_before_a_per_period_amount_is_ignored():
+    cols = ("monthly_salary", "hours_worked")
+    q = "Each department's share of the company's total monthly payroll"
+    assert requested_time_grains(q, cols) == []
+    assert requested_time_grains(q) == ["month"]  # no per-month column: may be a breakdown
+    assert requested_time_grains("Monthly revenue by department", cols) == ["month"]
+    assert requested_time_grains("Yearly payroll by department", cols) == ["year"]
+
+
 def test_missing_time_grains():
     q = "Yearly revenue by category"
     assert missing_time_grains(q, pl.DataFrame({"category": ["a"], "yearly_revenue": [1.0]})) == ["year"]
