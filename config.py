@@ -36,6 +36,9 @@ UPLOAD_DIR = DATA_DIR / "uploads"
 # Hugging Face; the 2507 release is the published non-thinking Instruct checkpoint.
 MODEL_ID = _env("MODEL_ID", "mlx-community/Qwen3-30B-A3B-Instruct-2507-4bit")
 MLX_MEMORY_LIMIT_GB = _env_float("MLX_MEMORY_LIMIT_GB", 17.5)
+# Optional LoRA adapter directory (adapters.safetensors + adapter_config.json) loaded on top of
+# MODEL_ID without fusing. Empty: the base model only.
+ADAPTER = _env("ADAPTER", "")
 MAX_CONTEXT_TOKENS = _env_int("MAX_CONTEXT_TOKENS", 8192)
 MAX_SQL_TOKENS = _env_int("MAX_SQL_TOKENS", 1024)
 MAX_SUMMARY_TOKENS = _env_int("MAX_SUMMARY_TOKENS", 384)

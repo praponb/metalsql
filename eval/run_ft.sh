@@ -15,6 +15,8 @@
 #   LAYER_CANDIDATES  LoRA layer counts to try, largest first, default "8 4 2 1"
 #   EVAL_MLX_GB       MLX memory limit while testing, default 8
 #   MAX_SEQ           longest training example in tokens, default 1024
+#   EVAL_REPEATS      test runs per checkpoint, default 1; more writes <ckpt>_r<n>.json and a summary.txt
+#   EVAL_CKPTS        checkpoints to test, default all ("0 1 2 ..."; 0 is the untrained model)
 # Quick pipeline check: EPOCH_ITERS=<steps per epoch>, VAL_BATCHES=<default 20>, METALSQL_EVAL_LIMIT=<questions>.
 set -euo pipefail
 
@@ -88,11 +90,19 @@ done
 EVAL_ENV=(HF_HUB_OFFLINE=1 METALSQL_MODEL_ID=$MODEL_ID METALSQL_MLX_MEMORY_LIMIT_GB=${EVAL_MLX_GB:-8}
           METALSQL_DUCKDB_MEMORY_LIMIT=3GB METALSQL_DUCKDB_THREADS=4
           METALSQL_MAX_SQL_TOKENS=512)  # a broken adapter can loop to the token limit on every attempt
-for k in $(seq 0 $N_CKPT); do
-  stamp "test $NAME $k"
-  if (( k == 0 )); then env $EVAL_ENV $PY $B/compare_models.py $OUT/results/${NAME}0.json
-  else env $EVAL_ENV METALSQL_ADAPTER=$OUT/$NAME$k $PY $B/compare_models.py $OUT/results/$NAME$k.json; fi
+REPEATS=${EVAL_REPEATS:-1}
+CKPTS=(${=EVAL_CKPTS:-$(seq 0 $N_CKPT)})
+# Retries sample at a rising temperature, so the same checkpoint scores differently from run to run.
+result() { (( REPEATS == 1 )) && print $OUT/results/$NAME$1.json || print $OUT/results/$NAME$1_r$2.json; }
+for r in $(seq 1 $REPEATS); do
+  for k in $CKPTS; do
+    stamp "test $NAME $k (run $r of $REPEATS)"
+    if (( k == 0 )); then env $EVAL_ENV $PY $B/compare_models.py $(result $k $r)
+    else env $EVAL_ENV METALSQL_ADAPTER=$OUT/$NAME$k $PY $B/compare_models.py $(result $k $r); fi
+  done
 done
 
-$PY $B/grade.py $(for k in $(seq 0 $N_CKPT); do print $OUT/results/$NAME$k.json; done) 2>&1 | grep -v Warning | tee $OUT/results/grade.txt
+$PY $B/grade.py $(for k in $CKPTS; do for r in $(seq 1 $REPEATS); do result $k $r; done; done) 2>&1 \
+  | grep -v Warning | tee $OUT/results/grade.txt
+(( REPEATS == 1 )) || $PY $B/summarize_repeats.py $OUT/results 2>&1 | grep -v Warning | tee $OUT/results/summary.txt
 stamp "done: results in $OUT/results (grade.txt, train.log and $NAME*.json)"

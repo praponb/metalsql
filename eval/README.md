@@ -23,7 +23,7 @@ HF_HUB_OFFLINE=1 METALSQL_MODEL_ID=mlx-community/Qwen3-4B-Instruct-2507-4bit MET
 .venv/bin/python eval/grade.py /tmp/qwen3_4b.json eval/results_m2/*.json
 ```
 
-`METALSQL_ADAPTER=<dir>` loads a LoRA adapter on top of the model. `METALSQL_EVAL_LIMIT=<n>` runs only
+`METALSQL_ADAPTER=<dir>` loads a LoRA adapter on top of the model (the app's `ADAPTER` setting, unfused). `METALSQL_EVAL_LIMIT=<n>` runs only
 the first n questions (for a quick pipeline check).
 
 ## Results on the M2 MacBook Air (16 GB), 2026-11-30
@@ -104,3 +104,26 @@ MODEL_ID=mlx-community/Qwen3-4B-Instruct-2507-4bit DATA_DIR=eval/ft_data_v2 OUT_
 
 Results are in `results_macmini/qwen3_4b_ft/README.md`. No checkpoint was a reliable improvement, so
 Qwen3-4B stays unchanged.
+
+## Second held-out set, training data v3 and repeated tests (Qwen3-4B, 2026-12-02)
+
+- **`heldout2_questions.py`:** 30 more held-out questions, written before the v3 data and never trained on.
+  They cover window functions, rates with a filtered denominator, "A but not B", dates and days of the week,
+  one-to-many joins that double count when summed, and a few time periods. `compare_models.py` runs them by
+  default (`METALSQL_EVAL_HELDOUT2=0` skips them), so a test run grades 70 questions plus the 33 examples.
+- **`build_train_v3.py` → `ft_data_v3/`** (671 train, 60 validation): v2's data rebuilt with the app's
+  current prompt (category values and text-date notes since PR #8), plus window-function, filtered-rate,
+  "A but not B", date and aggregate-before-join pairs, and time-breakdown retry examples. The leakage guard
+  also covers held-out 2 and rejects pairs sharing half their words with a test question (0.6 before).
+- **`run_ft.sh`:** `EVAL_REPEATS=<n>` tests each checkpoint n times and writes `summary.txt` with
+  `summarize_repeats.py`; `EVAL_CKPTS="2 4"` tests only those checkpoints.
+- **Adapters are loaded unfused** through the app's `ADAPTER` setting, so test results are what the app serves.
+
+```bash
+MODEL_ID=mlx-community/Qwen3-4B-Instruct-2507-4bit DATA_DIR=eval/ft_data_v3 OUT_DIR=/tmp/ft4b_v3 \
+  LEARNING_RATE=2e-5 EPOCHS=2 SAVES_PER_EPOCH=2 LAYER_CANDIDATES="16 8 4" EVAL_MLX_GB=6 MAX_SEQ=1536 \
+  EVAL_REPEATS=3 zsh eval/run_ft.sh
+```
+
+Results are in `results_macmini/qwen3_4b_ft_v3/README.md`: the lr 2e-5 run's last checkpoint scored 60.3 of
+70 against 52.7 for the untrained model, with all 33 examples still correct.
