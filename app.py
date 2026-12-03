@@ -198,8 +198,9 @@ def sidebar() -> None:
     st.session_state.summarize = st.sidebar.toggle("Executive summary", value=config.ENABLE_SUMMARY)
     if st.sidebar.button("Clear chat", use_container_width=True):
         st.session_state.messages = []
+    adapter = f" + adapter `{Path(config.ADAPTER).name}`" if config.ADAPTER else ""
     st.sidebar.caption(
-        f"Model: `{config.MODEL_ID}`  \nDuckDB: {config.DUCKDB_MEMORY_LIMIT} · {config.DUCKDB_THREADS} threads · "
+        f"Model: `{config.MODEL_ID}`{adapter}  \nDuckDB: {config.DUCKDB_MEMORY_LIMIT} · {config.DUCKDB_THREADS} threads · "
         f"{config.QUERY_TIMEOUT_SECONDS:.0f}s timeout · {config.MAX_RETRIES} retries"
     )
 

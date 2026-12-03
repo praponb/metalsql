@@ -1,4 +1,4 @@
-"""Grade the hard and held-out rows of each result JSON against the reference SQL. Usage: grade.py a.json b.json ..."""
+"""Grade the hard and both held-out sets' rows of each result JSON against the reference SQL. Usage: grade.py a.json b.json ..."""
 
 from __future__ import annotations
 
@@ -15,6 +15,7 @@ import polars as pl  # noqa: E402
 
 from engine.db import DuckDBEngine  # noqa: E402
 from hard_questions import HARD  # noqa: E402
+from heldout2_questions import HELDOUT2  # noqa: E402
 from heldout_questions import HELDOUT  # noqa: E402
 
 
@@ -62,11 +63,12 @@ def grade(h, csv: str | None) -> tuple[bool, str]:
 
 
 def main(paths: list[str]) -> None:
-    by_q = {h["q"]: h for h in HARD + HELDOUT}
+    by_q = {h["q"]: h for h in HARD + HELDOUT + HELDOUT2}
     for p in paths:
         data = json.loads(Path(p).read_text())
         print(f"\n### {data['model']}")
-        for kind in ("hard", "heldout"):
+        total = n_total = 0
+        for kind in ("hard", "heldout", "heldout2"):
             rows = [r for r in data["rows"] if r["kind"] == kind]
             if not rows:
                 continue
@@ -76,6 +78,8 @@ def main(paths: list[str]) -> None:
                 score += ok
                 print(f"  [{'PASS' if ok else 'fail'}] {r['question']}  -- {why}")
             print(f"  {kind} score: {score}/{len(rows)}")
+            total, n_total = total + score, n_total + len(rows)
+        print(f"  graded total: {total}/{n_total}")
         attempts = [int(r["attempts"]) for r in data["rows"]]
         print(f"  average attempts per question: {sum(attempts) / len(attempts):.2f}")
         ref4b = Path(__file__).parent / "qwen3_4b.json"

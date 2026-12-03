@@ -36,29 +36,25 @@ def source_for(tables: tuple[str, ...]) -> str:
 
 
 def main(out: str) -> None:
-    import functools
     import os
 
     import mlx.core as mx
-    import mlx_lm
-
-    adapter = os.environ.get("METALSQL_ADAPTER")
-    if adapter:  # engine/llm_mlx.py imports mlx_lm.load lazily, so patching the module attribute is enough
-        mlx_lm.load = functools.partial(mlx_lm.load, adapter_path=adapter)
-        config.MODEL_ID_LABEL = f"{config.MODEL_ID} + {Path(adapter).name}"
 
     t0 = time.perf_counter()
-    llm = MLXInferenceEngine(config.MODEL_ID)
+    llm = MLXInferenceEngine(config.MODEL_ID)  # METALSQL_ADAPTER (config.ADAPTER) adds a LoRA adapter
     load_s = time.perf_counter() - t0
 
     sys.path.insert(0, str(Path(__file__).parent))
     from hard_questions import HARD
+    from heldout2_questions import HELDOUT2
     from heldout_questions import HELDOUT
 
     work = [(source_for(tables), q, "example") for tables, qs in EXAMPLES for q in qs]
     work += [(h["src"], h["q"], "hard") for h in HARD]
     if os.environ.get("METALSQL_EVAL_HELDOUT", "1") != "0":  # METALSQL_EVAL_HELDOUT=0 skips them
         work += [(h["src"], h["q"], "heldout") for h in HELDOUT]
+    if os.environ.get("METALSQL_EVAL_HELDOUT2", "1") != "0":  # second held-out set (2026-12-02)
+        work += [(h["src"], h["q"], "heldout2") for h in HELDOUT2]
     if os.environ.get("METALSQL_EVAL_LIMIT"):  # quick pipeline check only
         work = work[: int(os.environ["METALSQL_EVAL_LIMIT"])]
 
@@ -92,14 +88,14 @@ def main(out: str) -> None:
 
     peak = getattr(mx, "get_peak_memory", None) or mx.metal.get_peak_memory
     result = {
-        "model": getattr(config, "MODEL_ID_LABEL", config.MODEL_ID),
+        "model": llm.label,
         "load_seconds": round(load_s, 1),
         "peak_mlx_gb": round(peak() / 1024**3, 2),
         "rows": rows,
     }
     Path(out).write_text(json.dumps(result, indent=1))
     ok = sum(r["success"] for r in rows)
-    print(f"\n{getattr(config, 'MODEL_ID_LABEL', config.MODEL_ID)}: {ok}/{len(rows)} ran, load {load_s:.0f}s, peak MLX {result['peak_mlx_gb']} GB, "
+    print(f"\n{llm.label}: {ok}/{len(rows)} ran, load {load_s:.0f}s, peak MLX {result['peak_mlx_gb']} GB, "
           f"total {sum(r['seconds'] for r in rows):.0f}s")
 
 

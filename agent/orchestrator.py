@@ -58,13 +58,18 @@ _GRAIN_RE = re.compile(
     r"|(?:by|each|every)\s+(?:\w+\s+)?(?P<noun>day|week|month|quarter|year)s?)\b",
     re.IGNORECASE,
 )
+# Amounts that are defined per period: "monthly payroll" is a size, not a request for one row per month,
+# when the data already stores them per that period (a "monthly_..." column).
+_PERIODIC_AMOUNTS = {"payroll", "salary", "salaries", "wage", "wages", "pay", "budget", "budgets", "rent", "fee", "fees"}
 
 
 def requested_time_grains(question: str, column_names: tuple[str, ...] = ()) -> list[str]:
     """Time breakdowns the question asks for: "monthly", "by close year", "in each quarter of 2024"...
 
     "In the first quarter of 2025" is a filter, not a breakdown, so it doesn't count. Neither does an
-    adjective that is part of a column name: "average monthly salary" with a ``monthly_salary`` column.
+    adjective that is part of a column name: "average monthly salary" with a ``monthly_salary`` column,
+    nor one in front of a per-period amount when a column holds amounts for that period: "total monthly
+    payroll" with a ``monthly_salary`` column.
     """
     names = {c.lower() for c in column_names}
     grains: list[str] = []
@@ -72,6 +77,9 @@ def requested_time_grains(question: str, column_names: tuple[str, ...] = ()) -> 
         if m["adj"]:
             following = re.match(r"\s+(\w+)", question[m.end() :])
             if following and f"{m['adj']}_{following[1]}".lower() in names:
+                continue
+            prefix = f"{m['adj'].lower()}_"
+            if following and following[1].lower() in _PERIODIC_AMOUNTS and any(n.startswith(prefix) for n in names):
                 continue
         grain = _GRAIN_WORDS[m["adj"].lower()] if m["adj"] else (m["over"] or m["noun"]).lower()
         if grain not in grains:

@@ -1,0 +1,3743 @@
+{
+ "counts": {
+  "own": {
+   "v1 templates": 134,
+   "v1 hand": 35,
+   "time period": 49,
+   "rate": 20,
+   "anti-join / DuckDB date": 22,
+   "window over time": 79,
+   "share / rank": 21,
+   "top N per group": 12,
+   "filtered rate": 35,
+   "v3 hand": 24
+  },
+  "repair": {
+   "ambiguous column": 31,
+   "missing GROUP BY column": 27,
+   "non-DuckDB function": 31,
+   "string date without cast": 31,
+   "wrong column": 30
+  },
+  "time breakdown retry": 50,
+  "public": 100,
+  "train": 671,
+  "valid": 60
+ },
+ "own": [
+  [
+   "v1 templates",
+   "data/sample",
+   "What is the number of orders for each day of week of order_date?"
+  ],
+  [
+   "v1 templates",
+   "data/sample",
+   "Number of orders per year of order_date and customer region"
+  ],
+  [
+   "v1 templates",
+   "data/sample",
+   "Show the number of distinct customers per quarter of order_date in 2024, highest first"
+  ],
+  [
+   "v1 templates",
+   "data/sample",
+   "Total quantity sold per year of order_date and customer region"
+  ],
+  [
+   "v1 templates",
+   "data/sample",
+   "Number of orders per quarter of order_date and customer segment"
+  ],
+  [
+   "v1 templates",
+   "data/sample",
+   "Show the number of distinct customers per product category, highest first"
+  ],
+  [
+   "v1 templates",
+   "data/sample",
+   "Number of orders by customer segment, sorted from highest to lowest"
+  ],
+  [
+   "v1 templates",
+   "data/sample",
+   "What is the average revenue per order for each status in 2024?"
+  ],
+  [
+   "v1 templates",
+   "data/sample",
+   "What is the total quantity sold for each customer region?"
+  ],
+  [
+   "v1 templates",
+   "data/sample",
+   "Average revenue per order by year of order_date and status"
+  ],
+  [
+   "v1 templates",
+   "data/sample",
+   "Number of distinct customers by quarter of order_date and customer region"
+  ],
+  [
+   "v1 templates",
+   "data/sample",
+   "Average revenue per order by year of order_date"
+  ],
+  [
+   "v1 templates",
+   "data/sample",
+   "Number of orders by year of order_date for completed orders, sorted from highest to lowest"
+  ],
+  [
+   "v1 templates",
+   "data/sample",
+   "What is the average revenue per order for each product category in 2024?"
+  ],
+  [
+   "v1 templates",
+   "data/sample",
+   "Total quantity sold by quarter of order_date and status"
+  ],
+  [
+   "v1 templates",
+   "data/sample",
+   "What is the average revenue per order for each day of week of order_date for completed orders?"
+  ],
+  [
+   "v1 templates",
+   "data/sample",
+   "Average revenue per order by day of week of order_date, sorted from highest to lowest"
+  ],
+  [
+   "v1 templates",
+   "data/sample",
+   "Total quantity sold per quarter of order_date and customer segment"
+  ],
+  [
+   "v1 templates",
+   "data/sample",
+   "Total quantity sold by year of order_date for completed orders"
+  ],
+  [
+   "v1 templates",
+   "data/sample",
+   "Number of orders by day of week of order_date in 2024, sorted from highest to lowest"
+  ],
+  [
+   "v1 templates",
+   "data/sample",
+   "Number of distinct customers per quarter of order_date and product category"
+  ],
+  [
+   "v1 templates",
+   "data/sample",
+   "Number of distinct customers by quarter of order_date for completed orders, sorted from highest to lowest"
+  ],
+  [
+   "v1 templates",
+   "data/sample",
+   "Total revenue by quarter of order_date for completed orders, sorted from highest to lowest"
+  ],
+  [
+   "v1 templates",
+   "data/sample",
+   "Total revenue by status in 2024"
+  ],
+  [
+   "v1 templates",
+   "data/sample",
+   "Average revenue per order by product category for completed orders, sorted from highest to lowest"
+  ],
+  [
+   "v1 templates",
+   "data/sample",
+   "Total quantity sold by year of order_date and status"
+  ],
+  [
+   "v1 templates",
+   "data/sample",
+   "Average revenue per order by product category"
+  ],
+  [
+   "v1 templates",
+   "data/sample",
+   "Number of orders by year of order_date and customer segment"
+  ],
+  [
+   "v1 templates",
+   "data/sample",
+   "Show the number of distinct customers per customer region, highest first"
+  ],
+  [
+   "v1 templates",
+   "data/sample",
+   "Number of orders by product category"
+  ],
+  [
+   "v1 templates",
+   "data/sample",
+   "Number of orders by customer region for completed orders"
+  ],
+  [
+   "v1 templates",
+   "data/sample",
+   "What is the number of orders for each customer segment in 2024?"
+  ],
+  [
+   "v1 templates",
+   "data/sample",
+   "Number of orders by customer segment for completed orders, sorted from highest to lowest"
+  ],
+  [
+   "v1 templates",
+   "data/sample",
+   "What is the average revenue per order for each day of week of order_date in 2024?"
+  ],
+  [
+   "v1 templates",
+   "data/sample",
+   "Show the average revenue per order per status, highest first"
+  ],
+  [
+   "v1 templates",
+   "data/test/lake",
+   "What is the average monthly salary for each hire year in Chiang Mai?"
+  ],
+  [
+   "v1 templates",
+   "data/test/lake",
+   "Average monthly salary by city for employees hired since 2023, sorted from highest to lowest"
+  ],
+  [
+   "v1 templates",
+   "data/test/lake",
+   "What is the average monthly salary for each hire year?"
+  ],
+  [
+   "v1 templates",
+   "data/test/lake",
+   "What is the average monthly salary for each department for employees hired since 2023?"
+  ],
+  [
+   "v1 templates",
+   "data/test/lake",
+   "Headcount by department in Chiang Mai, sorted from highest to lowest"
+  ],
+  [
+   "v1 templates",
+   "data/test/lake",
+   "Average monthly salary by city"
+  ],
+  [
+   "v1 templates",
+   "data/test/lake",
+   "Show the headcount per hire year, highest first"
+  ],
+  [
+   "v1 templates",
+   "data/test/lake",
+   "Lowest monthly salary per hire year and department"
+  ],
+  [
+   "v1 templates",
+   "data/test/lake",
+   "Highest monthly salary by department for employees hired since 2023, sorted from highest to lowest"
+  ],
+  [
+   "v1 templates",
+   "data/test/lake",
+   "Show the headcount per city for employees hired since 2023, highest first"
+  ],
+  [
+   "v1 templates",
+   "data/test/lake",
+   "Headcount by department"
+  ],
+  [
+   "v1 templates",
+   "data/test/lake",
+   "What is the lowest monthly salary for each hire year?"
+  ],
+  [
+   "v1 templates",
+   "data/test/lake",
+   "Lowest monthly salary by hire year and city"
+  ],
+  [
+   "v1 templates",
+   "data/test/lake",
+   "Average monthly salary by hire year and city"
+  ],
+  [
+   "v1 templates",
+   "data/test/lake",
+   "Headcount by department for employees hired since 2023, sorted from highest to lowest"
+  ],
+  [
+   "v1 templates",
+   "data/test/lake",
+   "Lowest monthly salary by department in Chiang Mai"
+  ],
+  [
+   "v1 templates",
+   "data/test/lake",
+   "What is the total hours worked for each day of week of work_date?"
+  ],
+  [
+   "v1 templates",
+   "data/test/lake",
+   "Number of shifts by day of week of work_date for shifts longer than 8 hours, sorted from highest to lowest"
+  ],
+  [
+   "v1 templates",
+   "data/test/lake",
+   "What is the average hours per shift for each month of work_date for shifts longer than 8 hours?"
+  ],
+  [
+   "v1 templates",
+   "data/test/lake",
+   "What is the total hours worked for each employee city for shifts longer than 8 hours?"
+  ],
+  [
+   "v1 templates",
+   "data/test/lake",
+   "Total hours worked by month of work_date for shifts longer than 8 hours"
+  ],
+  [
+   "v1 templates",
+   "data/test/lake",
+   "Show the number of distinct employees working per month of work_date, highest first"
+  ],
+  [
+   "v1 templates",
+   "data/test/lake",
+   "What is the total hours worked for each employee city?"
+  ],
+  [
+   "v1 templates",
+   "data/test/lake",
+   "Show the number of distinct employees working per day of week of work_date for shifts longer than 8 hours, highest first"
+  ],
+  [
+   "v1 templates",
+   "data/test/lake",
+   "What is the average hours per shift for each employee city for shifts longer than 8 hours?"
+  ],
+  [
+   "v1 templates",
+   "data/test/lake",
+   "Total hours worked by day of week of work_date for shifts longer than 8 hours"
+  ],
+  [
+   "v1 templates",
+   "data/test/lake",
+   "Show the number of shifts per employee city for shifts longer than 8 hours, highest first"
+  ],
+  [
+   "v1 templates",
+   "data/test/lake",
+   "Number of shifts by department, sorted from highest to lowest"
+  ],
+  [
+   "v1 templates",
+   "data/test/lake",
+   "Number of shifts by month of work_date and department"
+  ],
+  [
+   "v1 templates",
+   "data/test/lake",
+   "What is the average hours per shift for each department?"
+  ],
+  [
+   "v1 templates",
+   "data/test/lake",
+   "Total hours worked by month of work_date, sorted from highest to lowest"
+  ],
+  [
+   "v1 templates",
+   "data/test/lake",
+   "What is the number of shifts for each month of work_date?"
+  ],
+  [
+   "v1 templates",
+   "data/test/lake",
+   "Number of shifts by department for shifts longer than 8 hours"
+  ],
+  [
+   "v1 templates",
+   "data/test/warehouse.duckdb",
+   "Show the average invoice amount per month of due_date, highest first"
+  ],
+  [
+   "v1 templates",
+   "data/test/warehouse.duckdb",
+   "Show the number of invoices per quarter of issue_date for invoices over 100,000, highest first"
+  ],
+  [
+   "v1 templates",
+   "data/test/warehouse.duckdb",
+   "Average invoice amount by year of issue_date"
+  ],
+  [
+   "v1 templates",
+   "data/test/warehouse.duckdb",
+   "Average invoice amount by month of due_date and currency"
+  ],
+  [
+   "v1 templates",
+   "data/test/warehouse.duckdb",
+   "Largest invoice amount per quarter of issue_date and currency"
+  ],
+  [
+   "v1 templates",
+   "data/test/warehouse.duckdb",
+   "Total invoiced amount by year of issue_date, sorted from highest to lowest"
+  ],
+  [
+   "v1 templates",
+   "data/test/warehouse.duckdb",
+   "Average invoice amount per month of due_date and customer"
+  ],
+  [
+   "v1 templates",
+   "data/test/warehouse.duckdb",
+   "Number of invoices per year of issue_date and customer"
+  ],
+  [
+   "v1 templates",
+   "data/test/warehouse.duckdb",
+   "Largest invoice amount by year of issue_date"
+  ],
+  [
+   "v1 templates",
+   "data/test/warehouse.duckdb",
+   "Largest invoice amount by currency for invoices over 100,000"
+  ],
+  [
+   "v1 templates",
+   "data/test/warehouse.duckdb",
+   "Number of invoices by quarter of issue_date and customer"
+  ],
+  [
+   "v1 templates",
+   "data/test/warehouse.duckdb",
+   "Number of invoices per month of due_date and currency"
+  ],
+  [
+   "v1 templates",
+   "data/test/warehouse.duckdb",
+   "Show the largest invoice amount per month of due_date, highest first"
+  ],
+  [
+   "v1 templates",
+   "data/test/warehouse.duckdb",
+   "Average invoice amount by month of due_date for invoices over 100,000"
+  ],
+  [
+   "v1 templates",
+   "data/test/warehouse.duckdb",
+   "What is the total invoiced amount for each month of due_date for invoices over 100,000?"
+  ],
+  [
+   "v1 templates",
+   "data/test/warehouse.duckdb",
+   "Show the largest invoice amount per year of issue_date for invoices over 100,000, highest first"
+  ],
+  [
+   "v1 templates",
+   "data/test/warehouse.duckdb",
+   "Largest invoice amount per month of due_date and currency"
+  ],
+  [
+   "v1 templates",
+   "data/test/warehouse.duckdb",
+   "Number of payments by month of paid_date, sorted from highest to lowest"
+  ],
+  [
+   "v1 templates",
+   "data/test/warehouse.duckdb",
+   "Total amount paid by year of paid_date"
+  ],
+  [
+   "v1 templates",
+   "data/test/warehouse.duckdb",
+   "Average payment amount per month of paid_date and customer"
+  ],
+  [
+   "v1 templates",
+   "data/test/warehouse.duckdb",
+   "Average payment amount by year of paid_date and customer"
+  ],
+  [
+   "v1 templates",
+   "data/test/warehouse.duckdb",
+   "Show the average payment amount per year of paid_date, highest first"
+  ],
+  [
+   "v1 templates",
+   "data/test/warehouse.duckdb",
+   "Number of payments by customer"
+  ],
+  [
+   "v1 templates",
+   "data/test/crm.sqlite",
+   "What is the average deal amount for each owner for open deals (Prospecting, Proposal or Negotiation)?"
+  ],
+  [
+   "v1 templates",
+   "data/test/crm.sqlite",
+   "Largest deal amount by account country for Closed Lost deals, sorted from highest to lowest"
+  ],
+  [
+   "v1 templates",
+   "data/test/crm.sqlite",
+   "Total deal amount by account country for open deals (Prospecting, Proposal or Negotiation)"
+  ],
+  [
+   "v1 templates",
+   "data/test/crm.sqlite",
+   "Average deal amount by account country for Closed Lost deals, sorted from highest to lowest"
+  ],
+  [
+   "v1 templates",
+   "data/test/crm.sqlite",
+   "Total deal amount by account industry, sorted from highest to lowest"
+  ],
+  [
+   "v1 templates",
+   "data/test/crm.sqlite",
+   "Largest deal amount by owner for open deals (Prospecting, Proposal or Negotiation), sorted from highest to lowest"
+  ],
+  [
+   "v1 templates",
+   "data/test/crm.sqlite",
+   "Show the total deal amount per stage, highest first"
+  ],
+  [
+   "v1 templates",
+   "data/test/crm.sqlite",
+   "What is the largest deal amount for each account industry for Closed Lost deals?"
+  ],
+  [
+   "v1 templates",
+   "data/test/crm.sqlite",
+   "What is the number of deals for each account industry for Closed Lost deals?"
+  ],
+  [
+   "v1 templates",
+   "data/test/crm.sqlite",
+   "Show the largest deal amount per owner for Closed Lost deals, highest first"
+  ],
+  [
+   "v1 templates",
+   "data/test/crm.sqlite",
+   "What is the largest deal amount for each account country for open deals (Prospecting, Proposal or Negotiation)?"
+  ],
+  [
+   "v1 templates",
+   "data/test/crm.sqlite",
+   "Total deal amount by owner for open deals (Prospecting, Proposal or Negotiation)"
+  ],
+  [
+   "v1 templates",
+   "data/test/crm.sqlite",
+   "What is the largest deal amount for each account industry?"
+  ],
+  [
+   "v1 templates",
+   "data/test/crm.sqlite",
+   "Average deal amount by account industry"
+  ],
+  [
+   "v1 templates",
+   "data/test/crm.sqlite",
+   "Show the largest deal amount per account country, highest first"
+  ],
+  [
+   "v1 templates",
+   "data/test/crm.sqlite",
+   "Average deal amount by account industry for Closed Lost deals, sorted from highest to lowest"
+  ],
+  [
+   "v1 templates",
+   "data/test/upload_me",
+   "Show the average resolution hours per day of week of opened_date, highest first"
+  ],
+  [
+   "v1 templates",
+   "data/test/upload_me",
+   "What is the number of tickets for each priority for tickets with a CSAT score below 3?"
+  ],
+  [
+   "v1 templates",
+   "data/test/upload_me",
+   "Longest resolution hours by month of opened_date and channel"
+  ],
+  [
+   "v1 templates",
+   "data/test/upload_me",
+   "Average CSAT score by day of week of opened_date, sorted from highest to lowest"
+  ],
+  [
+   "v1 templates",
+   "data/test/upload_me",
+   "What is the longest resolution hours for each month of opened_date?"
+  ],
+  [
+   "v1 templates",
+   "data/test/upload_me",
+   "What is the average CSAT score for each priority for tickets with a CSAT score below 3?"
+  ],
+  [
+   "v1 templates",
+   "data/test/upload_me",
+   "Average CSAT score by month of opened_date for tickets with a CSAT score below 3"
+  ],
+  [
+   "v1 templates",
+   "data/test/upload_me",
+   "Average resolution hours by channel for high priority tickets, sorted from highest to lowest"
+  ],
+  [
+   "v1 templates",
+   "data/test/upload_me",
+   "What is the longest resolution hours for each month of opened_date for high priority tickets?"
+  ],
+  [
+   "v1 templates",
+   "data/test/upload_me",
+   "Number of tickets by month of opened_date for tickets with a CSAT score below 3"
+  ],
+  [
+   "v1 templates",
+   "data/test/upload_me",
+   "Average CSAT score by month of opened_date for high priority tickets"
+  ],
+  [
+   "v1 templates",
+   "data/test/upload_me",
+   "Longest resolution hours by month of opened_date and priority"
+  ],
+  [
+   "v1 templates",
+   "data/test/upload_me",
+   "What is the average resolution hours for each month of opened_date for tickets with a CSAT score below 3?"
+  ],
+  [
+   "v1 templates",
+   "data/test/upload_me",
+   "Show the number of tickets per day of week of opened_date for high priority tickets, highest first"
+  ],
+  [
+   "v1 templates",
+   "data/test/upload_me",
+   "Longest resolution hours by channel for tickets with a CSAT score below 3"
+  ],
+  [
+   "v1 templates",
+   "data/test/upload_me",
+   "Average resolution hours per month of opened_date and channel"
+  ],
+  [
+   "v1 templates",
+   "data/test/upload_me",
+   "Longest resolution hours by day of week of opened_date for tickets with a CSAT score below 3"
+  ],
+  [
+   "v1 templates",
+   "data/test/upload_me",
+   "Number of tickets by priority"
+  ],
+  [
+   "v1 templates",
+   "data/test/upload_me",
+   "What is the longest resolution hours for each day of week of opened_date for high priority tickets?"
+  ],
+  [
+   "v1 templates",
+   "data/test/upload_me",
+   "Total sessions by source for the /pricing page, sorted from highest to lowest"
+  ],
+  [
+   "v1 templates",
+   "data/test/upload_me",
+   "Total sessions by month of visit_date for traffic from google, sorted from highest to lowest"
+  ],
+  [
+   "v1 templates",
+   "data/test/upload_me",
+   "Average bounce rate by day of week of visit_date, sorted from highest to lowest"
+  ],
+  [
+   "v1 templates",
+   "data/test/upload_me",
+   "Show the average bounce rate per day of week of visit_date for the /pricing page, highest first"
+  ],
+  [
+   "v1 templates",
+   "data/test/upload_me",
+   "Average bounce rate by month of visit_date for traffic from google"
+  ],
+  [
+   "v1 templates",
+   "data/test/upload_me",
+   "What is the total sessions for each month of visit_date for the /pricing page?"
+  ],
+  [
+   "v1 templates",
+   "data/test/upload_me",
+   "Show the average bounce rate per month of visit_date for the /pricing page, highest first"
+  ],
+  [
+   "v1 templates",
+   "data/test/upload_me",
+   "Show the average bounce rate per day of week of visit_date for traffic from google, highest first"
+  ],
+  [
+   "v1 hand",
+   "data/sample",
+   "Top 5 products by total quantity sold"
+  ],
+  [
+   "v1 hand",
+   "data/sample",
+   "Top 3 product categories by number of completed orders in 2025"
+  ],
+  [
+   "v1 hand",
+   "data/sample",
+   "Running total of completed revenue by month in 2024"
+  ],
+  [
+   "v1 hand",
+   "data/sample",
+   "Share of total revenue by product category as a percentage"
+  ],
+  [
+   "v1 hand",
+   "data/sample",
+   "Customers with more than 50 orders"
+  ],
+  [
+   "v1 hand",
+   "data/sample",
+   "Average number of orders per customer by segment"
+  ],
+  [
+   "v1 hand",
+   "data/sample",
+   "Revenue in 2024 and 2025 and the growth percentage by customer region"
+  ],
+  [
+   "v1 hand",
+   "data/sample",
+   "Number of new customers per month by signup_date"
+  ],
+  [
+   "v1 hand",
+   "data/sample",
+   "First and last order date for each customer region"
+  ],
+  [
+   "v1 hand",
+   "data/sample",
+   "Monthly revenue trend by customer segment"
+  ],
+  [
+   "v1 hand",
+   "data/sample",
+   "Products priced above the average unit price of their category"
+  ],
+  [
+   "v1 hand",
+   "data/test/lake",
+   "Employees earning more than the average monthly salary of their department"
+  ],
+  [
+   "v1 hand",
+   "data/test/lake",
+   "Highest paid employee in each department"
+  ],
+  [
+   "v1 hand",
+   "data/test/lake",
+   "Week-over-week change in total hours worked"
+  ],
+  [
+   "v1 hand",
+   "data/test/lake",
+   "Cumulative hours worked by month of work_date"
+  ],
+  [
+   "v1 hand",
+   "data/test/lake",
+   "Top 5 employees by total hours worked, with their department"
+  ],
+  [
+   "v1 hand",
+   "data/test/lake",
+   "Percentage of shifts longer than 9 hours by city"
+  ],
+  [
+   "v1 hand",
+   "data/test/lake",
+   "Departments with more than 20 employees"
+  ],
+  [
+   "v1 hand",
+   "data/test/lake",
+   "Salary band counts: under 50,000, 50,000 to 100,000, and over 100,000 per month"
+  ],
+  [
+   "v1 hand",
+   "data/test/warehouse.duckdb",
+   "Which invoices are fully paid?"
+  ],
+  [
+   "v1 hand",
+   "data/test/warehouse.duckdb",
+   "Unpaid invoices past their due date as of 2026-11-30, by customer"
+  ],
+  [
+   "v1 hand",
+   "data/test/warehouse.duckdb",
+   "Payment coverage percentage by customer: total paid divided by total invoiced"
+  ],
+  [
+   "v1 hand",
+   "data/test/warehouse.duckdb",
+   "Invoices that were paid after their due date"
+  ],
+  [
+   "v1 hand",
+   "data/test/warehouse.duckdb",
+   "Top 3 customers by number of invoices"
+  ],
+  [
+   "v1 hand",
+   "data/test/crm.sqlite",
+   "Top 3 accounts by total deal amount, with their industry"
+  ],
+  [
+   "v1 hand",
+   "data/test/crm.sqlite",
+   "Average deal amount by stage for Retail accounts"
+  ],
+  [
+   "v1 hand",
+   "data/test/crm.sqlite",
+   "Share of total deal amount by stage as a percentage"
+  ],
+  [
+   "v1 hand",
+   "data/test/crm.sqlite",
+   "Largest deal for each owner"
+  ],
+  [
+   "v1 hand",
+   "data/test/crm.sqlite",
+   "Number of deals with a close_date in 2026, by owner"
+  ],
+  [
+   "v1 hand",
+   "data/test/crm.sqlite",
+   "Accounts with more than 5 deals"
+  ],
+  [
+   "v1 hand",
+   "data/test/upload_me",
+   "Median resolution hours by channel"
+  ],
+  [
+   "v1 hand",
+   "data/test/upload_me",
+   "Tickets whose resolution time is above the average for their priority"
+  ],
+  [
+   "v1 hand",
+   "data/test/upload_me",
+   "Number of tickets for each CSAT score"
+  ],
+  [
+   "v1 hand",
+   "data/test/upload_me",
+   "Days where total sessions exceeded 5000"
+  ],
+  [
+   "v1 hand",
+   "data/test/upload_me",
+   "Monthly ticket volume trend by channel"
+  ],
+  [
+   "time period",
+   "data/test/warehouse.duckdb",
+   "Yearly invoice count trend by customer"
+  ],
+  [
+   "time period",
+   "data/test/warehouse.duckdb",
+   "Amount paid by day"
+  ],
+  [
+   "time period",
+   "data/test/crm.sqlite",
+   "Show the quarterly trend of deal amount"
+  ],
+  [
+   "time period",
+   "data/sample",
+   "Yearly units sold trend by order status"
+  ],
+  [
+   "time period",
+   "data/test/crm.sqlite",
+   "Deal amount per year for each stage"
+  ],
+  [
+   "time period",
+   "data/test/upload_me",
+   "Sessions by day"
+  ],
+  [
+   "time period",
+   "data/test/upload_me",
+   "Average CSAT score by day"
+  ],
+  [
+   "time period",
+   "data/test/warehouse.duckdb",
+   "Payment count by day"
+  ],
+  [
+   "time period",
+   "data/test/crm.sqlite",
+   "Deal count per month"
+  ],
+  [
+   "time period",
+   "data/test/upload_me",
+   "Weekly sessions by page"
+  ],
+  [
+   "time period",
+   "data/sample",
+   "Revenue by quarter"
+  ],
+  [
+   "time period",
+   "data/test/upload_me",
+   "Show the monthly trend of average CSAT score"
+  ],
+  [
+   "time period",
+   "data/sample",
+   "Show the weekly trend of revenue"
+  ],
+  [
+   "time period",
+   "data/test/upload_me",
+   "Daily average CSAT score trend by priority"
+  ],
+  [
+   "time period",
+   "data/sample",
+   "Monthly number of distinct customers trend by customer segment"
+  ],
+  [
+   "time period",
+   "data/test/crm.sqlite",
+   "Quarterly deal count"
+  ],
+  [
+   "time period",
+   "data/sample",
+   "Yearly units sold"
+  ],
+  [
+   "time period",
+   "data/sample",
+   "Units sold per month"
+  ],
+  [
+   "time period",
+   "data/sample",
+   "Number of distinct customers per quarter"
+  ],
+  [
+   "time period",
+   "data/test/warehouse.duckdb",
+   "Quarterly payment count"
+  ],
+  [
+   "time period",
+   "data/test/crm.sqlite",
+   "Monthly deal count trend by owner"
+  ],
+  [
+   "time period",
+   "data/test/lake",
+   "Shift count by day"
+  ],
+  [
+   "time period",
+   "data/test/lake",
+   "Number of hires by quarter"
+  ],
+  [
+   "time period",
+   "data/sample",
+   "Quarterly units sold"
+  ],
+  [
+   "time period",
+   "data/test/crm.sqlite",
+   "Quarterly deal amount by stage"
+  ],
+  [
+   "time period",
+   "data/test/warehouse.duckdb",
+   "Amount paid per week"
+  ],
+  [
+   "time period",
+   "data/test/warehouse.duckdb",
+   "Payment count per week"
+  ],
+  [
+   "time period",
+   "data/test/upload_me",
+   "Ticket count per month for each priority"
+  ],
+  [
+   "time period",
+   "data/test/warehouse.duckdb",
+   "Payment count per quarter"
+  ],
+  [
+   "time period",
+   "data/test/upload_me",
+   "Weekly average CSAT score trend by priority"
+  ],
+  [
+   "time period",
+   "data/sample",
+   "Revenue per year"
+  ],
+  [
+   "time period",
+   "data/sample",
+   "Order count per month"
+  ],
+  [
+   "time period",
+   "data/sample",
+   "Show the quarterly trend of number of distinct customers"
+  ],
+  [
+   "time period",
+   "data/test/upload_me",
+   "Monthly sessions by page"
+  ],
+  [
+   "time period",
+   "data/test/crm.sqlite",
+   "Yearly deal count trend by stage"
+  ],
+  [
+   "time period",
+   "data/test/upload_me",
+   "Show the daily trend of average CSAT score"
+  ],
+  [
+   "time period",
+   "data/test/lake",
+   "Number of hires per quarter for each city"
+  ],
+  [
+   "time period",
+   "data/sample",
+   "Show the yearly trend of units sold"
+  ],
+  [
+   "time period",
+   "data/sample",
+   "Show the monthly trend of number of distinct customers"
+  ],
+  [
+   "time period",
+   "data/sample",
+   "Quarterly number of distinct customers"
+  ],
+  [
+   "time period",
+   "data/test/lake",
+   "Number of hires by year"
+  ],
+  [
+   "time period",
+   "data/test/lake",
+   "Show the daily trend of hours worked"
+  ],
+  [
+   "time period",
+   "data/sample",
+   "Weekly order count by order status"
+  ],
+  [
+   "time period",
+   "data/test/crm.sqlite",
+   "Monthly deal amount"
+  ],
+  [
+   "time period",
+   "data/test/upload_me",
+   "Weekly average CSAT score"
+  ],
+  [
+   "time period",
+   "data/sample",
+   "Yearly revenue by order status"
+  ],
+  [
+   "time period",
+   "data/sample",
+   "Quarterly units sold by order status"
+  ],
+  [
+   "time period",
+   "data/sample",
+   "Order count per year for each order status"
+  ],
+  [
+   "time period",
+   "data/sample",
+   "Show the monthly trend of revenue"
+  ],
+  [
+   "rate",
+   "data/sample",
+   "Percentage of orders returned, by customer segment"
+  ],
+  [
+   "rate",
+   "data/sample",
+   "Share of orders returned for each customer segment"
+  ],
+  [
+   "rate",
+   "data/sample",
+   "Percentage of orders returned, by customer region"
+  ],
+  [
+   "rate",
+   "data/sample",
+   "Share of orders returned for each customer region"
+  ],
+  [
+   "rate",
+   "data/sample",
+   "Percentage of orders cancelled, by product category"
+  ],
+  [
+   "rate",
+   "data/sample",
+   "Share of orders cancelled for each product category"
+  ],
+  [
+   "rate",
+   "data/sample",
+   "Percentage of completed orders with more than one unit, by product category"
+  ],
+  [
+   "rate",
+   "data/sample",
+   "Share of completed orders with more than one unit for each product category"
+  ],
+  [
+   "rate",
+   "data/test/crm.sqlite",
+   "Percentage of closed deals won, by account country"
+  ],
+  [
+   "rate",
+   "data/test/crm.sqlite",
+   "Percentage of deals worth over 1,000,000, by owner"
+  ],
+  [
+   "rate",
+   "data/test/crm.sqlite",
+   "Share of deals worth over 1,000,000 for each owner"
+  ],
+  [
+   "rate",
+   "data/test/crm.sqlite",
+   "Percentage of deals worth over 1,000,000, by stage"
+  ],
+  [
+   "rate",
+   "data/test/crm.sqlite",
+   "Share of deals worth over 1,000,000 for each stage"
+  ],
+  [
+   "rate",
+   "data/test/upload_me",
+   "Share of tickets resolved within 12 hours for each channel"
+  ],
+  [
+   "rate",
+   "data/test/upload_me",
+   "Percentage of high-priority tickets rated 1 or 2 for CSAT, by channel"
+  ],
+  [
+   "rate",
+   "data/test/upload_me",
+   "Share of high-priority tickets rated 1 or 2 for CSAT for each channel"
+  ],
+  [
+   "rate",
+   "data/test/lake",
+   "Percentage of shifts shorter than 7 hours, by city"
+  ],
+  [
+   "rate",
+   "data/test/lake",
+   "Share of shifts shorter than 7 hours for each city"
+  ],
+  [
+   "rate",
+   "data/test/warehouse.duckdb",
+   "Percentage of invoices with payment terms longer than 30 days, by customer"
+  ],
+  [
+   "rate",
+   "data/test/warehouse.duckdb",
+   "Share of invoices with payment terms longer than 30 days for each customer"
+  ],
+  [
+   "anti-join / DuckDB date",
+   "data/test/lake",
+   "Departments that have no employees based in Bangkok"
+  ],
+  [
+   "anti-join / DuckDB date",
+   "data/test/warehouse.duckdb",
+   "Invoices issued in 2025 that have no payment"
+  ],
+  [
+   "anti-join / DuckDB date",
+   "data/test/crm.sqlite",
+   "Accounts with deals closing in 2025 but none closing in 2026"
+  ],
+  [
+   "anti-join / DuckDB date",
+   "data/test/upload_me",
+   "Pages that never had more than 1000 sessions from google on a single day"
+  ],
+  [
+   "anti-join / DuckDB date",
+   "data/test/upload_me",
+   "Channels with no urgent ticket resolved within 4 hours"
+  ],
+  [
+   "anti-join / DuckDB date",
+   "data/test/crm.sqlite",
+   "Deals closing within 90 days after 2026-06-01"
+  ],
+  [
+   "anti-join / DuckDB date",
+   "data/test/crm.sqlite",
+   "Average deal amount by close month name"
+  ],
+  [
+   "anti-join / DuckDB date",
+   "data/test/crm.sqlite",
+   "Number of deals with a close date on a weekend"
+  ],
+  [
+   "anti-join / DuckDB date",
+   "data/test/crm.sqlite",
+   "Earliest and latest close date for each owner"
+  ],
+  [
+   "anti-join / DuckDB date",
+   "data/test/crm.sqlite",
+   "Days from 2026-01-01 until the close date for open Proposal deals"
+  ],
+  [
+   "anti-join / DuckDB date",
+   "data/sample",
+   "Average days between a customer's signup and their latest order, by segment"
+  ],
+  [
+   "anti-join / DuckDB date",
+   "data/sample",
+   "Number of orders placed within 30 days of the customer's signup, by region"
+  ],
+  [
+   "anti-join / DuckDB date",
+   "data/sample",
+   "Number of orders by month name in 2024"
+  ],
+  [
+   "anti-join / DuckDB date",
+   "data/sample",
+   "Revenue by ISO week number in 2025"
+  ],
+  [
+   "anti-join / DuckDB date",
+   "data/test/lake",
+   "Average tenure in days of employees as of 2026-12-01, by department"
+  ],
+  [
+   "anti-join / DuckDB date",
+   "data/test/lake",
+   "Shifts worked on Saturdays or Sundays per employee city"
+  ],
+  [
+   "anti-join / DuckDB date",
+   "data/test/lake",
+   "Employees hired in the 365 days before 2025-06-30"
+  ],
+  [
+   "anti-join / DuckDB date",
+   "data/test/warehouse.duckdb",
+   "Average payment terms in days, from issue date to due date, by customer"
+  ],
+  [
+   "anti-join / DuckDB date",
+   "data/test/warehouse.duckdb",
+   "Invoices issued on the last day of a month"
+  ],
+  [
+   "anti-join / DuckDB date",
+   "data/test/warehouse.duckdb",
+   "Total payments received for each weekday name"
+  ],
+  [
+   "anti-join / DuckDB date",
+   "data/test/upload_me",
+   "Tickets opened on weekends, by priority"
+  ],
+  [
+   "anti-join / DuckDB date",
+   "data/test/upload_me",
+   "Average daily sessions for /signup by day of the week"
+  ],
+  [
+   "window over time",
+   "data/sample",
+   "Percentage change in revenue versus the previous month"
+  ],
+  [
+   "window over time",
+   "data/test/upload_me",
+   "Change in total resolution hours from one week to the next"
+  ],
+  [
+   "window over time",
+   "data/test/upload_me",
+   "Percentage change in ticket count versus the previous week"
+  ],
+  [
+   "window over time",
+   "data/test/lake",
+   "Cumulative shift count by month"
+  ],
+  [
+   "window over time",
+   "data/test/warehouse.duckdb",
+   "Week-over-week change in payment count"
+  ],
+  [
+   "window over time",
+   "data/test/warehouse.duckdb",
+   "Cumulative amount paid by quarter"
+  ],
+  [
+   "window over time",
+   "data/test/crm.sqlite",
+   "Year-over-year growth in deal count as a percentage"
+  ],
+  [
+   "window over time",
+   "data/sample",
+   "Change in revenue from one quarter to the next"
+  ],
+  [
+   "window over time",
+   "data/sample",
+   "Quarter-over-quarter growth in completed revenue as a percentage"
+  ],
+  [
+   "window over time",
+   "data/sample",
+   "Change in order count from one month to the next"
+  ],
+  [
+   "window over time",
+   "data/test/upload_me",
+   "Weekly sessions on /pricing with a running total"
+  ],
+  [
+   "window over time",
+   "data/sample",
+   "Quarterly units sold with a running total"
+  ],
+  [
+   "window over time",
+   "data/sample",
+   "Percentage change in customer signups versus the previous year"
+  ],
+  [
+   "window over time",
+   "data/sample",
+   "Year-over-year growth in completed revenue as a percentage"
+  ],
+  [
+   "window over time",
+   "data/sample",
+   "Cumulative units sold by month"
+  ],
+  [
+   "window over time",
+   "data/test/crm.sqlite",
+   "Yearly deal count with a running total"
+  ],
+  [
+   "window over time",
+   "data/test/lake",
+   "Week-over-week growth in hours worked as a percentage"
+  ],
+  [
+   "window over time",
+   "data/test/upload_me",
+   "Percentage change in total resolution hours versus the previous week"
+  ],
+  [
+   "window over time",
+   "data/test/crm.sqlite",
+   "Change in won deal amount from one year to the next"
+  ],
+  [
+   "window over time",
+   "data/test/crm.sqlite",
+   "Quarter-over-quarter growth in deal amount as a percentage"
+  ],
+  [
+   "window over time",
+   "data/test/lake",
+   "Quarter-over-quarter change in monthly payroll added by new hires"
+  ],
+  [
+   "window over time",
+   "data/sample",
+   "Quarterly order count with a running total"
+  ],
+  [
+   "window over time",
+   "data/test/warehouse.duckdb",
+   "Percentage change in invoice count versus the previous quarter"
+  ],
+  [
+   "window over time",
+   "data/test/lake",
+   "Running total of monthly payroll added by new hires by quarter"
+  ],
+  [
+   "window over time",
+   "data/test/crm.sqlite",
+   "Month-over-month change in deal count"
+  ],
+  [
+   "window over time",
+   "data/test/upload_me",
+   "Change in sessions on /pricing from one month to the next"
+  ],
+  [
+   "window over time",
+   "data/sample",
+   "Cumulative customer signups by month"
+  ],
+  [
+   "window over time",
+   "data/test/crm.sqlite",
+   "Year-over-year change in deal amount"
+  ],
+  [
+   "window over time",
+   "data/test/warehouse.duckdb",
+   "Quarter-over-quarter change in amount paid"
+  ],
+  [
+   "window over time",
+   "data/test/crm.sqlite",
+   "Month-over-month change in deal amount"
+  ],
+  [
+   "window over time",
+   "data/test/warehouse.duckdb",
+   "Change in invoice count from one quarter to the next"
+  ],
+  [
+   "window over time",
+   "data/sample",
+   "Change in units sold from one quarter to the next"
+  ],
+  [
+   "window over time",
+   "data/test/crm.sqlite",
+   "Percentage change in deal amount versus the previous month"
+  ],
+  [
+   "window over time",
+   "data/test/warehouse.duckdb",
+   "Change in amount paid from one week to the next"
+  ],
+  [
+   "window over time",
+   "data/test/lake",
+   "Month-over-month growth in hours worked as a percentage"
+  ],
+  [
+   "window over time",
+   "data/test/warehouse.duckdb",
+   "Percentage change in payment count versus the previous week"
+  ],
+  [
+   "window over time",
+   "data/test/warehouse.duckdb",
+   "Quarter-over-quarter growth in amount paid as a percentage"
+  ],
+  [
+   "window over time",
+   "data/test/crm.sqlite",
+   "Quarter-over-quarter growth in won deal amount as a percentage"
+  ],
+  [
+   "window over time",
+   "data/test/crm.sqlite",
+   "Cumulative deal amount by month"
+  ],
+  [
+   "window over time",
+   "data/test/crm.sqlite",
+   "Percentage change in deal count versus the previous month"
+  ],
+  [
+   "window over time",
+   "data/test/lake",
+   "Percentage change in hires versus the previous quarter"
+  ],
+  [
+   "window over time",
+   "data/sample",
+   "Percentage change in customer signups versus the previous month"
+  ],
+  [
+   "window over time",
+   "data/sample",
+   "Quarter-over-quarter growth in revenue as a percentage"
+  ],
+  [
+   "window over time",
+   "data/sample",
+   "Running total of customer signups by year"
+  ],
+  [
+   "window over time",
+   "data/test/warehouse.duckdb",
+   "Week-over-week growth in amount paid as a percentage"
+  ],
+  [
+   "window over time",
+   "data/sample",
+   "Change in customer signups from one year to the next"
+  ],
+  [
+   "window over time",
+   "data/sample",
+   "Quarter-over-quarter growth in order count as a percentage"
+  ],
+  [
+   "window over time",
+   "data/test/upload_me",
+   "Percentage change in sessions on /pricing versus the previous month"
+  ],
+  [
+   "window over time",
+   "data/test/warehouse.duckdb",
+   "Running total of payment count by week"
+  ],
+  [
+   "window over time",
+   "data/test/crm.sqlite",
+   "Percentage change in deal count versus the previous quarter"
+  ],
+  [
+   "window over time",
+   "data/sample",
+   "Month-over-month change in customer signups"
+  ],
+  [
+   "window over time",
+   "data/test/upload_me",
+   "Week-over-week change in sessions on /pricing"
+  ],
+  [
+   "window over time",
+   "data/test/lake",
+   "Quarter-over-quarter growth in monthly payroll added by new hires as a percentage"
+  ],
+  [
+   "window over time",
+   "data/sample",
+   "Running total of completed revenue by quarter"
+  ],
+  [
+   "window over time",
+   "data/test/crm.sqlite",
+   "Quarter-over-quarter change in deal count"
+  ],
+  [
+   "window over time",
+   "data/test/crm.sqlite",
+   "Quarter-over-quarter change in deal amount"
+  ],
+  [
+   "window over time",
+   "data/sample",
+   "Cumulative revenue by month"
+  ],
+  [
+   "window over time",
+   "data/test/lake",
+   "Change in hours worked from one month to the next"
+  ],
+  [
+   "window over time",
+   "data/test/warehouse.duckdb",
+   "Quarterly invoice count with a running total"
+  ],
+  [
+   "window over time",
+   "data/test/warehouse.duckdb",
+   "Cumulative amount paid by week"
+  ],
+  [
+   "window over time",
+   "data/test/crm.sqlite",
+   "Cumulative deal amount by quarter"
+  ],
+  [
+   "window over time",
+   "data/test/upload_me",
+   "Running total of sessions on /pricing by month"
+  ],
+  [
+   "window over time",
+   "data/sample",
+   "Percentage change in units sold versus the previous month"
+  ],
+  [
+   "window over time",
+   "data/test/upload_me",
+   "Running total of ticket count by week"
+  ],
+  [
+   "window over time",
+   "data/test/upload_me",
+   "Cumulative total resolution hours by week"
+  ],
+  [
+   "window over time",
+   "data/test/upload_me",
+   "Week-over-week growth in sessions on /pricing as a percentage"
+  ],
+  [
+   "window over time",
+   "data/sample",
+   "Quarter-over-quarter change in order count"
+  ],
+  [
+   "window over time",
+   "data/test/upload_me",
+   "Month-over-month change in sessions"
+  ],
+  [
+   "window over time",
+   "data/test/lake",
+   "Week-over-week change in hours worked"
+  ],
+  [
+   "window over time",
+   "data/test/warehouse.duckdb",
+   "Change in invoice count from one month to the next"
+  ],
+  [
+   "window over time",
+   "data/test/crm.sqlite",
+   "Quarter-over-quarter change in won deal amount"
+  ],
+  [
+   "window over time",
+   "data/test/lake",
+   "Quarterly hires with a running total"
+  ],
+  [
+   "window over time",
+   "data/sample",
+   "Percentage change in units sold versus the previous quarter"
+  ],
+  [
+   "window over time",
+   "data/test/crm.sqlite",
+   "Year-over-year growth in deal amount as a percentage"
+  ],
+  [
+   "window over time",
+   "data/sample",
+   "Quarterly revenue with a running total"
+  ],
+  [
+   "window over time",
+   "data/sample",
+   "Month-over-month change in units sold"
+  ],
+  [
+   "window over time",
+   "data/test/lake",
+   "Weekly shift count with a running total"
+  ],
+  [
+   "window over time",
+   "data/sample",
+   "Cumulative order count by month"
+  ],
+  [
+   "window over time",
+   "data/test/warehouse.duckdb",
+   "Change in payment count from one quarter to the next"
+  ],
+  [
+   "share / rank",
+   "data/sample",
+   "Each product category's share of total units sold on completed orders"
+  ],
+  [
+   "share / rank",
+   "data/sample",
+   "Units sold on completed orders by product category as a percentage of the total"
+  ],
+  [
+   "share / rank",
+   "data/sample",
+   "Rank each product category by units sold on completed orders"
+  ],
+  [
+   "share / rank",
+   "data/test/lake",
+   "Each city's share of total hours worked"
+  ],
+  [
+   "share / rank",
+   "data/test/lake",
+   "Hours worked by city as a percentage of the total"
+  ],
+  [
+   "share / rank",
+   "data/test/lake",
+   "Each department's share of total annual budget"
+  ],
+  [
+   "share / rank",
+   "data/test/lake",
+   "Annual budget by department as a percentage of the total"
+  ],
+  [
+   "share / rank",
+   "data/test/lake",
+   "Rank each department by annual budget"
+  ],
+  [
+   "share / rank",
+   "data/test/warehouse.duckdb",
+   "Each customer's share of total payments received"
+  ],
+  [
+   "share / rank",
+   "data/test/warehouse.duckdb",
+   "Payments received by customer as a percentage of the total"
+  ],
+  [
+   "share / rank",
+   "data/test/warehouse.duckdb",
+   "Rank each customer by payments received"
+  ],
+  [
+   "share / rank",
+   "data/test/crm.sqlite",
+   "Each account industry's share of total pipeline amount"
+  ],
+  [
+   "share / rank",
+   "data/test/crm.sqlite",
+   "Pipeline amount by account industry as a percentage of the total"
+  ],
+  [
+   "share / rank",
+   "data/test/crm.sqlite",
+   "Rank each account industry by pipeline amount"
+  ],
+  [
+   "share / rank",
+   "data/test/crm.sqlite",
+   "Each owner's share of total open pipeline amount"
+  ],
+  [
+   "share / rank",
+   "data/test/crm.sqlite",
+   "Open pipeline amount by owner as a percentage of the total"
+  ],
+  [
+   "share / rank",
+   "data/test/crm.sqlite",
+   "Rank each owner by open pipeline amount"
+  ],
+  [
+   "share / rank",
+   "data/test/upload_me",
+   "Tickets by channel as a percentage of the total"
+  ],
+  [
+   "share / rank",
+   "data/test/upload_me",
+   "Each page's share of total sessions from google"
+  ],
+  [
+   "share / rank",
+   "data/test/upload_me",
+   "Sessions from google by page as a percentage of the total"
+  ],
+  [
+   "share / rank",
+   "data/test/upload_me",
+   "Rank each page by sessions from google"
+  ],
+  [
+   "top N per group",
+   "data/sample",
+   "Top 3 customers by revenue in each region"
+  ],
+  [
+   "top N per group",
+   "data/sample",
+   "The single product with the most units sold in each category"
+  ],
+  [
+   "top N per group",
+   "data/sample",
+   "Two customers with the most orders in each segment"
+  ],
+  [
+   "top N per group",
+   "data/sample",
+   "Each customer's revenue rank within their region"
+  ],
+  [
+   "top N per group",
+   "data/test/lake",
+   "Highest-paid employee in each city"
+  ],
+  [
+   "top N per group",
+   "data/test/lake",
+   "Each employee's salary compared with their department average"
+  ],
+  [
+   "top N per group",
+   "data/test/warehouse.duckdb",
+   "Largest invoice for each customer"
+  ],
+  [
+   "top N per group",
+   "data/test/warehouse.duckdb",
+   "Each customer's most recent payment date and amount"
+  ],
+  [
+   "top N per group",
+   "data/test/crm.sqlite",
+   "Top 2 accounts by Closed Won amount in each country"
+  ],
+  [
+   "top N per group",
+   "data/test/upload_me",
+   "The page with the most sessions for each source"
+  ],
+  [
+   "top N per group",
+   "data/test/upload_me",
+   "Slowest ticket to resolve in each channel"
+  ],
+  [
+   "top N per group",
+   "data/test/upload_me",
+   "7-day moving average of total daily sessions"
+  ],
+  [
+   "filtered rate",
+   "data/sample",
+   "Among orders from Enterprise customers, what percentage were cancelled, by region?"
+  ],
+  [
+   "filtered rate",
+   "data/sample",
+   "For orders from Enterprise customers only: percentage cancelled by region"
+  ],
+  [
+   "filtered rate",
+   "data/sample",
+   "Among orders placed in 2025, what percentage were returned, by product category?"
+  ],
+  [
+   "filtered rate",
+   "data/sample",
+   "Of the orders placed in 2025, what share were returned, for each product category?"
+  ],
+  [
+   "filtered rate",
+   "data/sample",
+   "For orders placed in 2025 only: percentage returned by product category"
+  ],
+  [
+   "filtered rate",
+   "data/test/lake",
+   "Among shifts worked in Tokyo, what percentage were longer than 9 hours, by month?"
+  ],
+  [
+   "filtered rate",
+   "data/test/lake",
+   "Of the shifts worked in Tokyo, what share were longer than 9 hours, for each month?"
+  ],
+  [
+   "filtered rate",
+   "data/test/lake",
+   "For shifts worked in Tokyo only: percentage longer than 9 hours by month"
+  ],
+  [
+   "filtered rate",
+   "data/test/lake",
+   "Among employees hired before 2023, what percentage were earning over 120,000 a month, by department?"
+  ],
+  [
+   "filtered rate",
+   "data/test/lake",
+   "Of the employees hired before 2023, what share were earning over 120,000 a month, for each department?"
+  ],
+  [
+   "filtered rate",
+   "data/test/lake",
+   "For employees hired before 2023 only: percentage earning over 120,000 a month by department"
+  ],
+  [
+   "filtered rate",
+   "data/test/warehouse.duckdb",
+   "Among payments on invoices issued in 2026, what percentage were paid on or before the due date, by customer?"
+  ],
+  [
+   "filtered rate",
+   "data/test/warehouse.duckdb",
+   "Of the payments on invoices issued in 2026, what share were paid on or before the due date, for each customer?"
+  ],
+  [
+   "filtered rate",
+   "data/test/warehouse.duckdb",
+   "For payments on invoices issued in 2026 only: percentage paid on or before the due date by customer"
+  ],
+  [
+   "filtered rate",
+   "data/test/crm.sqlite",
+   "Among open deals (not closed), what percentage were worth more than 1,000,000, by account industry?"
+  ],
+  [
+   "filtered rate",
+   "data/test/crm.sqlite",
+   "Of the open deals (not closed), what share were worth more than 1,000,000, for each account industry?"
+  ],
+  [
+   "filtered rate",
+   "data/test/crm.sqlite",
+   "For open deals (not closed) only: percentage worth more than 1,000,000 by account industry"
+  ],
+  [
+   "filtered rate",
+   "data/test/crm.sqlite",
+   "Of the deals that were won or lost in 2026, what share were won, for each owner?"
+  ],
+  [
+   "filtered rate",
+   "data/test/crm.sqlite",
+   "For deals that were won or lost in 2026 only: percentage won by owner"
+  ],
+  [
+   "filtered rate",
+   "data/test/upload_me",
+   "Among tickets with a low or medium priority, what percentage were resolved within 6 hours, by channel?"
+  ],
+  [
+   "filtered rate",
+   "data/test/upload_me",
+   "Of the tickets with a low or medium priority, what share were resolved within 6 hours, for each channel?"
+  ],
+  [
+   "filtered rate",
+   "data/test/upload_me",
+   "For tickets with a low or medium priority only: percentage resolved within 6 hours by channel"
+  ],
+  [
+   "filtered rate",
+   "data/test/upload_me",
+   "Among email tickets, what percentage were rated 5 for CSAT, by priority?"
+  ],
+  [
+   "filtered rate",
+   "data/test/upload_me",
+   "Of the email tickets, what share were rated 5 for CSAT, for each priority?"
+  ],
+  [
+   "filtered rate",
+   "data/test/upload_me",
+   "For email tickets only: percentage rated 5 for CSAT by priority"
+  ],
+  [
+   "filtered rate",
+   "data/test/upload_me",
+   "Among days with google traffic to /blog, what percentage were with a bounce rate above 0.5, by month?"
+  ],
+  [
+   "filtered rate",
+   "data/test/upload_me",
+   "Of the days with google traffic to /blog, what share were with a bounce rate above 0.5, for each month?"
+  ],
+  [
+   "filtered rate",
+   "data/test/upload_me",
+   "For days with google traffic to /blog only: percentage with a bounce rate above 0.5 by month"
+  ],
+  [
+   "filtered rate",
+   "data/sample",
+   "Among completed orders, what percentage were with more than one unit, by product category?"
+  ],
+  [
+   "filtered rate",
+   "data/sample",
+   "Of the completed orders, what share were with more than one unit, for each product category?"
+  ],
+  [
+   "filtered rate",
+   "data/sample",
+   "For completed orders only: percentage with more than one unit by product category"
+  ],
+  [
+   "filtered rate",
+   "data/test/crm.sqlite",
+   "For closed deals only: percentage won by account country"
+  ],
+  [
+   "filtered rate",
+   "data/test/upload_me",
+   "Among high-priority tickets, what percentage were rated 1 or 2 for CSAT, by channel?"
+  ],
+  [
+   "filtered rate",
+   "data/test/upload_me",
+   "Of the high-priority tickets, what share were rated 1 or 2 for CSAT, for each channel?"
+  ],
+  [
+   "filtered rate",
+   "data/test/upload_me",
+   "For high-priority tickets only: percentage rated 1 or 2 for CSAT by channel"
+  ],
+  [
+   "v3 hand",
+   "data/sample",
+   "Customers who bought Audio products but never bought a Phone"
+  ],
+  [
+   "v3 hand",
+   "data/sample",
+   "Customers with a cancelled order in 2025 but no cancelled order in 2024"
+  ],
+  [
+   "v3 hand",
+   "data/test/warehouse.duckdb",
+   "Invoices issued in 2026 that are not fully paid yet"
+  ],
+  [
+   "v3 hand",
+   "data/sample",
+   "Products with no returned orders in the second half of 2025"
+  ],
+  [
+   "v3 hand",
+   "data/test/warehouse.duckdb",
+   "Invoices settled with exactly one payment"
+  ],
+  [
+   "v3 hand",
+   "data/test/warehouse.duckdb",
+   "Siam Retail invoices issued in 2025 that never received a payment after the due date"
+  ],
+  [
+   "v3 hand",
+   "data/test/crm.sqlite",
+   "Japanese accounts without a Closed Won deal closing in 2026"
+  ],
+  [
+   "v3 hand",
+   "data/test/crm.sqlite",
+   "Healthcare accounts with an open deal but no closed deals"
+  ],
+  [
+   "v3 hand",
+   "data/test/upload_me",
+   "Sources that never had more than 880 sessions on /pricing in a single day"
+  ],
+  [
+   "v3 hand",
+   "data/test/upload_me",
+   "Pages with a facebook bounce rate above 0.7 on some day in April 2026 but on no day in May 2026"
+  ],
+  [
+   "v3 hand",
+   "data/test/upload_me",
+   "Channels where no urgent ticket was resolved in under 2 hours"
+  ],
+  [
+   "v3 hand",
+   "data/sample",
+   "Orders placed on a Sunday, by product category"
+  ],
+  [
+   "v3 hand",
+   "data/sample",
+   "Average revenue per order for each day of the week"
+  ],
+  [
+   "v3 hand",
+   "data/sample",
+   "Days between each customer's signup and their most recent completed order"
+  ],
+  [
+   "v3 hand",
+   "data/test/lake",
+   "Average shift length on Mondays versus other days"
+  ],
+  [
+   "v3 hand",
+   "data/test/lake",
+   "Years of service of each employee as of 2026-12-01"
+  ],
+  [
+   "v3 hand",
+   "data/test/warehouse.duckdb",
+   "Payments received on a Saturday or Sunday, per customer"
+  ],
+  [
+   "v3 hand",
+   "data/test/crm.sqlite",
+   "Number of deals closing on each weekday"
+  ],
+  [
+   "v3 hand",
+   "data/test/crm.sqlite",
+   "Days remaining from 2026-12-01 to the close date of each open deal"
+  ],
+  [
+   "v3 hand",
+   "data/test/crm.sqlite",
+   "Total Closed Lost amount by close quarter"
+  ],
+  [
+   "v3 hand",
+   "data/test/upload_me",
+   "Average CSAT for tickets opened on Fridays, by channel"
+  ],
+  [
+   "v3 hand",
+   "data/test/warehouse.duckdb",
+   "Invoiced amount, paid amount and balance due for each invoice year"
+  ],
+  [
+   "v3 hand",
+   "data/test/warehouse.duckdb",
+   "Number of invoices and number of payments for each customer"
+  ],
+  [
+   "v3 hand",
+   "data/test/warehouse.duckdb",
+   "Balance still due on each invoice issued in 2025"
+  ]
+ ],
+ "repair": [
+  [
+   "ambiguous column",
+   "data/test/crm.sqlite",
+   "Top 3 accounts by total deal amount, with their industry"
+  ],
+  [
+   "missing GROUP BY column",
+   "data/test/upload_me",
+   "Daily average CSAT score trend by priority"
+  ],
+  [
+   "non-DuckDB function",
+   "data/test/lake",
+   "What is the average monthly salary for each hire year in Chiang Mai?"
+  ],
+  [
+   "string date without cast",
+   "data/test/crm.sqlite",
+   "Quarter-over-quarter change in won deal amount"
+  ],
+  [
+   "wrong column",
+   "data/sample",
+   "Quarterly number of distinct customers"
+  ],
+  [
+   "ambiguous column",
+   "data/test/crm.sqlite",
+   "What is the number of deals for each account industry for Closed Lost deals?"
+  ],
+  [
+   "missing GROUP BY column",
+   "data/test/upload_me",
+   "Weekly sessions by page"
+  ],
+  [
+   "non-DuckDB function",
+   "data/test/warehouse.duckdb",
+   "Show the largest invoice amount per year of issue_date for invoices over 100,000, highest first"
+  ],
+  [
+   "string date without cast",
+   "data/test/crm.sqlite",
+   "Number of deals with a close_date in 2026, by owner"
+  ],
+  [
+   "wrong column",
+   "data/test/warehouse.duckdb",
+   "Of the payments on invoices issued in 2026, what share were paid on or before the due date, for each customer?"
+  ],
+  [
+   "ambiguous column",
+   "data/test/crm.sqlite",
+   "Rank each account industry by pipeline amount"
+  ],
+  [
+   "missing GROUP BY column",
+   "data/test/crm.sqlite",
+   "Monthly deal count trend by owner"
+  ],
+  [
+   "non-DuckDB function",
+   "data/test/lake",
+   "Among shifts worked in Tokyo, what percentage were longer than 9 hours, by month?"
+  ],
+  [
+   "string date without cast",
+   "data/test/crm.sqlite",
+   "Days from 2026-01-01 until the close date for open Proposal deals"
+  ],
+  [
+   "wrong column",
+   "data/test/upload_me",
+   "Number of tickets by month of opened_date for tickets with a CSAT score below 3"
+  ],
+  [
+   "ambiguous column",
+   "data/sample",
+   "What is the number of orders for each customer segment in 2024?"
+  ],
+  [
+   "missing GROUP BY column",
+   "data/test/lake",
+   "Top 5 employees by total hours worked, with their department"
+  ],
+  [
+   "non-DuckDB function",
+   "data/sample",
+   "Revenue in 2024 and 2025 and the growth percentage by customer region"
+  ],
+  [
+   "string date without cast",
+   "data/test/crm.sqlite",
+   "Accounts with deals closing in 2025 but none closing in 2026"
+  ],
+  [
+   "wrong column",
+   "data/test/lake",
+   "Show the headcount per city for employees hired since 2023, highest first"
+  ],
+  [
+   "ambiguous column",
+   "data/test/crm.sqlite",
+   "What is the largest deal amount for each account industry for Closed Lost deals?"
+  ],
+  [
+   "missing GROUP BY column",
+   "data/test/crm.sqlite",
+   "Yearly deal count trend by stage"
+  ],
+  [
+   "non-DuckDB function",
+   "data/sample",
+   "Order count per year for each order status"
+  ],
+  [
+   "string date without cast",
+   "data/test/crm.sqlite",
+   "Month-over-month change in deal count"
+  ],
+  [
+   "wrong column",
+   "data/sample",
+   "Show the monthly trend of revenue"
+  ],
+  [
+   "ambiguous column",
+   "data/test/lake",
+   "Shifts worked on Saturdays or Sundays per employee city"
+  ],
+  [
+   "missing GROUP BY column",
+   "data/sample",
+   "Days between each customer's signup and their most recent completed order"
+  ],
+  [
+   "non-DuckDB function",
+   "data/test/upload_me",
+   "What is the longest resolution hours for each month of opened_date?"
+  ],
+  [
+   "string date without cast",
+   "data/test/crm.sqlite",
+   "Percentage change in deal count versus the previous month"
+  ],
+  [
+   "wrong column",
+   "data/test/upload_me",
+   "Of the email tickets, what share were rated 5 for CSAT, for each priority?"
+  ],
+  [
+   "ambiguous column",
+   "data/test/lake",
+   "Highest monthly salary by department for employees hired since 2023, sorted from highest to lowest"
+  ],
+  [
+   "missing GROUP BY column",
+   "data/test/upload_me",
+   "Ticket count per month for each priority"
+  ],
+  [
+   "non-DuckDB function",
+   "data/test/lake",
+   "Show the headcount per hire year, highest first"
+  ],
+  [
+   "string date without cast",
+   "data/test/crm.sqlite",
+   "Total Closed Lost amount by close quarter"
+  ],
+  [
+   "wrong column",
+   "data/test/lake",
+   "Number of hires per quarter for each city"
+  ],
+  [
+   "ambiguous column",
+   "data/test/lake",
+   "Among shifts worked in Tokyo, what percentage were longer than 9 hours, by month?"
+  ],
+  [
+   "missing GROUP BY column",
+   "data/test/warehouse.duckdb",
+   "Invoices issued in 2026 that are not fully paid yet"
+  ],
+  [
+   "non-DuckDB function",
+   "data/sample",
+   "Cumulative units sold by month"
+  ],
+  [
+   "string date without cast",
+   "data/test/crm.sqlite",
+   "Quarter-over-quarter growth in deal amount as a percentage"
+  ],
+  [
+   "wrong column",
+   "data/test/lake",
+   "What is the number of shifts for each month of work_date?"
+  ],
+  [
+   "ambiguous column",
+   "data/test/lake",
+   "Lowest monthly salary by department in Chiang Mai"
+  ],
+  [
+   "missing GROUP BY column",
+   "data/sample",
+   "Monthly number of distinct customers trend by customer segment"
+  ],
+  [
+   "non-DuckDB function",
+   "data/test/upload_me",
+   "Ticket count per month for each priority"
+  ],
+  [
+   "string date without cast",
+   "data/test/crm.sqlite",
+   "Cumulative deal amount by month"
+  ],
+  [
+   "wrong column",
+   "data/test/warehouse.duckdb",
+   "Share of invoices with payment terms longer than 30 days for each customer"
+  ],
+  [
+   "ambiguous column",
+   "data/sample",
+   "Total quantity sold per quarter of order_date and customer segment"
+  ],
+  [
+   "missing GROUP BY column",
+   "data/sample",
+   "Weekly order count by order status"
+  ],
+  [
+   "non-DuckDB function",
+   "data/sample",
+   "Show the monthly trend of number of distinct customers"
+  ],
+  [
+   "string date without cast",
+   "data/test/crm.sqlite",
+   "Japanese accounts without a Closed Won deal closing in 2026"
+  ],
+  [
+   "wrong column",
+   "data/test/warehouse.duckdb",
+   "Invoices issued in 2025 that have no payment"
+  ],
+  [
+   "ambiguous column",
+   "data/sample",
+   "Among orders placed in 2025, what percentage were returned, by product category?"
+  ],
+  [
+   "missing GROUP BY column",
+   "data/test/crm.sqlite",
+   "Top 3 accounts by total deal amount, with their industry"
+  ],
+  [
+   "non-DuckDB function",
+   "data/test/lake",
+   "What is the average hours per shift for each month of work_date for shifts longer than 8 hours?"
+  ],
+  [
+   "string date without cast",
+   "data/test/crm.sqlite",
+   "Deals closing within 90 days after 2026-06-01"
+  ],
+  [
+   "wrong column",
+   "data/test/crm.sqlite",
+   "Total deal amount by owner for open deals (Prospecting, Proposal or Negotiation)"
+  ],
+  [
+   "ambiguous column",
+   "data/test/warehouse.duckdb",
+   "Payment coverage percentage by customer: total paid divided by total invoiced"
+  ],
+  [
+   "missing GROUP BY column",
+   "data/test/warehouse.duckdb",
+   "Which invoices are fully paid?"
+  ],
+  [
+   "non-DuckDB function",
+   "data/test/warehouse.duckdb",
+   "Number of payments by month of paid_date, sorted from highest to lowest"
+  ],
+  [
+   "string date without cast",
+   "data/test/crm.sqlite",
+   "Of the deals that were won or lost in 2026, what share were won, for each owner?"
+  ],
+  [
+   "wrong column",
+   "data/test/crm.sqlite",
+   "Year-over-year growth in deal amount as a percentage"
+  ],
+  [
+   "ambiguous column",
+   "data/sample",
+   "Number of orders per quarter of order_date and customer segment"
+  ],
+  [
+   "missing GROUP BY column",
+   "data/test/warehouse.duckdb",
+   "Balance still due on each invoice issued in 2025"
+  ],
+  [
+   "non-DuckDB function",
+   "data/test/upload_me",
+   "Cumulative total resolution hours by week"
+  ],
+  [
+   "string date without cast",
+   "data/test/crm.sqlite",
+   "Number of deals with a close date on a weekend"
+  ],
+  [
+   "wrong column",
+   "data/sample",
+   "Total quantity sold per year of order_date and customer region"
+  ],
+  [
+   "ambiguous column",
+   "data/sample",
+   "Share of orders cancelled for each product category"
+  ],
+  [
+   "missing GROUP BY column",
+   "data/test/warehouse.duckdb",
+   "Yearly invoice count trend by customer"
+  ],
+  [
+   "non-DuckDB function",
+   "data/sample",
+   "Total quantity sold by year of order_date for completed orders"
+  ],
+  [
+   "string date without cast",
+   "data/test/crm.sqlite",
+   "Year-over-year growth in deal amount as a percentage"
+  ],
+  [
+   "wrong column",
+   "data/sample",
+   "Revenue per year"
+  ],
+  [
+   "ambiguous column",
+   "data/test/crm.sqlite",
+   "Average deal amount by stage for Retail accounts"
+  ],
+  [
+   "missing GROUP BY column",
+   "data/sample",
+   "Yearly revenue by order status"
+  ],
+  [
+   "non-DuckDB function",
+   "data/sample",
+   "Monthly number of distinct customers trend by customer segment"
+  ],
+  [
+   "string date without cast",
+   "data/test/crm.sqlite",
+   "Percentage change in deal amount versus the previous month"
+  ],
+  [
+   "wrong column",
+   "data/test/warehouse.duckdb",
+   "Change in invoice count from one quarter to the next"
+  ],
+  [
+   "ambiguous column",
+   "data/test/lake",
+   "Among employees hired before 2023, what percentage were earning over 120,000 a month, by department?"
+  ],
+  [
+   "missing GROUP BY column",
+   "data/sample",
+   "Yearly units sold trend by order status"
+  ],
+  [
+   "non-DuckDB function",
+   "data/test/crm.sqlite",
+   "Earliest and latest close date for each owner"
+  ],
+  [
+   "string date without cast",
+   "data/test/crm.sqlite",
+   "Deal amount per year for each stage"
+  ],
+  [
+   "wrong column",
+   "data/test/lake",
+   "Percentage change in hires versus the previous quarter"
+  ],
+  [
+   "ambiguous column",
+   "data/sample",
+   "What is the total quantity sold for each customer region?"
+  ],
+  [
+   "missing GROUP BY column",
+   "data/sample",
+   "Monthly revenue trend by customer segment"
+  ],
+  [
+   "non-DuckDB function",
+   "data/test/warehouse.duckdb",
+   "Average invoice amount by month of due_date and currency"
+  ],
+  [
+   "string date without cast",
+   "data/test/crm.sqlite",
+   "Monthly deal amount"
+  ],
+  [
+   "wrong column",
+   "data/test/warehouse.duckdb",
+   "Each customer's share of total payments received"
+  ],
+  [
+   "ambiguous column",
+   "data/test/crm.sqlite",
+   "What is the largest deal amount for each account country for open deals (Prospecting, Proposal or Negotiation)?"
+  ],
+  [
+   "missing GROUP BY column",
+   "data/test/lake",
+   "Number of hires per quarter for each city"
+  ],
+  [
+   "non-DuckDB function",
+   "data/test/lake",
+   "Total hours worked by month of work_date for shifts longer than 8 hours"
+  ],
+  [
+   "string date without cast",
+   "data/test/crm.sqlite",
+   "Quarterly deal amount by stage"
+  ],
+  [
+   "wrong column",
+   "data/test/warehouse.duckdb",
+   "Week-over-week change in payment count"
+  ],
+  [
+   "ambiguous column",
+   "data/sample",
+   "Number of orders by customer region for completed orders"
+  ],
+  [
+   "missing GROUP BY column",
+   "data/sample",
+   "Customers with more than 50 orders"
+  ],
+  [
+   "non-DuckDB function",
+   "data/test/crm.sqlite",
+   "Quarterly deal count"
+  ],
+  [
+   "string date without cast",
+   "data/test/crm.sqlite",
+   "Year-over-year change in deal amount"
+  ],
+  [
+   "wrong column",
+   "data/test/upload_me",
+   "Daily average CSAT score trend by priority"
+  ],
+  [
+   "ambiguous column",
+   "data/test/lake",
+   "What is the average hours per shift for each employee city for shifts longer than 8 hours?"
+  ],
+  [
+   "missing GROUP BY column",
+   "data/test/crm.sqlite",
+   "Quarterly deal amount by stage"
+  ],
+  [
+   "non-DuckDB function",
+   "data/test/crm.sqlite",
+   "Yearly deal count trend by stage"
+  ],
+  [
+   "string date without cast",
+   "data/test/crm.sqlite",
+   "Percentage change in deal count versus the previous quarter"
+  ],
+  [
+   "wrong column",
+   "data/test/crm.sqlite",
+   "Average deal amount by close month name"
+  ],
+  [
+   "ambiguous column",
+   "data/test/lake",
+   "What is the total hours worked for each employee city for shifts longer than 8 hours?"
+  ],
+  [
+   "missing GROUP BY column",
+   "data/test/upload_me",
+   "Monthly ticket volume trend by channel"
+  ],
+  [
+   "non-DuckDB function",
+   "data/test/lake",
+   "What is the number of shifts for each month of work_date?"
+  ],
+  [
+   "string date without cast",
+   "data/test/crm.sqlite",
+   "Deal count per month"
+  ],
+  [
+   "wrong column",
+   "data/test/upload_me",
+   "Sessions by day"
+  ],
+  [
+   "ambiguous column",
+   "data/sample",
+   "Top 5 products by total quantity sold"
+  ],
+  [
+   "missing GROUP BY column",
+   "data/sample",
+   "Quarterly units sold by order status"
+  ],
+  [
+   "non-DuckDB function",
+   "data/test/crm.sqlite",
+   "Month-over-month change in deal count"
+  ],
+  [
+   "string date without cast",
+   "data/test/crm.sqlite",
+   "Quarter-over-quarter change in deal count"
+  ],
+  [
+   "wrong column",
+   "data/test/lake",
+   "Rank each department by annual budget"
+  ],
+  [
+   "ambiguous column",
+   "data/test/lake",
+   "Number of shifts by department, sorted from highest to lowest"
+  ],
+  [
+   "missing GROUP BY column",
+   "data/test/upload_me",
+   "Weekly average CSAT score trend by priority"
+  ],
+  [
+   "non-DuckDB function",
+   "data/test/crm.sqlite",
+   "Japanese accounts without a Closed Won deal closing in 2026"
+  ],
+  [
+   "string date without cast",
+   "data/test/crm.sqlite",
+   "Quarterly deal count"
+  ],
+  [
+   "wrong column",
+   "data/test/crm.sqlite",
+   "Average deal amount by account industry for Closed Lost deals, sorted from highest to lowest"
+  ],
+  [
+   "ambiguous column",
+   "data/sample",
+   "Percentage of completed orders with more than one unit, by product category"
+  ],
+  [
+   "missing GROUP BY column",
+   "data/test/warehouse.duckdb",
+   "Invoices settled with exactly one payment"
+  ],
+  [
+   "non-DuckDB function",
+   "data/test/warehouse.duckdb",
+   "Siam Retail invoices issued in 2025 that never received a payment after the due date"
+  ],
+  [
+   "string date without cast",
+   "data/test/crm.sqlite",
+   "Year-over-year growth in deal count as a percentage"
+  ],
+  [
+   "wrong column",
+   "data/test/lake",
+   "Lowest monthly salary by department in Chiang Mai"
+  ],
+  [
+   "ambiguous column",
+   "data/test/lake",
+   "Number of shifts by department for shifts longer than 8 hours"
+  ],
+  [
+   "missing GROUP BY column",
+   "data/test/upload_me",
+   "Monthly sessions by page"
+  ],
+  [
+   "non-DuckDB function",
+   "data/sample",
+   "Quarter-over-quarter growth in completed revenue as a percentage"
+  ],
+  [
+   "string date without cast",
+   "data/test/crm.sqlite",
+   "Quarter-over-quarter change in deal amount"
+  ],
+  [
+   "wrong column",
+   "data/test/crm.sqlite",
+   "Number of deals closing on each weekday"
+  ],
+  [
+   "ambiguous column",
+   "data/sample",
+   "Share of completed orders with more than one unit for each product category"
+  ],
+  [
+   "missing GROUP BY column",
+   "data/test/crm.sqlite",
+   "Deal amount per year for each stage"
+  ],
+  [
+   "non-DuckDB function",
+   "data/test/upload_me",
+   "Average bounce rate by month of visit_date for traffic from google"
+  ],
+  [
+   "string date without cast",
+   "data/test/crm.sqlite",
+   "Yearly deal count trend by stage"
+  ],
+  [
+   "wrong column",
+   "data/sample",
+   "Rank each product category by units sold on completed orders"
+  ],
+  [
+   "ambiguous column",
+   "data/test/crm.sqlite",
+   "Each account industry's share of total pipeline amount"
+  ],
+  [
+   "missing GROUP BY column",
+   "data/sample",
+   "Order count per year for each order status"
+  ],
+  [
+   "non-DuckDB function",
+   "data/test/crm.sqlite",
+   "Change in won deal amount from one year to the next"
+  ],
+  [
+   "string date without cast",
+   "data/test/crm.sqlite",
+   "Yearly deal count with a running total"
+  ],
+  [
+   "wrong column",
+   "data/test/upload_me",
+   "For tickets with a low or medium priority only: percentage resolved within 6 hours by channel"
+  ],
+  [
+   "ambiguous column",
+   "data/test/warehouse.duckdb",
+   "Balance still due on each invoice issued in 2025"
+  ],
+  [
+   "non-DuckDB function",
+   "data/test/warehouse.duckdb",
+   "Week-over-week change in payment count"
+  ],
+  [
+   "string date without cast",
+   "data/test/crm.sqlite",
+   "Monthly deal count trend by owner"
+  ],
+  [
+   "wrong column",
+   "data/test/lake",
+   "Number of shifts by month of work_date and department"
+  ],
+  [
+   "ambiguous column",
+   "data/sample",
+   "Of the orders placed in 2025, what share were returned, for each product category?"
+  ],
+  [
+   "non-DuckDB function",
+   "data/test/crm.sqlite",
+   "Year-over-year change in deal amount"
+  ],
+  [
+   "string date without cast",
+   "data/test/crm.sqlite",
+   "Average deal amount by close month name"
+  ],
+  [
+   "wrong column",
+   "data/test/upload_me",
+   "What is the longest resolution hours for each month of opened_date?"
+  ],
+  [
+   "ambiguous column",
+   "data/sample",
+   "Number of distinct customers per quarter"
+  ],
+  [
+   "non-DuckDB function",
+   "data/test/warehouse.duckdb",
+   "Payment count per quarter"
+  ],
+  [
+   "string date without cast",
+   "data/test/crm.sqlite",
+   "For deals that were won or lost in 2026 only: percentage won by owner"
+  ],
+  [
+   "wrong column",
+   "data/test/upload_me",
+   "Total sessions by month of visit_date for traffic from google, sorted from highest to lowest"
+  ],
+  [
+   "ambiguous column",
+   "data/test/lake",
+   "Number of shifts by month of work_date and department"
+  ],
+  [
+   "non-DuckDB function",
+   "data/test/warehouse.duckdb",
+   "Of the payments on invoices issued in 2026, what share were paid on or before the due date, for each customer?"
+  ],
+  [
+   "string date without cast",
+   "data/test/crm.sqlite",
+   "Days remaining from 2026-12-01 to the close date of each open deal"
+  ],
+  [
+   "time breakdown retry",
+   "data/sample",
+   "Quarterly revenue"
+  ],
+  [
+   "time breakdown retry",
+   "data/sample",
+   "Revenue by year"
+  ],
+  [
+   "time breakdown retry",
+   "data/sample",
+   "Number of distinct customers by year"
+  ],
+  [
+   "time breakdown retry",
+   "data/sample",
+   "Show the monthly trend of order count"
+  ],
+  [
+   "time breakdown retry",
+   "data/test/crm.sqlite",
+   "Monthly deal amount by stage"
+  ],
+  [
+   "time breakdown retry",
+   "data/test/upload_me",
+   "Monthly sessions"
+  ],
+  [
+   "time breakdown retry",
+   "data/test/lake",
+   "Shift count by week"
+  ],
+  [
+   "time breakdown retry",
+   "data/sample",
+   "Monthly revenue by order status"
+  ],
+  [
+   "time breakdown retry",
+   "data/test/warehouse.duckdb",
+   "Invoice count by year"
+  ],
+  [
+   "time breakdown retry",
+   "data/test/lake",
+   "Shift count by day"
+  ],
+  [
+   "time breakdown retry",
+   "data/test/upload_me",
+   "Monthly average CSAT score"
+  ],
+  [
+   "time breakdown retry",
+   "data/test/lake",
+   "Number of hires by quarter"
+  ],
+  [
+   "time breakdown retry",
+   "data/sample",
+   "Monthly revenue"
+  ],
+  [
+   "time breakdown retry",
+   "data/sample",
+   "Number of distinct customers by quarter"
+  ],
+  [
+   "time breakdown retry",
+   "data/sample",
+   "Units sold by month"
+  ],
+  [
+   "time breakdown retry",
+   "data/sample",
+   "Yearly order count"
+  ],
+  [
+   "time breakdown retry",
+   "data/sample",
+   "Monthly units sold"
+  ],
+  [
+   "time breakdown retry",
+   "data/sample",
+   "Show the yearly trend of revenue"
+  ],
+  [
+   "time breakdown retry",
+   "data/test/lake",
+   "Average shift length by week"
+  ],
+  [
+   "time breakdown retry",
+   "data/test/crm.sqlite",
+   "Show the yearly trend of deal amount"
+  ],
+  [
+   "time breakdown retry",
+   "data/test/upload_me",
+   "Show the monthly trend of average bounce rate"
+  ],
+  [
+   "time breakdown retry",
+   "data/sample",
+   "Order count by week"
+  ],
+  [
+   "time breakdown retry",
+   "data/sample",
+   "Monthly number of distinct customers by customer segment"
+  ],
+  [
+   "time breakdown retry",
+   "data/test/warehouse.duckdb",
+   "Show the monthly trend of amount paid"
+  ],
+  [
+   "time breakdown retry",
+   "data/test/lake",
+   "Yearly number of hires by city"
+  ],
+  [
+   "time breakdown retry",
+   "data/test/crm.sqlite",
+   "Show the quarterly trend of deal amount"
+  ],
+  [
+   "time breakdown retry",
+   "data/sample",
+   "Show the quarterly trend of units sold"
+  ],
+  [
+   "time breakdown retry",
+   "data/test/crm.sqlite",
+   "Monthly deal amount"
+  ],
+  [
+   "time breakdown retry",
+   "data/test/crm.sqlite",
+   "Quarterly deal count"
+  ],
+  [
+   "time breakdown retry",
+   "data/test/lake",
+   "Shift count by month"
+  ],
+  [
+   "time breakdown retry",
+   "data/test/warehouse.duckdb",
+   "Weekly amount paid"
+  ],
+  [
+   "time breakdown retry",
+   "data/test/warehouse.duckdb",
+   "Yearly invoice count by customer"
+  ],
+  [
+   "time breakdown retry",
+   "data/sample",
+   "Monthly revenue"
+  ],
+  [
+   "time breakdown retry",
+   "data/test/crm.sqlite",
+   "Yearly deal amount"
+  ],
+  [
+   "time breakdown retry",
+   "data/sample",
+   "Monthly revenue trend by customer segment"
+  ],
+  [
+   "time breakdown retry",
+   "data/test/lake",
+   "Weekly average shift length"
+  ],
+  [
+   "time breakdown retry",
+   "data/test/upload_me",
+   "Show the monthly trend of sessions"
+  ],
+  [
+   "time breakdown retry",
+   "data/test/warehouse.duckdb",
+   "Monthly invoice count by customer"
+  ],
+  [
+   "time breakdown retry",
+   "data/sample",
+   "Quarterly number of distinct customers trend by customer segment"
+  ],
+  [
+   "time breakdown retry",
+   "data/sample",
+   "Yearly number of distinct customers"
+  ],
+  [
+   "time breakdown retry",
+   "data/sample",
+   "Yearly number of distinct customers trend by customer segment"
+  ],
+  [
+   "time breakdown retry",
+   "data/test/upload_me",
+   "Weekly average CSAT score by priority"
+  ],
+  [
+   "time breakdown retry",
+   "data/test/upload_me",
+   "Sessions by month"
+  ],
+  [
+   "time breakdown retry",
+   "data/sample",
+   "Yearly units sold"
+  ],
+  [
+   "time breakdown retry",
+   "data/sample",
+   "Show the quarterly trend of order count"
+  ],
+  [
+   "time breakdown retry",
+   "data/test/warehouse.duckdb",
+   "Payment count by quarter"
+  ],
+  [
+   "time breakdown retry",
+   "data/sample",
+   "Order count by year"
+  ],
+  [
+   "time breakdown retry",
+   "data/sample",
+   "Show the monthly trend of revenue"
+  ],
+  [
+   "time breakdown retry",
+   "data/sample",
+   "Quarterly number of distinct customers by customer segment"
+  ],
+  [
+   "time breakdown retry",
+   "data/test/warehouse.duckdb",
+   "Show the yearly trend of invoice count"
+  ]
+ ],
+ "rejected": [
+  [
+   "v1 templates",
+   "Total revenue by customer segment",
+   "wording ~ 'Average order revenue by customer segment'"
+  ],
+  [
+   "v1 templates",
+   "What is the number of orders for each customer region?",
+   "same result as 'Order counts by customer region'"
+  ],
+  [
+   "v1 templates",
+   "Show the total revenue per status, highest first",
+   "wording ~ 'Total revenue by customer region, highest first'"
+  ],
+  [
+   "v1 templates",
+   "What is the total revenue for each product category for completed orders?",
+   "wording ~ 'Total revenue by product category, highest first'"
+  ],
+  [
+   "v1 templates",
+   "Average revenue per order by quarter of order_date and customer region",
+   "wording ~ 'Average order revenue by customer segment'"
+  ],
+  [
+   "v1 templates",
+   "Number of orders per quarter of order_date and status",
+   "wording ~ 'Number of orders by status'"
+  ],
+  [
+   "v1 templates",
+   "Number of orders by year of order_date and status",
+   "wording ~ 'Number of orders by status'"
+  ],
+  [
+   "v1 templates",
+   "Total revenue by year of order_date and customer region",
+   "wording ~ 'Total revenue by customer region, highest first'"
+  ],
+  [
+   "v1 templates",
+   "Average revenue per order by customer segment for completed orders",
+   "wording ~ 'Average order revenue by customer segment'"
+  ],
+  [
+   "v1 templates",
+   "Show the total revenue per product category in 2024, highest first",
+   "wording ~ 'Total revenue by product category, highest first'"
+  ],
+  [
+   "v1 templates",
+   "What is the total monthly payroll for each department in Chiang Mai?",
+   "the app's time-breakdown check would reject this answer"
+  ],
+  [
+   "v1 templates",
+   "Headcount by hire year and department",
+   "wording ~ 'Cumulative headcount of hires by hire year'"
+  ],
+  [
+   "v1 templates",
+   "Headcount per hire year and city",
+   "wording ~ 'Cumulative headcount of hires by hire year'"
+  ],
+  [
+   "v1 templates",
+   "Show the average monthly salary per department, highest first",
+   "wording ~ 'Average monthly salary by department, highest first'"
+  ],
+  [
+   "v1 templates",
+   "Show the total monthly payroll per department for employees hired since 2023, highest first",
+   "the app's time-breakdown check would reject this answer"
+  ],
+  [
+   "v1 templates",
+   "What is the total monthly payroll for each city?",
+   "the app's time-breakdown check would reject this answer"
+  ],
+  [
+   "v1 templates",
+   "Total hours worked per month of work_date and department",
+   "wording ~ 'Total hours worked per month in 2026'"
+  ],
+  [
+   "v1 templates",
+   "Total hours worked by month of work_date and employee city",
+   "wording ~ 'Total hours worked per month in 2026'"
+  ],
+  [
+   "v1 templates",
+   "Average hours per shift by employee city",
+   "same result as 'Average hours worked per day by city'"
+  ],
+  [
+   "v1 templates",
+   "What is the total invoiced amount for each customer?",
+   "wording ~ 'Total invoiced amount by customer'"
+  ],
+  [
+   "v1 templates",
+   "Total amount paid by year of paid_date and customer",
+   "wording ~ 'Total invoiced amount and total paid amount for each customer'"
+  ],
+  [
+   "v1 templates",
+   "Total amount paid by month of paid_date",
+   "wording ~ 'Total amount paid each month in 2026'"
+  ],
+  [
+   "v1 templates",
+   "What is the average deal amount for each account country?",
+   "wording ~ 'Total Closed Won deal amount by account country'"
+  ],
+  [
+   "v1 templates",
+   "Number of deals by stage, sorted from highest to lowest",
+   "same result as 'Number of deals by stage'"
+  ],
+  [
+   "v1 templates",
+   "Show the total deal amount per account country, highest first",
+   "wording ~ 'Total Closed Won deal amount by account country'"
+  ],
+  [
+   "v1 templates",
+   "Average deal amount by stage",
+   "wording ~ 'Average deal amount for deals closing on a Friday, by stage'"
+  ],
+  [
+   "v1 templates",
+   "Average CSAT score per month of opened_date and channel",
+   "wording ~ 'Average CSAT score by channel, highest first'"
+  ],
+  [
+   "v1 templates",
+   "Show the average resolution hours per priority, highest first",
+   "wording ~ 'Average resolution hours by priority'"
+  ],
+  [
+   "v1 templates",
+   "What is the number of tickets for each month of opened_date?",
+   "wording ~ 'Number of tickets opened per month by opened_date'"
+  ],
+  [
+   "v1 templates",
+   "What is the average bounce rate for each page for traffic from google?",
+   "wording ~ 'Average bounce rate by page'"
+  ],
+  [
+   "v1 templates",
+   "Total sessions by source, sorted from highest to lowest",
+   "same result as 'Total sessions by source'"
+  ],
+  [
+   "v1 templates",
+   "Average bounce rate by source",
+   "wording ~ 'Average bounce rate by page'"
+  ],
+  [
+   "v1 templates",
+   "Average bounce rate by source for the /pricing page",
+   "wording ~ 'Average bounce rate by page'"
+  ],
+  [
+   "v1 templates",
+   "What is the total sessions for each day of week of visit_date for the /pricing page?",
+   "wording ~ 'Total sessions on the /docs page for each day of the week'"
+  ],
+  [
+   "v1 templates",
+   "Show the total sessions per page for traffic from google, highest first",
+   "wording ~ 'Total sessions by page, highest first'"
+  ],
+  [
+   "v1 templates",
+   "What is the average bounce rate for each month of visit_date?",
+   "wording ~ 'Average bounce rate by page'"
+  ],
+  [
+   "v1 hand",
+   "Rank customer regions by total revenue",
+   "same result as 'Total revenue by customer region, highest first'"
+  ],
+  [
+   "v1 hand",
+   "Which products have never been ordered?",
+   "empty result"
+  ],
+  [
+   "v1 hand",
+   "Best-selling product in each category by total revenue",
+   "wording ~ 'Total revenue by product category, highest first'"
+  ],
+  [
+   "v1 hand",
+   "Return rate by product category",
+   "same result as 'Return rate by product category, out of orders that were delivered (completed or returned)'"
+  ],
+  [
+   "v1 hand",
+   "Which employees have no attendance records?",
+   "empty result"
+  ],
+  [
+   "v1 hand",
+   "Monthly payments received and their running total by paid_date",
+   "wording ~ 'Running total of payments received by month'"
+  ],
+  [
+   "v1 hand",
+   "Which accounts have no deals?",
+   "wording ~ 'Accounts that have no Closed Won deals'"
+  ],
+  [
+   "v1 hand",
+   "Month-over-month change in ticket count by opened_date",
+   "same result as 'Number of tickets opened per month by opened_date'"
+  ],
+  [
+   "v1 hand",
+   "Page with the highest average bounce rate for each source",
+   "wording ~ 'Average bounce rate by page'"
+  ],
+  [
+   "v1 hand",
+   "Running total of sessions by week of visit_date",
+   "wording ~ 'Running total of sessions by week for the /signup page'"
+  ],
+  [
+   "v1 hand",
+   "Share of total sessions by source as a percentage",
+   "wording ~ 'Total sessions by source'"
+  ],
+  [
+   "v1 hand",
+   "Percentage of tickets with a CSAT score of 5 for each channel",
+   "wording ~ 'Percentage of urgent tickets that got a CSAT score of 4 or 5, by channel'"
+  ],
+  [
+   "time period",
+   "Invoiced amount per year for each customer",
+   "wording ~ 'Total invoiced amount by customer'"
+  ],
+  [
+   "time period",
+   "Invoiced amount per month for each customer",
+   "wording ~ 'Total invoiced amount by customer'"
+  ],
+  [
+   "time period",
+   "Yearly invoiced amount by customer",
+   "wording ~ 'Total invoiced amount by customer'"
+  ],
+  [
+   "time period",
+   "Hours worked by month",
+   "wording ~ 'Total hours worked per month in 2026'"
+  ],
+  [
+   "time period",
+   "Average bounce rate by day",
+   "wording ~ 'Average bounce rate by page'"
+  ],
+  [
+   "time period",
+   "Weekly invoiced amount by customer",
+   "wording ~ 'Total invoiced amount by customer'"
+  ],
+  [
+   "time period",
+   "Average bounce rate per month",
+   "wording ~ 'Average bounce rate by page'"
+  ],
+  [
+   "time period",
+   "Show the weekly trend of sessions",
+   "same result as 'Weekly total sessions by visit_date using date_trunc'"
+  ],
+  [
+   "time period",
+   "Deal amount per year",
+   "wording ~ 'Total deal amount by close year and owner'"
+  ],
+  [
+   "time period",
+   "Monthly invoiced amount",
+   "wording ~ 'Monthly invoiced amount by issue_date'"
+  ],
+  [
+   "rate",
+   "Share of closed deals won for each account country",
+   "wording ~ 'For each industry, what share of closed deals were won?'"
+  ],
+  [
+   "rate",
+   "Percentage of tickets resolved within 12 hours, by channel",
+   "wording ~ 'Percentage of high-priority tickets resolved within 8 hours, by channel'"
+  ],
+  [
+   "rate",
+   "Percentage of employees earning over 150,000 a month, by department",
+   "wording ~ 'In the Engineering department, what percentage of employees in each city earn over 150,000 a month?'"
+  ],
+  [
+   "rate",
+   "Share of employees earning over 150,000 a month for each department",
+   "wording ~ 'In the Engineering department, what percentage of employees in each city earn over 150,000 a month?'"
+  ],
+  [
+   "rate",
+   "Percentage of employees earning over 150,000 a month, by city",
+   "wording ~ 'In the Engineering department, what percentage of employees in each city earn over 150,000 a month?'"
+  ],
+  [
+   "rate",
+   "Share of employees earning over 150,000 a month for each city",
+   "wording ~ 'In the Engineering department, what percentage of employees in each city earn over 150,000 a month?'"
+  ],
+  [
+   "anti-join / DuckDB date",
+   "Customers who ordered in 2025 but never cancelled an order",
+   "wording ~ 'Customers who signed up in 2025 and have never had an order cancelled'"
+  ],
+  [
+   "anti-join / DuckDB date",
+   "Product categories with no cancelled orders in 2025",
+   "empty result"
+  ],
+  [
+   "anti-join / DuckDB date",
+   "Customers with a completed order in the first half of 2024 but none in the second half of 2024",
+   "empty result"
+  ],
+  [
+   "anti-join / DuckDB date",
+   "Enterprise customers who never ordered a product from the Laptops category",
+   "empty result"
+  ],
+  [
+   "anti-join / DuckDB date",
+   "Employees with no attendance records in March 2026",
+   "empty result"
+  ],
+  [
+   "anti-join / DuckDB date",
+   "Customers with no invoices issued in the first quarter of 2026",
+   "empty result"
+  ],
+  [
+   "anti-join / DuckDB date",
+   "Customers who have never paid an invoice late",
+   "empty result"
+  ],
+  [
+   "anti-join / DuckDB date",
+   "Owners with no Closed Lost deals",
+   "empty result"
+  ],
+  [
+   "anti-join / DuckDB date",
+   "Industries with no deals in the Negotiation stage",
+   "empty result"
+  ],
+  [
+   "window over time",
+   "Year-over-year change in completed revenue",
+   "wording ~ 'Month-over-month change in completed revenue during 2025'"
+  ],
+  [
+   "window over time",
+   "Running total of won deal amount by year",
+   "wording ~ 'Total Closed Won deal amount by owner'"
+  ],
+  [
+   "window over time",
+   "Month-over-month change in shift count",
+   "wording ~ 'Month-over-month change in average hours per shift'"
+  ],
+  [
+   "window over time",
+   "Month-over-month change in invoiced amount",
+   "same result as 'Monthly invoiced amount by issue_date'"
+  ],
+  [
+   "window over time",
+   "Running total of invoiced amount by quarter",
+   "wording ~ 'Total invoiced amount by customer'"
+  ],
+  [
+   "window over time",
+   "Quarterly won deal amount with a running total",
+   "wording ~ 'Running total of Closed Won deal amount by close month'"
+  ],
+  [
+   "window over time",
+   "Quarter-over-quarter change in completed revenue",
+   "wording ~ 'Month-over-month change in completed revenue during 2025'"
+  ],
+  [
+   "window over time",
+   "Monthly hours worked with a running total",
+   "wording ~ 'Monthly total hours worked by department'"
+  ],
+  [
+   "window over time",
+   "Month-over-month growth in shift count as a percentage",
+   "same result as 'Month-over-month change in average hours per shift'"
+  ],
+  [
+   "window over time",
+   "Percentage change in invoiced amount versus the previous month",
+   "same result as 'Monthly invoiced amount by issue_date'"
+  ],
+  [
+   "window over time",
+   "Monthly invoiced amount with a running total",
+   "same result as 'Monthly invoiced amount by issue_date'"
+  ],
+  [
+   "share / rank",
+   "Each customer region's share of total revenue",
+   "wording ~ 'Total revenue by customer region, highest first'"
+  ],
+  [
+   "share / rank",
+   "Revenue by customer region as a percentage of the total",
+   "wording ~ 'Total revenue by customer region, highest first'"
+  ],
+  [
+   "share / rank",
+   "Rank each customer region by revenue",
+   "same result as 'Total revenue by customer region, highest first'"
+  ],
+  [
+   "share / rank",
+   "Rank each city by hours worked",
+   "wording ~ 'Average hours worked per day by city'"
+  ],
+  [
+   "share / rank",
+   "Each channel's share of total tickets",
+   "same result as 'How many tickets are there per channel?'"
+  ],
+  [
+   "share / rank",
+   "Rank each channel by tickets",
+   "same result as 'How many tickets are there per channel?'"
+  ],
+  [
+   "top N per group",
+   "Top 2 employees by total hours worked in each department",
+   "wording ~ 'Monthly total hours worked by department'"
+  ],
+  [
+   "filtered rate",
+   "Of the orders from Enterprise customers, what share were cancelled, for each region?",
+   "same result as 'Cancellation rate by customer region'"
+  ],
+  [
+   "filtered rate",
+   "Among deals that were won or lost in 2026, what percentage were won, by owner?",
+   "wording ~ 'Among deals that closed in 2025, what percentage were won, by owner?'"
+  ],
+  [
+   "filtered rate",
+   "Among closed deals, what percentage were won, by account country?",
+   "wording ~ 'Among deals that closed in 2025, what percentage were won, by owner?'"
+  ],
+  [
+   "filtered rate",
+   "Of the closed deals, what share were won, for each account country?",
+   "wording ~ 'For each industry, what share of closed deals were won?'"
+  ],
+  [
+   "v3 hand",
+   "SMB customers in APAC who have never returned anything",
+   "wording ~ 'Customers who have never returned an order'"
+  ],
+  [
+   "v3 hand",
+   "Products with returns in 2025 but none in 2024",
+   "empty result"
+  ],
+  [
+   "v3 hand",
+   "Employees in Tokyo who never worked a shift shorter than 6 hours",
+   "wording ~ 'Employees who never worked a shift longer than 10 hours'"
+  ],
+  [
+   "v3 hand",
+   "Employees who worked a weekend shift in March 2026 but none in April 2026",
+   "empty result"
+  ],
+  [
+   "v3 hand",
+   "Customers with a payment more than 20 days late in 2025 but none that late in 2026",
+   "empty result"
+  ],
+  [
+   "v3 hand",
+   "Accounts with a Proposal deal but no Negotiation deal",
+   "wording ~ 'Accounts in Thailand with no deal in the Proposal stage'"
+  ],
+  [
+   "v3 hand",
+   "Owners who have Fintech deals but no Retail deals",
+   "empty result"
+  ],
+  [
+   "v3 hand",
+   "Accounts in Vietnam with no deals at all",
+   "empty result"
+  ],
+  [
+   "v3 hand",
+   "Sources that sent traffic to /docs but never to /signup with more than 800 sessions in a day",
+   "empty result"
+  ],
+  [
+   "v3 hand",
+   "Bangkok employees with no shift over 11 hours in May 2026",
+   "wording ~ 'Employees with a shift over 10 hours in January 2026 but no shift over 10 hours in February 2026'"
+  ],
+  [
+   "v3 hand",
+   "Average days from invoice issue to the first payment, by customer",
+   "wording ~ 'Average number of days between invoice issue date and payment date, per customer'"
+  ],
+  [
+   "v3 hand",
+   "Average bounce rate on weekdays versus weekends, by page",
+   "wording ~ 'Average bounce rate by page'"
+  ],
+  [
+   "v3 hand",
+   "Headcount and total hours worked per department",
+   "wording ~ 'Monthly total hours worked by department'"
+  ],
+  [
+   "v3 hand",
+   "Annual budget versus yearly salary cost for each department",
+   "the app's time-breakdown check would reject this answer"
+  ],
+  [
+   "v3 hand",
+   "Number of customers and total revenue by region",
+   "same result as 'Total revenue by customer region, highest first'"
+  ],
+  [
+   "v3 hand",
+   "Number of accounts and total Closed Won amount per country",
+   "wording ~ 'Total Closed Won deal amount by account country'"
+  ]
+ ]
+}

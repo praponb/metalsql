@@ -1,0 +1,92 @@
+Graded = hard + held-out + held-out 2. Examples = matching the checked Qwen3-4B answers (differences need a hand check).
+
+ckpt  graded per run      mean  vs ckpt0  hard/ho/ho2 (mean)   examples per run   attempts
+   0  52, 52, 54          52.7            7.0/25.3/20.3        33, 33, 33             1.17
+   1  55, 55, 55          55.0      +2.3  8.0/24.0/23.0        31, 31, 31             1.15
+   2  55, 55, 55          55.0      +2.3  8.0/24.0/23.0        30, 31, 31             1.08
+   3  56, 56, 56          56.0      +3.3  8.0/25.0/23.0        30, 30, 30             1.07
+   4  59, 58, 59          58.7      +6.0  9.0/25.7/24.0        31, 31, 31             1.08
+
+(out of 70 graded questions per run)
+
+## checkpoint 1: wins 9, losses 6 (majority of runs, vs checkpoint 0)
+  + Which customers placed orders in 2024 but none in 2025?
+  + Running total of Closed Won deal amount by close month
+  + Average days late per customer, for payments made after the due date
+  + Change in tickets opened compared with the previous month
+  + Each department's share of the company's total monthly payroll
+  + Among deals that closed in 2025, what percentage were won, by owner?
+  + Of the completed orders, what share had a quantity of 3 or more, by customer segment?
+  + Employees with a shift over 10 hours in January 2026 but no shift over 10 hours in February 2026
+  + Total sessions on the /docs page for each day of the week
+  - Which department spends the largest share of its annual budget on salaries?
+  - Daily ticket count trend by channel
+  - Total sessions on weekends versus weekdays for each source
+  - Number of customers who placed their first order within 60 days of signing up, by segment
+  - Unpaid amount still owed on each invoice issued in 2026 that is not fully paid
+  - New customer signups per quarter by region
+  example differs in 3 of 3 runs (check by hand): Total hours worked per month in 2026
+  example differs in 3 of 3 runs (check by hand): Which source brings the most sessions to /pricing?
+
+## checkpoint 2: wins 10, losses 7 (majority of runs, vs checkpoint 0)
+  + Which customers placed orders in 2024 but none in 2025?
+  + Running total of Closed Won deal amount by close month
+  + Average days late per customer, for payments made after the due date
+  + Average resolution hours for tickets opened on Mondays, by priority
+  + Change in tickets opened compared with the previous month
+  + Each department's share of the company's total monthly payroll
+  + Of the completed orders, what share had a quantity of 3 or more, by customer segment?
+  + Employees with a shift over 10 hours in January 2026 but no shift over 10 hours in February 2026
+  + Total sessions on the /docs page for each day of the week
+  + Average deal amount for deals closing on a Friday, by stage
+  - Which department spends the largest share of its annual budget on salaries?
+  - For each industry, what share of closed deals were won?
+  - Employees who never worked a shift longer than 10 hours
+  - Total sessions on weekends versus weekdays for each source
+  - Number of customers who placed their first order within 60 days of signing up, by segment
+  - Unpaid amount still owed on each invoice issued in 2026 that is not fully paid
+  - Weekly sessions coming from line
+  example differs in 3 of 3 runs (check by hand): Top 5 slowest tickets with their channel and priority
+  example differs in 3 of 3 runs (check by hand): Weekly total sessions by visit_date using date_trunc
+  example differs in 1 of 3 runs (check by hand): Which source brings the most sessions to /pricing?
+
+## checkpoint 3: wins 10, losses 6 (majority of runs, vs checkpoint 0)
+  + Which customers placed orders in 2024 but none in 2025?
+  + Running total of Closed Won deal amount by close month
+  + Average days late per customer, for payments made after the due date
+  + Average resolution hours for tickets opened on Mondays, by priority
+  + Change in tickets opened compared with the previous month
+  + Each department's share of the company's total monthly payroll
+  + Of the completed orders, what share had a quantity of 3 or more, by customer segment?
+  + Employees with a shift over 10 hours in January 2026 but no shift over 10 hours in February 2026
+  + Total sessions on the /docs page for each day of the week
+  + Average deal amount for deals closing on a Friday, by stage
+  - Which department spends the largest share of its annual budget on salaries?
+  - For each industry, what share of closed deals were won?
+  - Total sessions on weekends versus weekdays for each source
+  - Customers who signed up in 2025 and have never had an order cancelled
+  - Number of customers who placed their first order within 60 days of signing up, by segment
+  - Unpaid amount still owed on each invoice issued in 2026 that is not fully paid
+  example differs in 3 of 3 runs (check by hand): Outstanding balance by customer: invoice amount minus payments
+  example differs in 3 of 3 runs (check by hand): Total hours worked per month in 2026
+  example differs in 3 of 3 runs (check by hand): Which source brings the most sessions to /pricing?
+
+## checkpoint 4: wins 11, losses 5 (majority of runs, vs checkpoint 0)
+  + Win rate by owner, counting only closed deals
+  + Which customers placed orders in 2024 but none in 2025?
+  + Running total of Closed Won deal amount by close month
+  + Percentage of high-priority tickets resolved within 8 hours, by channel
+  + Average days late per customer, for payments made after the due date
+  + Average resolution hours for tickets opened on Mondays, by priority
+  + Change in tickets opened compared with the previous month
+  + Each department's share of the company's total monthly payroll
+  + Of the completed orders, what share had a quantity of 3 or more, by customer segment?
+  + Employees with a shift over 10 hours in January 2026 but no shift over 10 hours in February 2026
+  + Average deal amount for deals closing on a Friday, by stage
+  - Which department spends the largest share of its annual budget on salaries?
+  - For each industry, what share of closed deals were won?
+  - Customers who have never returned an order
+  - Total sessions on weekends versus weekdays for each source
+  - Number of customers who placed their first order within 60 days of signing up, by segment
+  example differs in 3 of 3 runs (check by hand): Outstanding balance by customer: invoice amount minus payments
+  example differs in 3 of 3 runs (check by hand): Total hours worked per month in 2026

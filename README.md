@@ -22,12 +22,14 @@ Retries sample at rising temperature (0.4, then 0.6, and so on), because greedy 
 
 The schema lists every value of each short text column with at most `MAX_CATEGORY_VALUES` (12) distinct values, for example `-- Values of stage: 'Closed Lost', 'Closed Won', ...`. Sample rows rarely show them all, and a model can't guess literals like `'Closed Won'`. Text columns that hold dates (common in SQLite and CSV files) get a note such as `-- close_date holds dates as text: use CAST("close_date" AS DATE) ...` (`TEXT_DATE_HINT`), because the model otherwise calls `parse_date` or `str_to_date`, which DuckDB doesn't have. Both are read from the first `CATEGORY_SCAN_ROWS` rows of each table, once per data source.
 
-Small models often drop the time dimension and return totals only, for example for "Daily sessions trend by source". When a question asks for a breakdown ("daily", "monthly", "by close year", "in each quarter", "month-over-month") but no result column is a date or is named after that period, the agent retries with a hint (`CHECK_TIME_GRAIN`). A measure alias such as `yearly_revenue` doesn't count as a period column, and "monthly salary" doesn't count as a breakdown when the data has a `monthly_salary` column. If no retry adds the breakdown, the agent returns the first result rather than failing.
+Small models often drop the time dimension and return totals only, for example for "Daily sessions trend by source". When a question asks for a breakdown ("daily", "monthly", "by close year", "in each quarter", "month-over-month") but no result column is a date or is named after that period, the agent retries with a hint (`CHECK_TIME_GRAIN`). A measure alias such as `yearly_revenue` doesn't count as a period column, and "monthly salary" doesn't count as a breakdown when the data has a `monthly_salary` column. Neither does "monthly payroll" (or salary, wage, budget, rent, fee) when some column holds per-month amounts. If no retry adds the breakdown, the agent returns the first result rather than failing.
+
+`ADAPTER` (`METALSQL_ADAPTER=<dir>`) loads a LoRA adapter on top of `MODEL_ID` without fusing it. Fusing re-quantizes the 4-bit weights, and in testing that lost the adapter's gains. It is empty by default; `eval/README.md` covers training and testing adapters.
 
 | File | Role |
 |---|---|
 | `config.py` | Memory budgets, model ID, retry/timeout limits. Every value can be overridden with `METALSQL_<NAME>` |
-| `engine/llm_mlx.py` | `MLXInferenceEngine`: a singleton model load, chat templating, an MLX memory cap and context-budget checks |
+| `engine/llm_mlx.py` | `MLXInferenceEngine`: a singleton model load (plus an optional LoRA adapter), chat templating, an MLX memory cap and context-budget checks |
 | `engine/db.py` | `DuckDBEngine`: source loading, schema introspection and sandboxed execution |
 | `engine/sql_guard.py` | Cleans model output and enforces read-only SQL |
 | `agent/prompts.py` | Prompt templates for SQL, remediation and the executive summary |
