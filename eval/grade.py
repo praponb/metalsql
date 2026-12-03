@@ -16,6 +16,7 @@ import polars as pl  # noqa: E402
 from engine.db import DuckDBEngine  # noqa: E402
 from hard_questions import HARD  # noqa: E402
 from heldout2_questions import HELDOUT2  # noqa: E402
+from heldout3_questions import HELDOUT3  # noqa: E402
 from heldout_questions import HELDOUT  # noqa: E402
 
 
@@ -63,12 +64,12 @@ def grade(h, csv: str | None) -> tuple[bool, str]:
 
 
 def main(paths: list[str]) -> None:
-    by_q = {h["q"]: h for h in HARD + HELDOUT + HELDOUT2}
+    by_q = {h["q"]: h for h in HARD + HELDOUT + HELDOUT2 + HELDOUT3}
     for p in paths:
         data = json.loads(Path(p).read_text())
         print(f"\n### {data['model']}")
         total = n_total = 0
-        for kind in ("hard", "heldout", "heldout2"):
+        for kind in ("hard", "heldout", "heldout2", "heldout3"):
             rows = [r for r in data["rows"] if r["kind"] == kind]
             if not rows:
                 continue
