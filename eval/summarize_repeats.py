@@ -24,9 +24,11 @@ import polars as pl  # noqa: E402
 from grade import col_sets, grade  # noqa: E402
 from hard_questions import HARD  # noqa: E402
 from heldout2_questions import HELDOUT2  # noqa: E402
+from heldout3_questions import HELDOUT3  # noqa: E402
 from heldout_questions import HELDOUT  # noqa: E402
 
-GRADED = ("hard", "heldout", "heldout2")
+ALL_GRADED = ("hard", "heldout", "heldout2", "heldout3")
+KIND_SHORT = {"hard": "hard", "heldout": "ho", "heldout2": "ho2", "heldout3": "ho3"}
 
 
 def example_matches(rows, base):
@@ -45,37 +47,45 @@ def example_matches(rows, base):
 
 
 def main(results: str, baseline: str | None = None) -> None:
-    by_q = {h["q"]: h for h in HARD + HELDOUT + HELDOUT2}
+    by_q = {h["q"]: h for h in HARD + HELDOUT + HELDOUT2 + HELDOUT3}
     base = {r["question"]: r for r in json.loads((Path(__file__).parent / "qwen3_4b.json").read_text())["rows"]}
     runs = defaultdict(list)  # checkpoint -> [per-run dict]
     files = sorted(Path(results).glob("*_r*.json"))
     if baseline:
         files = [p for p in files if not p.stem.startswith("ckpt0_")] + sorted(Path(baseline).glob("ckpt0_r*.json"))
+    present_kinds = set()
     for p in files:
         m = re.fullmatch(r"(.+?)(\d+)_r(\d+)", p.stem)
         if not m:
             continue
         rows = json.loads(p.read_text())["rows"]
-        passed = {r["question"]: grade(by_q[r["question"]], r["full"])[0] for r in rows if r["kind"] in GRADED}
-        kinds = {k: sum(passed[r["question"]] for r in rows if r["kind"] == k) for k in GRADED}
+        present_kinds.update(r["kind"] for r in rows if r["kind"] in ALL_GRADED)
+        passed = {r["question"]: grade(by_q[r["question"]], r["full"])[0] for r in rows if r["kind"] in ALL_GRADED}
+        kinds = {k: sum(passed[r["question"]] for r in rows if r["kind"] == k) for k in ALL_GRADED}
         ex = example_matches(rows, base)
         runs[int(m.group(2))].append({
             "run": int(m.group(3)), "passed": passed, "kinds": kinds, "total": sum(kinds.values()),
+            "orig70": sum(kinds[k] for k in ("hard", "heldout", "heldout2")),
             "n": len(passed), "examples": sum(ex.values()), "n_examples": len(ex),
             "ex_diff": [q for q, ok in ex.items() if not ok],
             "attempts": sum(int(r["attempts"]) for r in rows) / len(rows),
         })
 
-    print("Graded = hard + held-out + held-out 2. Examples = matching the checked Qwen3-4B answers (differences need a hand check).\n")
-    print(f"{'ckpt':>4}  {'graded per run':<18} {'mean':>5}  {'vs ckpt0':>8}  {'hard/ho/ho2 (mean)':<20} {'examples per run':<18} {'attempts':>8}")
+    active = tuple(k for k in ALL_GRADED if k in present_kinds) or ("hard", "heldout", "heldout2")
+    kind_hdr = "/".join(KIND_SHORT[k] for k in active) + " (mean)"
+    has_ho3 = "heldout3" in active
+    print("Graded = " + " + ".join(active) + ". Examples = matching the checked Qwen3-4B answers (differences need a hand check).\n")
+    extra_hdr = f" {'orig70':>6}" if has_ho3 else ""
+    print(f"{'ckpt':>4}  {'graded per run':<18} {'mean':>5}  {'vs ckpt0':>8}{extra_hdr}  {kind_hdr:<24} {'examples per run':<18} {'attempts':>8}")
     base_mean = None
     for k in sorted(runs):
         rs = sorted(runs[k], key=lambda d: d["run"])
         mean = sum(d["total"] for d in rs) / len(rs)
         base_mean = mean if k == 0 else base_mean
-        kinds = "/".join(f"{sum(d['kinds'][g] for d in rs) / len(rs):.1f}" for g in GRADED)
+        kinds = "/".join(f"{sum(d['kinds'][g] for d in rs) / len(rs):.1f}" for g in active)
         delta = "" if k == 0 or base_mean is None else f"{mean - base_mean:+.1f}"
-        print(f"{k:>4}  {', '.join(str(d['total']) for d in rs):<18} {mean:5.1f}  {delta:>8}  {kinds:<20} "
+        extra = f" {sum(d['orig70'] for d in rs) / len(rs):6.1f}" if has_ho3 else ""
+        print(f"{k:>4}  {', '.join(str(d['total']) for d in rs):<18} {mean:5.1f}  {delta:>8}{extra}  {kinds:<24} "
               f"{', '.join(str(d['examples']) for d in rs):<18} {sum(d['attempts'] for d in rs) / len(rs):8.2f}")
     n = runs[min(runs)][0]["n"] if runs else 0
     print(f"\n(out of {n} graded questions per run)")

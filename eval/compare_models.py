@@ -47,6 +47,7 @@ def main(out: str) -> None:
     sys.path.insert(0, str(Path(__file__).parent))
     from hard_questions import HARD
     from heldout2_questions import HELDOUT2
+    from heldout3_questions import HELDOUT3
     from heldout_questions import HELDOUT
 
     work = [(source_for(tables), q, "example") for tables, qs in EXAMPLES for q in qs]
@@ -55,6 +56,8 @@ def main(out: str) -> None:
         work += [(h["src"], h["q"], "heldout") for h in HELDOUT]
     if os.environ.get("METALSQL_EVAL_HELDOUT2", "1") != "0":  # second held-out set (2026-12-02)
         work += [(h["src"], h["q"], "heldout2") for h in HELDOUT2]
+    if os.environ.get("METALSQL_EVAL_HELDOUT3", "1") != "0":  # third held-out set (2026-12-03, blind for v4)
+        work += [(h["src"], h["q"], "heldout3") for h in HELDOUT3]
     if os.environ.get("METALSQL_EVAL_LIMIT"):  # quick pipeline check only
         work = work[: int(os.environ["METALSQL_EVAL_LIMIT"])]
 
