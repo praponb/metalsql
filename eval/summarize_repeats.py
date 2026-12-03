@@ -2,7 +2,9 @@
 
 For each checkpoint: graded score per run (hard + held-out + held-out 2), the mean, examples matching
 the checked answers, average attempts, and the questions it wins or loses against checkpoint 0 (the
-untrained model in the same run) by majority over the runs. Usage: summarize_repeats.py <results dir>
+untrained model in the same run) by majority over the runs.
+Usage: summarize_repeats.py <results dir> [--baseline <dir>]
+--baseline takes checkpoint 0 from another directory's ckpt0_r*.json (e.g. the untrained model re-tested on newer code).
 """
 
 from __future__ import annotations
@@ -42,11 +44,14 @@ def example_matches(rows, base):
     return out
 
 
-def main(results: str) -> None:
+def main(results: str, baseline: str | None = None) -> None:
     by_q = {h["q"]: h for h in HARD + HELDOUT + HELDOUT2}
     base = {r["question"]: r for r in json.loads((Path(__file__).parent / "qwen3_4b.json").read_text())["rows"]}
     runs = defaultdict(list)  # checkpoint -> [per-run dict]
-    for p in sorted(Path(results).glob("*_r*.json")):
+    files = sorted(Path(results).glob("*_r*.json"))
+    if baseline:
+        files = [p for p in files if not p.stem.startswith("ckpt0_")] + sorted(Path(baseline).glob("ckpt0_r*.json"))
+    for p in files:
         m = re.fullmatch(r"(.+?)(\d+)_r(\d+)", p.stem)
         if not m:
             continue
@@ -106,4 +111,10 @@ def main(results: str) -> None:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    args = sys.argv[1:]
+    base_dir = None
+    if "--baseline" in args:
+        i = args.index("--baseline")
+        base_dir = args[i + 1]
+        del args[i:i + 2]
+    main(args[0], base_dir)

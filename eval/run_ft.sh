@@ -15,6 +15,7 @@
 #   LAYER_CANDIDATES  LoRA layer counts to try, largest first, default "8 4 2 1"
 #   EVAL_MLX_GB       MLX memory limit while testing, default 8
 #   MAX_SEQ           longest training example in tokens, default 1024
+#   SEED              training seed (example order, LoRA init), default 7
 #   EVAL_REPEATS      test runs per checkpoint, default 1; more writes <ckpt>_r<n>.json and a summary.txt
 #   EVAL_CKPTS        checkpoints to test, default all ("0 1 2 ..."; 0 is the untrained model)
 # Quick pipeline check: EPOCH_ITERS=<steps per epoch>, VAL_BATCHES=<default 20>, METALSQL_EVAL_LIMIT=<questions>.
@@ -55,7 +56,7 @@ fi
 [[ -f $MP/config.json ]] || { stamp "download failed"; exit 1; }
 
 COMMON=(--model $MP --train --batch-size 1 --learning-rate $LR --mask-prompt --grad-checkpoint
-        --max-seq-length ${MAX_SEQ:-1024} --seed 7)
+        --max-seq-length ${MAX_SEQ:-1024} --seed ${SEED:-7})
 
 # The 5 longest training examples: if these fit, every step fits.
 mkdir -p $OUT/probe_data

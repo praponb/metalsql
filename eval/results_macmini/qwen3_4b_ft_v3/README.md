@@ -3,6 +3,8 @@
 Can LoRA fine-tuning improve the app's model, `mlx-community/Qwen3-4B-Instruct-2507-4bit`, now that the
 schema hints from PR #8 are in? **Yes, on this test set: run 1's last checkpoint scored +7.7 of 70 over the
 untrained model** (60.3 against 52.7, mean of 3 test runs), with all 33 examples still correct and fewer retries. It runs as an unfused adapter.
+**Repeating that training with 3 other seeds** gave +4.3 to +7.3 at the same checkpoint, so the gain is real,
+but each repeat broke one of the 33 examples. Run 1's checkpoint 4 stays the one to use (see *Seed repeats*).
 The app's default doesn't change: `METALSQL_ADAPTER` is empty unless you set it.
 
 ## What changed since the first 4B fine-tune (`../qwen3_4b_ft/`)
@@ -95,6 +97,56 @@ company's total monthly payroll" correctly in 3 of 3 tries. The untrained model 
 but labels departments by ID, which the grader doesn't accept. The scores above were measured before the
 fix and are unchanged.
 
+## Seed repeats (2026-12-03)
+
+Is +7.7 a lucky draw? Run 1 was trained 3 more times with identical settings and data, changing only the
+seed (`SEED=11`, `23`, `42`; run 1 used 7), which changes the example order and the LoRA starting weights.
+Every checkpoint was tested 3 times. These test runs include the payroll fix, so the untrained model was
+re-tested 3 times on the same code (`base_fixed/`): **52, 52, 52**. The fix doesn't help it (it still labels
+departments by ID), so the old baseline (52.7) was already fair. The gains below are against 52.0.
+
+| Checkpoint | Run 1 (seed 7) | Seed 11 | Seed 23 | Seed 42 | Mean | vs untrained |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 51.3 | 51.3 | 55.0 | 50.7 | 52.1 | +0.1 |
+| 2 | 55.0 | **61.0** | 55.0 | 59.0 | 57.5 | +5.5 |
+| 3 | 55.0 | 58.0 | 56.0 | **59.3** | 57.1 | +5.1 |
+| 4 | **60.3** | 59.3 | **58.7** | 56.3 | **58.7** | **+6.7** |
+
+Bold = each training's best checkpoint. Hand check of the 33 examples (majority of the 3 test runs) and
+average attempts for checkpoint 4:
+
+| Training | Checkpoint 4 graded | Examples by hand | Broken example | Attempts |
+| --- | --- | --- | --- | --- |
+| Run 1 | 60, 60, 61 | 33/33 | – | 1.09 |
+| Seed 11 | 60, 59, 59 | 32/33 | "Top 5 slowest tickets" sorted by priority first, or an invented column (2 of 3 runs) | 1.13 |
+| Seed 23 | 59, 58, 59 | 32/33 | "Outstanding balance by customer" gives one row per invoice (3 of 3) | 1.08 |
+| Seed 42 | 57, 56, 56 | 32/33 | "Outstanding balance by customer": an inner join that drops unpaid invoices, or an error (2 of 3); 2 more examples fail in 1 run | 1.20 |
+
+The untrained model makes 1.17 attempts per question.
+
+- **The gain repeats.** Every training gains at checkpoint 4, by +4.3 to +8.3. Averaged over the 4 trainings,
+  checkpoints 2–4 gain +5 to +7 and checkpoint 1 nothing. 8 questions are won by all 4 trainings at
+  checkpoint 4 (time windows, "A but not B", day-of-week and filtered rates); 2 are lost by all 4: "Which
+  department spends the largest share of its annual budget on salaries?" and "Number of customers who
+  placed their first order within 60 days of signing up, by segment".
+- **The best checkpoint moves.** Each training peaks at a different checkpoint (4, 2, 4 and 3), so which
+  checkpoint is best depends on the draw. Checkpoint 4 has the best mean.
+- **Only run 1 keeps every example.** Each seed's checkpoint 4 breaks one example; "Outstanding balance by
+  customer" breaks in 5 of the 16 trained checkpoints. Seed 42's checkpoint 4 also needs more attempts than
+  the untrained model. Of the other checkpoints, seed 11's checkpoint 2 (61.0, 33/33 by hand) and seed 42's
+  checkpoints 2 and 3 (59.0 and 59.3, 33/33) keep every example; none beats run 1's checkpoint 4 by the +2
+  agreed beforehand (62.3), so nothing was switched.
+- **What this means.** Fine-tuning reliably adds about +5 to +7 of 70 on these questions, but a given
+  training run can break an example the untrained model gets right, so every new adapter needs the
+  example check before use. **Run 1's checkpoint 4 remains the recommended adapter.**
+
+The example check differences that were judged correct: months shown as dates ("Total hours worked per
+month in 2026"), ticket IDs instead of hours (the same 5 tickets), and the total sessions for every source
+with the top one first ("Which source brings the most sessions to /pricing?"). Seed 42's checkpoint 3 lists
+every priority with its count, in alphabetical order, for "Which priority has the most tickets resolved in
+under 4 hours?": counted as correct, though it doesn't name the answer. Seed 23's checkpoint 2 broke "Weekly
+total sessions" (daily totals) and its checkpoint 3 broke "Outstanding balance" and "/pricing".
+
 ## What we learned
 
 - **Repeat runs barely vary.** The first attempt is greedy (temperature 0), so only questions that need a
@@ -127,3 +179,7 @@ The adapter (about 29 MB) is not in the repo. The sidebar shows `+ adapter ckpt4
 - `run1/`: `ckpt<k>_r<n>.json` (every question's SQL, attempts, time and result for checkpoint k, test
   run n), `grade.txt`, `summary.txt` (`summarize_repeats.py`)
 - `run2/`: the same for checkpoints 2 and 4; its summary uses run 1's `ckpt0_r*.json` as the baseline
+- `seed11/`, `seed23/`, `seed42/`: the seed repeats, checkpoints 1–4. `summary.txt` compares with run 1's
+  untrained results, `summary_fixed_baseline.txt` with `base_fixed/`
+- `base_fixed/`: the untrained model re-tested 3 times with the payroll fix
+- `run1/summary_fixed_baseline.txt`: run 1 against `base_fixed/`

@@ -116,7 +116,10 @@ Qwen3-4B stays unchanged.
   "A but not B", date and aggregate-before-join pairs, and time-breakdown retry examples. The leakage guard
   also covers held-out 2 and rejects pairs sharing half their words with a test question (0.6 before).
 - **`run_ft.sh`:** `EVAL_REPEATS=<n>` tests each checkpoint n times and writes `summary.txt` with
-  `summarize_repeats.py`; `EVAL_CKPTS="2 4"` tests only those checkpoints.
+  `summarize_repeats.py`; `EVAL_CKPTS="2 4"` tests only those checkpoints; `SEED=<n>` sets the training seed
+  (default 7), to check whether a result repeats with a different example order and LoRA start.
+- **`summarize_repeats.py <dir> --baseline <dir>`** compares against checkpoint 0 results from another
+  directory, e.g. the untrained model re-tested on newer code.
 - **Adapters are loaded unfused** through the app's `ADAPTER` setting, so test results are what the app serves.
 
 ```bash
@@ -126,4 +129,5 @@ MODEL_ID=mlx-community/Qwen3-4B-Instruct-2507-4bit DATA_DIR=eval/ft_data_v3 OUT_
 ```
 
 Results are in `results_macmini/qwen3_4b_ft_v3/README.md`: the lr 2e-5 run's last checkpoint scored 60.3 of
-70 against 52.7 for the untrained model, with all 33 examples still correct.
+70 against 52.7 for the untrained model, with all 33 examples still correct. Repeating that run with seeds
+11, 23 and 42 (2026-12-03) gave +4.3 to +7.3 at the same checkpoint, but each repeat broke one example.
