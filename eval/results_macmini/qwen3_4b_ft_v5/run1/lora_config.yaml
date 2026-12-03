@@ -1,0 +1,26 @@
+model: mlx-community/Qwen3-4B-Instruct-2507-4bit
+train: true
+fine_tune_type: lora
+batch_size: 1
+learning_rate: 3.5e-05
+mask_prompt: true
+grad_checkpoint: true
+max_seq_length: 1536
+seed: 7
+optimizer: adamw
+optimizer_config:
+  adamw:
+    weight_decay: 0.02
+lora_parameters:
+  rank: 16
+  scale: 32.0
+  dropout: 0.08
+grad_accumulation_steps: 2
+lr_schedule:
+  name: cosine_decay
+  arguments:
+  - 3.5e-05
+  - 673
+  - 3.5e-06
+  warmup: 75
+  warmup_init: 1.0e-07
