@@ -1,0 +1,117 @@
+Graded = hard + heldout + heldout2 + heldout3. Examples = matching the checked Qwen3-4B answers (differences need a hand check).
+
+ckpt  graded per run      mean  vs ckpt0 orig70  hard/ho/ho2/ho3 (mean)   examples per run   attempts
+   0  64, 65, 65          64.7             52.3  7.0/25.3/20.0/12.3       33, 33, 33             1.19
+   2  64, 63, 64          63.7      -1.0   50.3  8.0/21.3/21.0/13.3       30, 30, 30             1.23
+   3  72, 72, 72          72.0      +7.3   59.0  9.0/26.0/24.0/13.0       31, 31, 31             1.14
+   4  74, 74, 74          74.0      +9.3   60.0  9.0/26.0/25.0/14.0       31, 31, 31             1.14
+
+(out of 100 graded questions per run)
+
+## checkpoint 2: wins 15, losses 16 (majority of runs, vs checkpoint 0)
+  + Win rate by owner, counting only closed deals
+  + Which customers placed orders in 2024 but none in 2025?
+  + Percentage of high-priority tickets resolved within 8 hours, by channel
+  + Average resolution hours for tickets opened on Mondays, by priority
+  + Change in tickets opened compared with the previous month
+  + Of the completed orders, what share had a quantity of 3 or more, by customer segment?
+  + Return rate by product category, out of orders that were delivered (completed or returned)
+  + Total sessions on the /docs page for each day of the week
+  + Average deal amount for deals closing on a Friday, by stage
+  + Average realized price per unit sold (total revenue divided by total quantity) by product category
+  + What share of total deal amount is Closed Won, by account country?
+  + Month-over-month change in total sessions coming from google
+  + Among employees hired in 2023 or later, what share work in Bangkok, by department?
+  + Average deal amount for deals closing on a Monday, by owner
+  + Employees who worked a shift over 9 hours in March 2026 but none over 9 hours in April 2026
+  - Which department spends the largest share of its annual budget on salaries?
+  - Monthly total hours worked by department
+  - Each customer segment's share of total completed revenue
+  - Customers who ordered in the first quarter of 2025 but not in the second quarter
+  - Accounts that have lost deals but never won one
+  - Invoices that have been partly paid but not in full
+  - Number of deals per stage with a close date in the first quarter of 2026
+  - The two best-selling products by completed revenue in each category
+  - Number of customers who placed their first order within 60 days of signing up, by segment
+  - Total invoiced amount and total paid amount for each customer
+  - Unpaid amount still owed on each invoice issued in 2026 that is not fully paid
+  - What fraction of each customer's total invoiced amount has been paid?
+  - Average number of days from signup to most recent order, by customer region
+  - Number of employees whose first recorded shift was in January 2026, by city
+  - The two highest-paid employees in each department
+  - Average days late for invoices issued in 2025 that were paid after their due date, by customer
+  example differs in 3 of 3 runs (check by hand): Outstanding balance by customer: invoice amount minus payments
+  example differs in 3 of 3 runs (check by hand): Total hours worked per month in 2026
+  example differs in 3 of 3 runs (check by hand): Which priority has the most tickets resolved in under 4 hours?
+
+## checkpoint 3: wins 20, losses 12 (majority of runs, vs checkpoint 0)
+  + Win rate by owner, counting only closed deals
+  + Which customers placed orders in 2024 but none in 2025?
+  + Running total of Closed Won deal amount by close month
+  + Percentage of high-priority tickets resolved within 8 hours, by channel
+  + Average days late per customer, for payments made after the due date
+  + Average resolution hours for tickets opened on Mondays, by priority
+  + Change in tickets opened compared with the previous month
+  + Each department's share of the company's total monthly payroll
+  + Of the completed orders, what share had a quantity of 3 or more, by customer segment?
+  + Return rate by product category, out of orders that were delivered (completed or returned)
+  + Employees with a shift over 10 hours in January 2026 but no shift over 10 hours in February 2026
+  + Total sessions on the /docs page for each day of the week
+  + Average deal amount for deals closing on a Friday, by stage
+  + For payments made on or before the due date, how many days early did they arrive on average, by customer?
+  + What share of total deal amount is Closed Won, by account country?
+  + Month-over-month change in total sessions coming from google
+  + The two largest deals by amount in each stage
+  + Among orders from Consumer customers, what share were completed, by product category?
+  + Among employees hired in 2023 or later, what share work in Bangkok, by department?
+  + Average deal amount for deals closing on a Monday, by owner
+  - Which department spends the largest share of its annual budget on salaries?
+  - Customers who ordered in the first quarter of 2025 but not in the second quarter
+  - Number of deals per stage with a close date in the first quarter of 2026
+  - The two best-selling products by completed revenue in each category
+  - Number of customers who placed their first order within 60 days of signing up, by segment
+  - Total invoiced amount and total paid amount for each customer
+  - Unpaid amount still owed on each invoice issued in 2026 that is not fully paid
+  - What fraction of each customer's total invoiced amount has been paid?
+  - Average number of days from signup to most recent order, by customer region
+  - Number of employees whose first recorded shift was in January 2026, by city
+  - The two highest-paid employees in each department
+  - Average days late for invoices issued in 2025 that were paid after their due date, by customer
+  example differs in 3 of 3 runs (check by hand): Outstanding balance by customer: invoice amount minus payments
+  example differs in 3 of 3 runs (check by hand): Total hours worked per month in 2026
+
+## checkpoint 4: wins 21, losses 11 (majority of runs, vs checkpoint 0)
+  + Win rate by owner, counting only closed deals
+  + Which customers placed orders in 2024 but none in 2025?
+  + Running total of Closed Won deal amount by close month
+  + Percentage of high-priority tickets resolved within 8 hours, by channel
+  + Bounce rate weighted by sessions for each source
+  + Average resolution hours for tickets opened on Mondays, by priority
+  + Change in tickets opened compared with the previous month
+  + Each department's share of the company's total monthly payroll
+  + Of the completed orders, what share had a quantity of 3 or more, by customer segment?
+  + Return rate by product category, out of orders that were delivered (completed or returned)
+  + Employees with a shift over 10 hours in January 2026 but no shift over 10 hours in February 2026
+  + Total sessions on the /docs page for each day of the week
+  + Average deal amount for deals closing on a Friday, by stage
+  + For payments made on or before the due date, how many days early did they arrive on average, by customer?
+  + What share of total deal amount is Closed Won, by account country?
+  + Month-over-month change in total sessions coming from google
+  + The two largest deals by amount in each stage
+  + Among orders from Consumer customers, what share were completed, by product category?
+  + Among employees hired in 2023 or later, what share work in Bangkok, by department?
+  + Average deal amount for deals closing on a Monday, by owner
+  + Employees who worked a shift over 9 hours in March 2026 but none over 9 hours in April 2026
+  - Which department spends the largest share of its annual budget on salaries?
+  - Customers who ordered in the first quarter of 2025 but not in the second quarter
+  - Number of deals per stage with a close date in the first quarter of 2026
+  - Number of customers who placed their first order within 60 days of signing up, by segment
+  - Total invoiced amount and total paid amount for each customer
+  - Unpaid amount still owed on each invoice issued in 2026 that is not fully paid
+  - What fraction of each customer's total invoiced amount has been paid?
+  - Average number of days from signup to most recent order, by customer region
+  - Number of employees whose first recorded shift was in January 2026, by city
+  - Each department's annual budget alongside its employee headcount
+  - Average days late for invoices issued in 2025 that were paid after their due date, by customer
+  example differs in 3 of 3 runs (check by hand): Outstanding balance by customer: invoice amount minus payments
+  example differs in 3 of 3 runs (check by hand): Total hours worked per month in 2026

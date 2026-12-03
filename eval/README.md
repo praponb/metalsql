@@ -131,3 +131,33 @@ MODEL_ID=mlx-community/Qwen3-4B-Instruct-2507-4bit DATA_DIR=eval/ft_data_v3 OUT_
 Results are in `results_macmini/qwen3_4b_ft_v3/README.md`: the lr 2e-5 run's last checkpoint scored 60.3 of
 70 against 52.7 for the untrained model, with all 33 examples still correct. Repeating that run with seeds
 11, 23 and 42 (2026-12-03) gave +4.3 to +7.3 at the same checkpoint, but each repeat broke one example.
+
+## Third blind held-out set, v4/v5 data and YAML training configs (Qwen3-4B, 2026-12-03/04)
+
+- **`heldout3_questions.py`:** 30 additional blind questions written before `build_train_v4.py` and never
+  inspected when authoring v4 or v5 training data. `compare_models.py` runs them by default
+  (`METALSQL_EVAL_HELDOUT3=0` skips them), bringing a full test pass to **100 graded questions** (`hard 10 +
+  heldout 30 + heldout2 30 + heldout3 30`) plus the 33 examples.
+- **`build_train_v4.py` → `ft_data_v4/`** (731 train, 66 validation): de-biases `"share"` templates, adds
+  weighted averages / measure ratios, first/last-event entity CTEs, pre-aggregated 1:N join CTEs,
+  contrastive `date_diff` / filtered-denominator pairs, simple top-N & weekday/weekend anchors, and a 6th
+  repair class (`ungrouped window aggregate`, 180 total repairs). Guarded against all 133 test questions.
+- **`build_train_v5.py` → `ft_data_v5/`** (748 train, 68 validation): adds further dev-70 fixes (`late
+  date_diff`, concise rates, entity-ID `EXCEPT`, per-invoice unpaid balance); trailed `ft_data_v4` and
+  regressed on *"Outstanding balance by customer"*.
+- **`run_ft.sh` YAML options:** `GRAD_ACCUM`, `OPTIMIZER`, `WEIGHT_DECAY`, `LR_SCHEDULE` (e.g.
+  `cosine_decay`), `WARMUP_RATIO`, `LR_MIN_RATIO`, `LORA_RANK`, `LORA_SCALE`, and `LORA_DROPOUT`. Writes
+  `lora_config.yaml` with warmup/decay computed in optimizer updates and aligns checkpoint saves to update
+  boundaries.
+
+```bash
+MODEL_ID=mlx-community/Qwen3-4B-Instruct-2507-4bit DATA_DIR=eval/ft_data_v4 OUT_DIR=/tmp/ft4b_v4 \
+  LEARNING_RATE=4e-5 EPOCHS=2 SAVES_PER_EPOCH=2 GRAD_ACCUM=2 OPTIMIZER=adamw WEIGHT_DECAY=0.01 \
+  LR_SCHEDULE=cosine_decay LORA_RANK=16 LORA_SCALE=32.0 LORA_DROPOUT=0.05 \
+  LAYER_CANDIDATES="24 16" EVAL_MLX_GB=6 MAX_SEQ=1536 EVAL_REPEATS=3 SEED=11 zsh eval/run_ft.sh
+```
+
+Results are in `results_macmini/qwen3_4b_ft_v4/README.md` and `results_macmini/qwen3_4b_ft_v5/README.md`:
+two independent seeds of the `ft_data_v4` `rank=16` / 24-layer recipe scored **83.0/100** (seed 11, ckpt 4;
+**19.0/30** on blind `heldout3`, 10/10 hard, 33/33 examples) and **82.7/100** (seed 7, ckpt 3; **65.0/70**
+orig70, **17.7/30** `heldout3`, 33/33 examples) against **64.7/100** untrained and **76.7/100** for v3.

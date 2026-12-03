@@ -1,0 +1,8 @@
+Graded = hard + heldout + heldout2 + heldout3. Examples = matching the checked Qwen3-4B answers (differences need a hand check).
+
+ckpt  graded per run      mean  vs ckpt0 orig70  hard/ho/ho2/ho3 (mean)   examples per run   attempts
+   2  64, 63, 64          63.7             50.3  8.0/21.3/21.0/13.3       30, 30, 30             1.23
+   3  72, 72, 72          72.0             59.0  9.0/26.0/24.0/13.0       31, 31, 31             1.14
+   4  74, 74, 74          74.0             60.0  9.0/26.0/25.0/14.0       31, 31, 31             1.14
+
+(out of 100 graded questions per run)

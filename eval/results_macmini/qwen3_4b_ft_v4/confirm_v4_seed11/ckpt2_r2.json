@@ -1,0 +1,2245 @@
+{
+ "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit + ckpt2",
+ "load_seconds": 0.8,
+ "peak_mlx_gb": 3.22,
+ "rows": [
+  {
+   "question": "Monthly completed revenue in 2025 by order_date",
+   "kind": "example",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 2.0,
+   "sql": "SELECT date_trunc('month', o.order_date) AS order_month, SUM(o.revenue) AS completed_revenue\nFROM orders o\nWHERE o.status = 'completed' AND year(o.order_date) = 2025\nGROUP BY 1\nORDER BY 1",
+   "error": null,
+   "n_rows": 11,
+   "columns": [
+    "order_month",
+    "completed_revenue"
+   ],
+   "csv": "order_month,completed_revenue\n2025-01-01T00:00:00.000000,792769.0100000012\n2025-02-01T00:00:00.000000,680867.5300000003\n2025-03-01T00:00:00.000000,762949.7500000005\n2025-04-01T00:00:00.000000,802672.46\n2025-05-01T00:00:00.000000,744458.5199999998\n2025-06-01T00:00:00.000000,686537.13\n2025-07-01T00:00:00.000000,770269.2600000001\n2025-08-01T00:00:00.000000,893092.9999999994\n2025-09-01T00:00:00.000000,679035.78\n2025-10-01T00:00:00.000000,803081.3500000002\n2025-11-01T00:00:00.000000,35883.92\n",
+   "full": "order_month,completed_revenue\n2025-01-01T00:00:00.000000,792769.0100000012\n2025-02-01T00:00:00.000000,680867.5300000003\n2025-03-01T00:00:00.000000,762949.7500000005\n2025-04-01T00:00:00.000000,802672.46\n2025-05-01T00:00:00.000000,744458.5199999998\n2025-06-01T00:00:00.000000,686537.13\n2025-07-01T00:00:00.000000,770269.2600000001\n2025-08-01T00:00:00.000000,893092.9999999994\n2025-09-01T00:00:00.000000,679035.78\n2025-10-01T00:00:00.000000,803081.3500000002\n2025-11-01T00:00:00.000000,35883.92\n"
+  },
+  {
+   "question": "Number of orders by status",
+   "kind": "example",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.1,
+   "sql": "SELECT o.status AS status, COUNT(*) AS order_count\nFROM orders o\nGROUP BY 1\nORDER BY 1",
+   "error": null,
+   "n_rows": 3,
+   "columns": [
+    "status",
+    "order_count"
+   ],
+   "csv": "status,order_count\ncancelled,799\ncompleted,18015\nreturned,1186\n",
+   "full": "status,order_count\ncancelled,799\ncompleted,18015\nreturned,1186\n"
+  },
+  {
+   "question": "Total revenue by customer region, highest first",
+   "kind": "example",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.5,
+   "sql": "SELECT c.region AS region, SUM(o.revenue) AS total_revenue\nFROM orders o JOIN customers c ON o.customer_id = c.customer_id\nGROUP BY 1\nORDER BY 2 DESC",
+   "error": null,
+   "n_rows": 4,
+   "columns": [
+    "region",
+    "total_revenue"
+   ],
+   "csv": "region,total_revenue\nNorth America,5248680.029999986\nEurope,4917039.739999972\nLATAM,4464087.699999983\nAPAC,4278520.479999992\n",
+   "full": "region,total_revenue\nNorth America,5248680.029999986\nEurope,4917039.739999972\nLATAM,4464087.699999983\nAPAC,4278520.479999992\n"
+  },
+  {
+   "question": "Top 10 customers by total revenue",
+   "kind": "example",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.7,
+   "sql": "SELECT c.customer_name, SUM(o.revenue) AS total_revenue FROM orders o JOIN customers c ON o.customer_id = c.customer_id GROUP BY c.customer_id, c.customer_name ORDER BY total_revenue DESC LIMIT 10",
+   "error": null,
+   "n_rows": 10,
+   "columns": [
+    "customer_name",
+    "total_revenue"
+   ],
+   "csv": "customer_name,total_revenue\nCustomer 120,70666.30000000003\nCustomer 479,69814.68000000001\nCustomer 336,64258.77000000001\nCustomer 201,63571.02999999998\nCustomer 401,63243.91999999998\nCustomer 428,62767.12000000001\nCustomer 269,62303.01000000001\nCustomer 358,62175.18999999998\nCustomer 487,61285.14000000002\nCustomer 337,60350.07000000001\n",
+   "full": "customer_name,total_revenue\nCustomer 120,70666.30000000003\nCustomer 479,69814.68000000001\nCustomer 336,64258.77000000001\nCustomer 201,63571.02999999998\nCustomer 401,63243.91999999998\nCustomer 428,62767.12000000001\nCustomer 269,62303.01000000001\nCustomer 358,62175.18999999998\nCustomer 487,61285.14000000002\nCustomer 337,60350.07000000001\n"
+  },
+  {
+   "question": "Average order revenue by customer segment",
+   "kind": "example",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.5,
+   "sql": "SELECT c.segment AS segment, AVG(o.revenue) AS avg_order_revenue\nFROM orders o JOIN customers c ON o.customer_id = c.customer_id\nGROUP BY 1\nORDER BY 1",
+   "error": null,
+   "n_rows": 3,
+   "columns": [
+    "segment",
+    "avg_order_revenue"
+   ],
+   "csv": "segment,avg_order_revenue\nConsumer,944.2719306574566\nEnterprise,947.6289662100424\nSMB,944.8673316609419\n",
+   "full": "segment,avg_order_revenue\nConsumer,944.2719306574566\nEnterprise,947.6289662100424\nSMB,944.8673316609419\n"
+  },
+  {
+   "question": "Total revenue by product category, highest first",
+   "kind": "example",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.5,
+   "sql": "SELECT p.category AS category, SUM(o.revenue) AS total_revenue\nFROM orders o JOIN products p ON o.product_id = p.product_id\nGROUP BY 1\nORDER BY 2 DESC",
+   "error": null,
+   "n_rows": 5,
+   "columns": [
+    "category",
+    "total_revenue"
+   ],
+   "csv": "category,total_revenue\nLaptops,11112347.100000056\nPhones,4310215.799999972\nMonitors,2264028.4499999955\nAudio,965462.3400000116\nAccessories,256274.2600000008\n",
+   "full": "category,total_revenue\nLaptops,11112347.100000056\nPhones,4310215.799999972\nMonitors,2264028.4499999955\nAudio,965462.3400000116\nAccessories,256274.2600000008\n"
+  },
+  {
+   "question": "Monthly revenue by product category using order_date",
+   "kind": "example",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.9,
+   "sql": "SELECT date_trunc('month', o.order_date) AS month_start, p.category AS category, SUM(o.revenue) AS total_revenue FROM orders o JOIN products p ON o.product_id = p.product_id GROUP BY 1, 2 ORDER BY 1, 2",
+   "error": null,
+   "n_rows": 115,
+   "columns": [
+    "month_start",
+    "category",
+    "total_revenue"
+   ],
+   "csv": "month_start,category,total_revenue\n2024-01-01T00:00:00.000000,Accessories,11950.210000000003\n2024-01-01T00:00:00.000000,Audio,43107.21999999995\n2024-01-01T00:00:00.000000,Laptops,573552.3299999998\n2024-01-01T00:00:00.000000,Monitors,109956.41\n2024-01-01T00:00:00.000000,Phones,230578.88999999998\n2024-02-01T00:00:00.000000,Accessories,8878.470000000003\n2024-02-01T00:00:00.000000,Audio,37379.76999999999\n2024-02-01T00:00:00.000000,Laptops,472006.54000000004\n2024-02-01T00:00:00.000000,Monitors,100093.97999999995\n2024-02-01T00:00:00.000000,Phones,181750.96999999997\n2024-03-01T00:00:00.000000,Accessories,11939.140000000003\n2024-03-01T00:00:00.000000,Audio,45448.85\n2024-03-01T00:00:00.000000,Laptops,513595.28000000026\n2024-03-01T00:00:00.000000,Monitors,92768.28999999998\n2024-03-01T00:00:00.000000,Phones,231464.01\n2024-04-01T00:00:00.000000,Accessories,10837.300000000005\n2024-04-01T00:00:00.000000,Audio,40038.27999999996\n2024-04-01T00:00:00.000000,Laptops,533628.1400000002\n2024-04-01T00:00:00.000000,Monitors,93895.57\n2024-04-01T00:00:00.000000,Phones,166405.4\n2024-05-01T00:00:00.000000,Accessories,11469.630000000003\n2024-05-01T00:00:00.000000,Audio,46421.119999999966\n2024-05-01T00:00:00.000000,Laptops,502153.30999999994\n2024-05-01T00:00:00.000000,Monitors,111806.69000000003\n2024-05-01T00:00:00.000000,Phones,221127.11000000004\n2024-06-01T00:00:00.000000,Accessories,13285.300000000003\n2024-06-01T00:00:00.000000,Audio,47719.95999999994\n2024-06-01T00:00:00.000000,Laptops,475329.9899999999\n2024-06-01T00:00:00.000000,Monitors,101291.32999999999\n2024-06-01T00:00:00.000000,Phones,215661.17\n",
+   "full": "month_start,category,total_revenue\n2024-01-01T00:00:00.000000,Accessories,11950.210000000003\n2024-01-01T00:00:00.000000,Audio,43107.21999999995\n2024-01-01T00:00:00.000000,Laptops,573552.3299999998\n2024-01-01T00:00:00.000000,Monitors,109956.41\n2024-01-01T00:00:00.000000,Phones,230578.88999999998\n2024-02-01T00:00:00.000000,Accessories,8878.470000000003\n2024-02-01T00:00:00.000000,Audio,37379.76999999999\n2024-02-01T00:00:00.000000,Laptops,472006.54000000004\n2024-02-01T00:00:00.000000,Monitors,100093.97999999995\n2024-02-01T00:00:00.000000,Phones,181750.96999999997\n2024-03-01T00:00:00.000000,Accessories,11939.140000000003\n2024-03-01T00:00:00.000000,Audio,45448.85\n2024-03-01T00:00:00.000000,Laptops,513595.28000000026\n2024-03-01T00:00:00.000000,Monitors,92768.28999999998\n2024-03-01T00:00:00.000000,Phones,231464.01\n2024-04-01T00:00:00.000000,Accessories,10837.300000000005\n2024-04-01T00:00:00.000000,Audio,40038.27999999996\n2024-04-01T00:00:00.000000,Laptops,533628.1400000002\n2024-04-01T00:00:00.000000,Monitors,93895.57\n2024-04-01T00:00:00.000000,Phones,166405.4\n2024-05-01T00:00:00.000000,Accessories,11469.630000000003\n2024-05-01T00:00:00.000000,Audio,46421.119999999966\n2024-05-01T00:00:00.000000,Laptops,502153.30999999994\n2024-05-01T00:00:00.000000,Monitors,111806.69000000003\n2024-05-01T00:00:00.000000,Phones,221127.11000000004\n2024-06-01T00:00:00.000000,Accessories,13285.300000000003\n2024-06-01T00:00:00.000000,Audio,47719.95999999994\n2024-06-01T00:00:00.000000,Laptops,475329.9899999999\n2024-06-01T00:00:00.000000,Monitors,101291.32999999999\n2024-06-01T00:00:00.000000,Phones,215661.17\n2024-07-01T00:00:00.000000,Accessories,14603.420000000011\n2024-07-01T00:00:00.000000,Audio,40223.31999999996\n2024-07-01T00:00:00.000000,Laptops,547278.52\n2024-07-01T00:00:00.000000,Monitors,98710.70999999996\n2024-07-01T00:00:00.000000,Phones,181965.31999999995\n2024-08-01T00:00:00.000000,Accessories,12593.550000000007\n2024-08-01T00:00:00.000000,Audio,49363.27999999998\n2024-08-01T00:00:00.000000,Laptops,506814.93000000005\n2024-08-01T00:00:00.000000,Monitors,96675.33\n2024-08-01T00:00:00.000000,Phones,234774.46000000014\n2024-09-01T00:00:00.000000,Accessories,11823.550000000003\n2024-09-01T00:00:00.000000,Audio,40151.01999999997\n2024-09-01T00:00:00.000000,Laptops,470133.62000000064\n2024-09-01T00:00:00.000000,Monitors,103674.35999999997\n2024-09-01T00:00:00.000000,Phones,160300.96000000002\n2024-10-01T00:00:00.000000,Accessories,11277.52\n2024-10-01T00:00:00.000000,Audio,52301.45000000002\n2024-10-01T00:00:00.000000,Laptops,526621.2500000003\n2024-10-01T00:00:00.000000,Monitors,108998.93999999989\n2024-10-01T00:00:00.000000,Phones,185344.81000000003\n2024-11-01T00:00:00.000000,Accessories,11527.960000000005\n2024-11-01T00:00:00.000000,Audio,40348.87999999998\n2024-11-01T00:00:00.000000,Laptops,484399.03000000014\n2024-11-01T00:00:00.000000,Monitors,98696.4599999999\n2024-11-01T00:00:00.000000,Phones,192173.64000000004\n2024-12-01T00:00:00.000000,Accessories,12237.83\n2024-12-01T00:00:00.000000,Audio,43946.059999999976\n2024-12-01T00:00:00.000000,Laptops,489506.5100000004\n2024-12-01T00:00:00.000000,Monitors,107541.76999999997\n2024-12-01T00:00:00.000000,Phones,207699.66999999998\n2025-01-01T00:00:00.000000,Accessories,11310.029999999995\n2025-01-01T00:00:00.000000,Audio,46313.929999999964\n2025-01-01T00:00:00.000000,Laptops,515866.7300000001\n2025-01-01T00:00:00.000000,Monitors,109676.75\n2025-01-01T00:00:00.000000,Phones,191007.62000000002\n2025-02-01T00:00:00.000000,Accessories,9799.820000000003\n2025-02-01T00:00:00.000000,Audio,30810.12999999999\n2025-02-01T00:00:00.000000,Laptops,467904.7799999998\n2025-02-01T00:00:00.000000,Monitors,92327.08999999997\n2025-02-01T00:00:00.000000,Phones,170002.70000000007\n2025-03-01T00:00:00.000000,Accessories,12590.42000000001\n2025-03-01T00:00:00.000000,Audio,47408.02999999997\n2025-03-01T00:00:00.000000,Laptops,461893.06\n2025-03-01T00:00:00.000000,Monitors,99593.20000000004\n2025-03-01T00:00:00.000000,Phones,206079.80999999997\n2025-04-01T00:00:00.000000,Accessories,11806.180000000006\n2025-04-01T00:00:00.000000,Audio,43807.26999999997\n2025-04-01T00:00:00.000000,Laptops,566869.62\n2025-04-01T00:00:00.000000,Monitors,108678.51\n2025-04-01T00:00:00.000000,Phones,159547.02999999997\n2025-05-01T00:00:00.000000,Accessories,11286.51000000001\n2025-05-01T00:00:00.000000,Audio,43310.979999999945\n2025-05-01T00:00:00.000000,Laptops,470285.97000000003\n2025-05-01T00:00:00.000000,Monitors,117836.77000000003\n2025-05-01T00:00:00.000000,Phones,186099.01000000007\n2025-06-01T00:00:00.000000,Accessories,12993.460000000003\n2025-06-01T00:00:00.000000,Audio,39323.41999999999\n2025-06-01T00:00:00.000000,Laptops,460593.97\n2025-06-01T00:00:00.000000,Monitors,100096.55000000002\n2025-06-01T00:00:00.000000,Phones,162432.53\n2025-07-01T00:00:00.000000,Accessories,11457.580000000005\n2025-07-01T00:00:00.000000,Audio,42668.269999999975\n2025-07-01T00:00:00.000000,Laptops,506242.64000000036\n2025-07-01T00:00:00.000000,Monitors,99895.75999999998\n2025-07-01T00:00:00.000000,Phones,206134.02000000002\n2025-08-01T00:00:00.000000,Accessories,10352.890000000003\n2025-08-01T00:00:00.000000,Audio,45502.24999999995\n2025-08-01T00:00:00.000000,Laptops,599102.3600000001\n2025-08-01T00:00:00.000000,Monitors,95687.51000000004\n2025-08-01T00:00:00.000000,Phones,235170.34000000008\n2025-09-01T00:00:00.000000,Accessories,11451.609999999995\n2025-09-01T00:00:00.000000,Audio,48775.49999999997\n2025-09-01T00:00:00.000000,Laptops,404500.1600000001\n2025-09-01T00:00:00.000000,Monitors,100867.58999999988\n2025-09-01T00:00:00.000000,Phones,192231.68999999997\n2025-10-01T00:00:00.000000,Accessories,9513.499999999995\n2025-10-01T00:00:00.000000,Audio,46990.90999999997\n2025-10-01T00:00:00.000000,Laptops,546329.9600000003\n2025-10-01T00:00:00.000000,Monitors,112081.10999999991\n2025-10-01T00:00:00.000000,Phones,178624.68000000002\n2025-11-01T00:00:00.000000,Accessories,1288.38\n2025-11-01T00:00:00.000000,Audio,4102.44\n2025-11-01T00:00:00.000000,Laptops,17738.4\n2025-11-01T00:00:00.000000,Monitors,3177.7699999999995\n2025-11-01T00:00:00.000000,Phones,13639.96\n"
+  },
+  {
+   "question": "Number of employees by city",
+   "kind": "example",
+   "source": "data/test/lake",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.1,
+   "sql": "SELECT e.city AS city, COUNT(*) AS employee_count\nFROM employees e\nGROUP BY 1\nORDER BY 1",
+   "error": null,
+   "n_rows": 4,
+   "columns": [
+    "city",
+    "employee_count"
+   ],
+   "csv": "city,employee_count\nBangkok,36\nChiang Mai,27\nSingapore,26\nTokyo,31\n",
+   "full": "city,employee_count\nBangkok,36\nChiang Mai,27\nSingapore,26\nTokyo,31\n"
+  },
+  {
+   "question": "How many employees were hired each year in Bangkok?",
+   "kind": "example",
+   "source": "data/test/lake",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.4,
+   "sql": "SELECT year(e.hire_date) AS hire_year, COUNT(*) AS employee_count\nFROM employees e\nWHERE e.city = 'Bangkok'\nGROUP BY 1\nORDER BY 1",
+   "error": null,
+   "n_rows": 7,
+   "columns": [
+    "hire_year",
+    "employee_count"
+   ],
+   "csv": "hire_year,employee_count\n2019,6\n2020,3\n2021,6\n2022,8\n2023,1\n2024,10\n2025,2\n",
+   "full": "hire_year,employee_count\n2019,6\n2020,3\n2021,6\n2022,8\n2023,1\n2024,10\n2025,2\n"
+  },
+  {
+   "question": "Average monthly salary by department, highest first",
+   "kind": "example",
+   "source": "data/test/lake",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.6,
+   "sql": "SELECT d.department_name AS department, AVG(e.monthly_salary) AS avg_monthly_salary\nFROM employees e JOIN departments d ON e.department_id = d.department_id\nGROUP BY 1\nORDER BY 2 DESC",
+   "error": null,
+   "n_rows": 5,
+   "columns": [
+    "department",
+    "avg_monthly_salary"
+   ],
+   "csv": "department,avg_monthly_salary\nSupport,127558.82352941176\nMarketing,114633.33333333333\nSales,112765.625\nEngineering,109448.97959183673\nFinance,99500.0\n",
+   "full": "department,avg_monthly_salary\nSupport,127558.82352941176\nMarketing,114633.33333333333\nSales,112765.625\nEngineering,109448.97959183673\nFinance,99500.0\n"
+  },
+  {
+   "question": "Total hours worked per month in 2026",
+   "kind": "example",
+   "source": "data/test/lake",
+   "success": true,
+   "attempts": 2,
+   "seconds": 3.6,
+   "sql": "SELECT monthname(a.work_date) AS month, SUM(a.hours_worked) AS total_hours\nFROM attendance a\nWHERE year(a.work_date) = 2026\nGROUP BY 1, month(a.work_date)\nORDER BY month(a.work_date)",
+   "error": null,
+   "n_rows": 6,
+   "columns": [
+    "month",
+    "total_hours"
+   ],
+   "csv": "month,total_hours\nJanuary,9894.6\nFebruary,9847.599999999995\nMarch,9896.6\nApril,9929.300000000008\nMay,9927.799999999996\nJune,9980.399999999996\n",
+   "full": "month,total_hours\nJanuary,9894.6\nFebruary,9847.599999999995\nMarch,9896.6\nApril,9929.300000000008\nMay,9927.799999999996\nJune,9980.399999999996\n"
+  },
+  {
+   "question": "Average hours worked per day by city",
+   "kind": "example",
+   "source": "data/test/lake",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.5,
+   "sql": "SELECT e.city AS city, AVG(a.hours_worked) AS avg_hours_per_day\nFROM attendance a JOIN employees e ON a.employee_id = e.employee_id\nGROUP BY 1\nORDER BY 1",
+   "error": null,
+   "n_rows": 4,
+   "columns": [
+    "city",
+    "avg_hours_per_day"
+   ],
+   "csv": "city,avg_hours_per_day\nBangkok,8.27064814814815\nChiang Mai,8.237160493827156\nSingapore,8.299166666666661\nTokyo,8.236989247311824\n",
+   "full": "city,avg_hours_per_day\nBangkok,8.27064814814815\nChiang Mai,8.237160493827156\nSingapore,8.299166666666661\nTokyo,8.236989247311824\n"
+  },
+  {
+   "question": "Total invoiced amount by customer",
+   "kind": "example",
+   "source": "data/test/warehouse.duckdb",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.2,
+   "sql": "SELECT i.customer AS customer, SUM(i.amount) AS total_invoiced\nFROM invoices i\nGROUP BY 1\nORDER BY 1",
+   "error": null,
+   "n_rows": 6,
+   "columns": [
+    "customer",
+    "total_invoiced"
+   ],
+   "csv": "customer,total_invoiced\nAcme Co,7871603.16\nBlue Ocean Ltd,8033638.000000001\nKanto Labs,8706944.909999998\nLotus Foods,9355980.049999999\nNorthwind,7557422.899999999\nSiam Retail,9906099.069999998\n",
+   "full": "customer,total_invoiced\nAcme Co,7871603.16\nBlue Ocean Ltd,8033638.000000001\nKanto Labs,8706944.909999998\nLotus Foods,9355980.049999999\nNorthwind,7557422.899999999\nSiam Retail,9906099.069999998\n"
+  },
+  {
+   "question": "Monthly invoiced amount by issue_date",
+   "kind": "example",
+   "source": "data/test/warehouse.duckdb",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.3,
+   "sql": "SELECT date_trunc('month', i.issue_date) AS issue_month, SUM(i.amount) AS invoiced_amount\nFROM invoices i\nGROUP BY 1\nORDER BY 1",
+   "error": null,
+   "n_rows": 22,
+   "columns": [
+    "issue_month",
+    "invoiced_amount"
+   ],
+   "csv": "issue_month,invoiced_amount\n2025-01-01T00:00:00.000000,2072376.6700000002\n2025-02-01T00:00:00.000000,2573128.73\n2025-03-01T00:00:00.000000,2637309.0599999996\n2025-04-01T00:00:00.000000,3701331.45\n2025-05-01T00:00:00.000000,2367659.8600000003\n2025-06-01T00:00:00.000000,1109563.13\n2025-07-01T00:00:00.000000,1114714.7899999998\n2025-08-01T00:00:00.000000,2284576.2\n2025-09-01T00:00:00.000000,2998708.5300000007\n2025-10-01T00:00:00.000000,1831569.2799999998\n2025-11-01T00:00:00.000000,3831189.1700000004\n2025-12-01T00:00:00.000000,2340074.03\n2026-01-01T00:00:00.000000,3702307.1\n2026-02-01T00:00:00.000000,3636773.28\n2026-03-01T00:00:00.000000,2343853.29\n2026-04-01T00:00:00.000000,2539378.25\n2026-05-01T00:00:00.000000,1950222.65\n2026-06-01T00:00:00.000000,2228029.5999999996\n2026-07-01T00:00:00.000000,1233962.8199999998\n2026-08-01T00:00:00.000000,1707787.5200000003\n2026-09-01T00:00:00.000000,3075874.27\n2026-10-01T00:00:00.000000,151298.41\n",
+   "full": "issue_month,invoiced_amount\n2025-01-01T00:00:00.000000,2072376.6700000002\n2025-02-01T00:00:00.000000,2573128.73\n2025-03-01T00:00:00.000000,2637309.0599999996\n2025-04-01T00:00:00.000000,3701331.45\n2025-05-01T00:00:00.000000,2367659.8600000003\n2025-06-01T00:00:00.000000,1109563.13\n2025-07-01T00:00:00.000000,1114714.7899999998\n2025-08-01T00:00:00.000000,2284576.2\n2025-09-01T00:00:00.000000,2998708.5300000007\n2025-10-01T00:00:00.000000,1831569.2799999998\n2025-11-01T00:00:00.000000,3831189.1700000004\n2025-12-01T00:00:00.000000,2340074.03\n2026-01-01T00:00:00.000000,3702307.1\n2026-02-01T00:00:00.000000,3636773.28\n2026-03-01T00:00:00.000000,2343853.29\n2026-04-01T00:00:00.000000,2539378.25\n2026-05-01T00:00:00.000000,1950222.65\n2026-06-01T00:00:00.000000,2228029.5999999996\n2026-07-01T00:00:00.000000,1233962.8199999998\n2026-08-01T00:00:00.000000,1707787.5200000003\n2026-09-01T00:00:00.000000,3075874.27\n2026-10-01T00:00:00.000000,151298.41\n"
+  },
+  {
+   "question": "Which invoices have no payment at all?",
+   "kind": "example",
+   "source": "data/test/warehouse.duckdb",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.2,
+   "sql": "SELECT i.invoice_id, i.customer FROM invoices i WHERE NOT EXISTS (SELECT 1 FROM payments p WHERE p.invoice_id = i.invoice_id) ORDER BY 1",
+   "error": null,
+   "n_rows": 39,
+   "columns": [
+    "invoice_id",
+    "customer"
+   ],
+   "csv": "invoice_id,customer\n4,Siam Retail\n6,Lotus Foods\n30,Acme Co\n32,Lotus Foods\n33,Northwind\n41,Kanto Labs\n74,Blue Ocean Ltd\n86,Kanto Labs\n90,Lotus Foods\n91,Northwind\n97,Lotus Foods\n102,Northwind\n104,Siam Retail\n112,Siam Retail\n153,Blue Ocean Ltd\n165,Lotus Foods\n179,Lotus Foods\n192,Blue Ocean Ltd\n208,Acme Co\n211,Blue Ocean Ltd\n220,Lotus Foods\n229,Siam Retail\n232,Northwind\n236,Kanto Labs\n247,Kanto Labs\n261,Kanto Labs\n270,Northwind\n289,Kanto Labs\n294,Lotus Foods\n295,Northwind\n",
+   "full": "invoice_id,customer\n4,Siam Retail\n6,Lotus Foods\n30,Acme Co\n32,Lotus Foods\n33,Northwind\n41,Kanto Labs\n74,Blue Ocean Ltd\n86,Kanto Labs\n90,Lotus Foods\n91,Northwind\n97,Lotus Foods\n102,Northwind\n104,Siam Retail\n112,Siam Retail\n153,Blue Ocean Ltd\n165,Lotus Foods\n179,Lotus Foods\n192,Blue Ocean Ltd\n208,Acme Co\n211,Blue Ocean Ltd\n220,Lotus Foods\n229,Siam Retail\n232,Northwind\n236,Kanto Labs\n247,Kanto Labs\n261,Kanto Labs\n270,Northwind\n289,Kanto Labs\n294,Lotus Foods\n295,Northwind\n298,Acme Co\n315,Kanto Labs\n324,Lotus Foods\n325,Lotus Foods\n328,Northwind\n336,Lotus Foods\n363,Siam Retail\n392,Acme Co\n397,Lotus Foods\n"
+  },
+  {
+   "question": "Outstanding balance by customer: invoice amount minus payments",
+   "kind": "example",
+   "source": "data/test/warehouse.duckdb",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.8,
+   "sql": "SELECT i.customer AS customer, SUM(i.amount) AS invoice_amount, SUM(p.amount) AS payments, SUM(i.amount) - SUM(p.amount) AS outstanding_balance FROM invoices i LEFT JOIN payments p ON p.invoice_id = i.invoice_id GROUP BY 1 ORDER BY 3 DESC",
+   "error": null,
+   "n_rows": 6,
+   "columns": [
+    "customer",
+    "invoice_amount",
+    "payments",
+    "outstanding_balance"
+   ],
+   "csv": "customer,invoice_amount,payments,outstanding_balance\nSiam Retail,9906099.069999998,8224754.320000001,1681344.7499999972\nKanto Labs,8706944.909999998,7696073.549999998,1010871.3600000003\nBlue Ocean Ltd,8033638.000000001,7346143.900000001,687494.0999999996\nAcme Co,7871603.16,6941584.920000002,930018.2399999984\nLotus Foods,9355980.049999999,6706091.859999999,2649888.1899999995\nNorthwind,7557422.899999999,6498627.599999999,1058795.3000000007\n",
+   "full": "customer,invoice_amount,payments,outstanding_balance\nSiam Retail,9906099.069999998,8224754.320000001,1681344.7499999972\nKanto Labs,8706944.909999998,7696073.549999998,1010871.3600000003\nBlue Ocean Ltd,8033638.000000001,7346143.900000001,687494.0999999996\nAcme Co,7871603.16,6941584.920000002,930018.2399999984\nLotus Foods,9355980.049999999,6706091.859999999,2649888.1899999995\nNorthwind,7557422.899999999,6498627.599999999,1058795.3000000007\n"
+  },
+  {
+   "question": "Total Closed Won deal amount by owner",
+   "kind": "example",
+   "source": "data/test/crm.sqlite",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.3,
+   "sql": "SELECT d.owner AS owner, SUM(d.amount) AS total_amount\nFROM deals d\nWHERE d.stage = 'Closed Won'\nGROUP BY 1\nORDER BY 1",
+   "error": null,
+   "n_rows": 4,
+   "columns": [
+    "owner",
+    "total_amount"
+   ],
+   "csv": "owner,total_amount\nKen,31750067.010000005\nMai,20970695.74\nNat,24904251.140000004\nPloy,19906506.659999996\n",
+   "full": "owner,total_amount\nKen,31750067.010000005\nMai,20970695.74\nNat,24904251.140000004\nPloy,19906506.659999996\n"
+  },
+  {
+   "question": "Number of deals by stage",
+   "kind": "example",
+   "source": "data/test/crm.sqlite",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.1,
+   "sql": "SELECT dl.stage AS stage, COUNT(*) AS deal_count\nFROM deals dl\nGROUP BY 1\nORDER BY 1",
+   "error": null,
+   "n_rows": 5,
+   "columns": [
+    "stage",
+    "deal_count"
+   ],
+   "csv": "stage,deal_count\nClosed Lost,56\nClosed Won,64\nNegotiation,56\nProposal,60\nProspecting,64\n",
+   "full": "stage,deal_count\nClosed Lost,56\nClosed Won,64\nNegotiation,56\nProposal,60\nProspecting,64\n"
+  },
+  {
+   "question": "Number of deals by industry and stage",
+   "kind": "example",
+   "source": "data/test/crm.sqlite",
+   "success": true,
+   "attempts": 2,
+   "seconds": 2.7,
+   "sql": "SELECT d.stage AS stage, COUNT(*) AS deal_count\nFROM deals d JOIN accounts a ON d.account_id = a.account_id\nGROUP BY 1\nORDER BY 1",
+   "error": null,
+   "n_rows": 5,
+   "columns": [
+    "stage",
+    "deal_count"
+   ],
+   "csv": "stage,deal_count\nClosed Lost,56\nClosed Won,64\nNegotiation,56\nProposal,60\nProspecting,64\n",
+   "full": "stage,deal_count\nClosed Lost,56\nClosed Won,64\nNegotiation,56\nProposal,60\nProspecting,64\n"
+  },
+  {
+   "question": "Total Closed Won deal amount by account country",
+   "kind": "example",
+   "source": "data/test/crm.sqlite",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.5,
+   "sql": "SELECT a.country AS country, SUM(dl.amount) AS total_amount\nFROM deals dl JOIN accounts a ON dl.account_id = a.account_id\nWHERE dl.stage = 'Closed Won'\nGROUP BY 1\nORDER BY 1",
+   "error": null,
+   "n_rows": 5,
+   "columns": [
+    "country",
+    "total_amount"
+   ],
+   "csv": "country,total_amount\nIndonesia,17995997.4\nJapan,7131978.39\nSingapore,35634733.1\nThailand,21625468.02\nVietnam,15143343.639999999\n",
+   "full": "country,total_amount\nIndonesia,17995997.4\nJapan,7131978.39\nSingapore,35634733.1\nThailand,21625468.02\nVietnam,15143343.639999999\n"
+  },
+  {
+   "question": "How many tickets are there per channel?",
+   "kind": "example",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.1,
+   "sql": "SELECT t.channel AS channel, COUNT(*) AS ticket_count\nFROM support_tickets t\nGROUP BY 1\nORDER BY 1",
+   "error": null,
+   "n_rows": 4,
+   "columns": [
+    "channel",
+    "ticket_count"
+   ],
+   "csv": "channel,ticket_count\nchat,128\nemail,124\nline,124\nphone,124\n",
+   "full": "channel,ticket_count\nchat,128\nemail,124\nline,124\nphone,124\n"
+  },
+  {
+   "question": "Average resolution hours by priority",
+   "kind": "example",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.2,
+   "sql": "SELECT t.priority AS priority, AVG(t.resolution_hours) AS avg_resolution_hours\nFROM support_tickets t\nGROUP BY 1\nORDER BY 1",
+   "error": null,
+   "n_rows": 4,
+   "columns": [
+    "priority",
+    "avg_resolution_hours"
+   ],
+   "csv": "priority,avg_resolution_hours\nhigh,18.648799999999994\nlow,19.792957746478876\nmedium,18.31538461538462\nurgent,19.615533980582526\n",
+   "full": "priority,avg_resolution_hours\nhigh,18.648799999999994\nlow,19.792957746478876\nmedium,18.31538461538462\nurgent,19.615533980582526\n"
+  },
+  {
+   "question": "Average CSAT score by channel, highest first",
+   "kind": "example",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.3,
+   "sql": "SELECT t.channel AS channel, AVG(t.csat_score) AS avg_csat\nFROM support_tickets t\nGROUP BY 1\nORDER BY 2 DESC",
+   "error": null,
+   "n_rows": 4,
+   "columns": [
+    "channel",
+    "avg_csat"
+   ],
+   "csv": "channel,avg_csat\nline,3.064516129032258\nemail,2.975806451612903\nchat,2.90625\nphone,2.8951612903225805\n",
+   "full": "channel,avg_csat\nline,3.064516129032258\nemail,2.975806451612903\nchat,2.90625\nphone,2.8951612903225805\n"
+  },
+  {
+   "question": "Number of tickets opened per month by opened_date",
+   "kind": "example",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.2,
+   "sql": "SELECT month(t.opened_date) AS opened_month, COUNT(*) AS ticket_count\nFROM support_tickets t\nGROUP BY 1\nORDER BY 1",
+   "error": null,
+   "n_rows": 10,
+   "columns": [
+    "opened_month",
+    "ticket_count"
+   ],
+   "csv": "opened_month,ticket_count\n1,48\n2,51\n3,50\n4,46\n5,54\n6,56\n7,73\n8,33\n9,41\n10,48\n",
+   "full": "opened_month,ticket_count\n1,48\n2,51\n3,50\n4,46\n5,54\n6,56\n7,73\n8,33\n9,41\n10,48\n"
+  },
+  {
+   "question": "Monthly average resolution hours by priority using opened_date",
+   "kind": "example",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.7,
+   "sql": "SELECT date_trunc('month', t.opened_date) AS opened_month, t.priority AS priority, AVG(t.resolution_hours) AS avg_resolution_hours\nFROM support_tickets t\nGROUP BY 1, 2\nORDER BY 1, 2",
+   "error": null,
+   "n_rows": 40,
+   "columns": [
+    "opened_month",
+    "priority",
+    "avg_resolution_hours"
+   ],
+   "csv": "opened_month,priority,avg_resolution_hours\n2026-01-01T00:00:00.000000,high,19.7875\n2026-01-01T00:00:00.000000,low,25.710526315789476\n2026-01-01T00:00:00.000000,medium,17.610000000000003\n2026-01-01T00:00:00.000000,urgent,15.363636363636367\n2026-02-01T00:00:00.000000,high,16.454545454545453\n2026-02-01T00:00:00.000000,low,12.833333333333334\n2026-02-01T00:00:00.000000,medium,11.17727272727273\n2026-02-01T00:00:00.000000,urgent,18.133333333333333\n2026-03-01T00:00:00.000000,high,23.24166666666667\n2026-03-01T00:00:00.000000,low,19.226666666666667\n2026-03-01T00:00:00.000000,medium,27.366666666666664\n2026-03-01T00:00:00.000000,urgent,27.387500000000003\n2026-04-01T00:00:00.000000,high,20.579999999999995\n2026-04-01T00:00:00.000000,low,14.008333333333331\n2026-04-01T00:00:00.000000,medium,13.185714285714289\n2026-04-01T00:00:00.000000,urgent,14.84\n2026-05-01T00:00:00.000000,high,14.283333333333337\n2026-05-01T00:00:00.000000,low,21.293333333333333\n2026-05-01T00:00:00.000000,medium,13.857142857142858\n2026-05-01T00:00:00.000000,urgent,18.25384615384615\n2026-06-01T00:00:00.000000,high,27.83571428571429\n2026-06-01T00:00:00.000000,low,22.16111111111111\n2026-06-01T00:00:00.000000,medium,19.55\n2026-06-01T00:00:00.000000,urgent,21.041666666666664\n2026-07-01T00:00:00.000000,high,11.62857142857143\n2026-07-01T00:00:00.000000,low,19.792307692307695\n2026-07-01T00:00:00.000000,medium,18.235714285714284\n2026-07-01T00:00:00.000000,urgent,21.12777777777778\n2026-08-01T00:00:00.000000,high,14.79090909090909\n2026-08-01T00:00:00.000000,low,25.249999999999996\n",
+   "full": "opened_month,priority,avg_resolution_hours\n2026-01-01T00:00:00.000000,high,19.7875\n2026-01-01T00:00:00.000000,low,25.710526315789476\n2026-01-01T00:00:00.000000,medium,17.610000000000003\n2026-01-01T00:00:00.000000,urgent,15.363636363636367\n2026-02-01T00:00:00.000000,high,16.454545454545453\n2026-02-01T00:00:00.000000,low,12.833333333333334\n2026-02-01T00:00:00.000000,medium,11.17727272727273\n2026-02-01T00:00:00.000000,urgent,18.133333333333333\n2026-03-01T00:00:00.000000,high,23.24166666666667\n2026-03-01T00:00:00.000000,low,19.226666666666667\n2026-03-01T00:00:00.000000,medium,27.366666666666664\n2026-03-01T00:00:00.000000,urgent,27.387500000000003\n2026-04-01T00:00:00.000000,high,20.579999999999995\n2026-04-01T00:00:00.000000,low,14.008333333333331\n2026-04-01T00:00:00.000000,medium,13.185714285714289\n2026-04-01T00:00:00.000000,urgent,14.84\n2026-05-01T00:00:00.000000,high,14.283333333333337\n2026-05-01T00:00:00.000000,low,21.293333333333333\n2026-05-01T00:00:00.000000,medium,13.857142857142858\n2026-05-01T00:00:00.000000,urgent,18.25384615384615\n2026-06-01T00:00:00.000000,high,27.83571428571429\n2026-06-01T00:00:00.000000,low,22.16111111111111\n2026-06-01T00:00:00.000000,medium,19.55\n2026-06-01T00:00:00.000000,urgent,21.041666666666664\n2026-07-01T00:00:00.000000,high,11.62857142857143\n2026-07-01T00:00:00.000000,low,19.792307692307695\n2026-07-01T00:00:00.000000,medium,18.235714285714284\n2026-07-01T00:00:00.000000,urgent,21.12777777777778\n2026-08-01T00:00:00.000000,high,14.79090909090909\n2026-08-01T00:00:00.000000,low,25.249999999999996\n2026-08-01T00:00:00.000000,medium,39.01666666666666\n2026-08-01T00:00:00.000000,urgent,32.050000000000004\n2026-09-01T00:00:00.000000,high,27.075\n2026-09-01T00:00:00.000000,low,21.540000000000003\n2026-09-01T00:00:00.000000,medium,17.188888888888886\n2026-09-01T00:00:00.000000,urgent,24.28888888888889\n2026-10-01T00:00:00.000000,high,21.91818181818182\n2026-10-01T00:00:00.000000,low,12.190000000000001\n2026-10-01T00:00:00.000000,medium,20.8\n2026-10-01T00:00:00.000000,urgent,11.423076923076922\n"
+  },
+  {
+   "question": "Top 5 slowest tickets with their channel and priority",
+   "kind": "example",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.4,
+   "sql": "SELECT t.ticket_id, t.channel, t.priority, t.resolution_hours FROM support_tickets t QUALIFY ROW_NUMBER() OVER (ORDER BY t.resolution_hours DESC) <= 5 ORDER BY t.resolution_hours DESC",
+   "error": null,
+   "n_rows": 5,
+   "columns": [
+    "ticket_id",
+    "channel",
+    "priority",
+    "resolution_hours"
+   ],
+   "csv": "ticket_id,channel,priority,resolution_hours\n239,phone,high,163.3\n255,email,high,97.4\n71,line,low,94.7\n77,phone,low,82.2\n457,line,low,75.1\n",
+   "full": "ticket_id,channel,priority,resolution_hours\n239,phone,high,163.3\n255,email,high,97.4\n71,line,low,94.7\n77,phone,low,82.2\n457,line,low,75.1\n"
+  },
+  {
+   "question": "Which priority has the most tickets resolved in under 4 hours?",
+   "kind": "example",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.3,
+   "sql": "SELECT t.priority AS priority, COUNT(*) AS ticket_count\nFROM support_tickets t\nWHERE t.resolution_hours < 4\nGROUP BY 1\nORDER BY 1",
+   "error": null,
+   "n_rows": 4,
+   "columns": [
+    "priority",
+    "ticket_count"
+   ],
+   "csv": "priority,ticket_count\nhigh,21\nlow,25\nmedium,20\nurgent,13\n",
+   "full": "priority,ticket_count\nhigh,21\nlow,25\nmedium,20\nurgent,13\n"
+  },
+  {
+   "question": "Total sessions by page, highest first",
+   "kind": "example",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.2,
+   "sql": "SELECT w.page AS page, SUM(w.sessions) AS total_sessions\nFROM web_traffic w\nGROUP BY 1\nORDER BY 2 DESC",
+   "error": null,
+   "n_rows": 5,
+   "columns": [
+    "page",
+    "total_sessions"
+   ],
+   "csv": "page,total_sessions\n/pricing,174189\n/signup,166549\n/docs,165318\n/,161209\n/blog,159828\n",
+   "full": "page,total_sessions\n/pricing,174189\n/signup,166549\n/docs,165318\n/,161209\n/blog,159828\n"
+  },
+  {
+   "question": "Total sessions by source",
+   "kind": "example",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.1,
+   "sql": "SELECT w.source AS source, SUM(w.sessions) AS total_sessions\nFROM web_traffic w\nGROUP BY 1\nORDER BY 1",
+   "error": null,
+   "n_rows": 5,
+   "columns": [
+    "source",
+    "total_sessions"
+   ],
+   "csv": "source,total_sessions\ndirect,162360\nfacebook,166517\ngoogle,157751\nline,172543\nnewsletter,167922\n",
+   "full": "source,total_sessions\ndirect,162360\nfacebook,166517\ngoogle,157751\nline,172543\nnewsletter,167922\n"
+  },
+  {
+   "question": "Average bounce rate by page",
+   "kind": "example",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.2,
+   "sql": "SELECT w.page AS page, AVG(w.bounce_rate) AS avg_bounce_rate\nFROM web_traffic w\nGROUP BY 1\nORDER BY 1",
+   "error": null,
+   "n_rows": 5,
+   "columns": [
+    "page",
+    "avg_bounce_rate"
+   ],
+   "csv": "page,avg_bounce_rate\n/,0.4969444444444448\n/blog,0.5178611111111117\n/docs,0.5084444444444447\n/pricing,0.49319444444444505\n/signup,0.5009999999999997\n",
+   "full": "page,avg_bounce_rate\n/,0.4969444444444448\n/blog,0.5178611111111117\n/docs,0.5084444444444447\n/pricing,0.49319444444444505\n/signup,0.5009999999999997\n"
+  },
+  {
+   "question": "Daily total sessions by visit_date and source",
+   "kind": "example",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 4,
+   "seconds": 10.2,
+   "sql": "SELECT t.opened_date AS visit_date, w.source, SUM(w.sessions) AS total_sessions FROM web_traffic w JOIN support_tickets t ON w.visit_date = t.opened_date GROUP BY 1, 2 ORDER BY 1, 2",
+   "error": null,
+   "n_rows": 680,
+   "columns": [
+    "visit_date",
+    "source",
+    "total_sessions"
+   ],
+   "csv": "visit_date,source,total_sessions\n2026-01-01,direct,1104\n2026-01-01,facebook,4924\n2026-01-01,google,768\n2026-01-01,line,1022\n2026-01-01,newsletter,1732\n2026-01-02,direct,1531\n2026-01-02,facebook,138\n2026-01-02,google,809\n2026-01-02,line,1176\n2026-01-02,newsletter,317\n2026-01-03,direct,2118\n2026-01-03,facebook,2823\n2026-01-03,google,2025\n2026-01-03,line,1968\n2026-01-03,newsletter,3261\n2026-01-04,direct,1237\n2026-01-04,facebook,260\n2026-01-04,google,787\n2026-01-04,line,297\n2026-01-04,newsletter,554\n2026-01-06,direct,1056\n2026-01-06,google,6699\n2026-01-06,line,4212\n2026-01-06,newsletter,1809\n2026-01-07,direct,1872\n2026-01-07,facebook,898\n2026-01-07,google,1010\n2026-01-07,line,1178\n2026-01-07,newsletter,3462\n2026-01-08,direct,1735\n",
+   "full": "visit_date,source,total_sessions\n2026-01-01,direct,1104\n2026-01-01,facebook,4924\n2026-01-01,google,768\n2026-01-01,line,1022\n2026-01-01,newsletter,1732\n2026-01-02,direct,1531\n2026-01-02,facebook,138\n2026-01-02,google,809\n2026-01-02,line,1176\n2026-01-02,newsletter,317\n2026-01-03,direct,2118\n2026-01-03,facebook,2823\n2026-01-03,google,2025\n2026-01-03,line,1968\n2026-01-03,newsletter,3261\n2026-01-04,direct,1237\n2026-01-04,facebook,260\n2026-01-04,google,787\n2026-01-04,line,297\n2026-01-04,newsletter,554\n2026-01-06,direct,1056\n2026-01-06,google,6699\n2026-01-06,line,4212\n2026-01-06,newsletter,1809\n2026-01-07,direct,1872\n2026-01-07,facebook,898\n2026-01-07,google,1010\n2026-01-07,line,1178\n2026-01-07,newsletter,3462\n2026-01-08,direct,1735\n2026-01-08,google,86\n2026-01-08,line,1587\n2026-01-08,newsletter,790\n2026-01-11,direct,3488\n2026-01-11,facebook,2152\n2026-01-11,line,2314\n2026-01-11,newsletter,2008\n2026-01-12,direct,1018\n2026-01-12,facebook,580\n2026-01-12,google,1162\n2026-01-12,line,1267\n2026-01-12,newsletter,835\n2026-01-13,direct,2144\n2026-01-13,facebook,1682\n2026-01-13,google,1814\n2026-01-13,line,1468\n2026-01-13,newsletter,1662\n2026-01-14,direct,2600\n2026-01-14,google,1372\n2026-01-14,line,886\n2026-01-14,newsletter,4688\n2026-01-15,direct,115\n2026-01-15,facebook,765\n2026-01-15,google,524\n2026-01-15,line,2472\n2026-01-15,newsletter,961\n2026-01-17,facebook,178\n2026-01-17,google,3768\n2026-01-17,line,1348\n2026-01-17,newsletter,3038\n2026-01-18,direct,3620\n2026-01-18,facebook,4146\n2026-01-18,google,718\n2026-01-18,line,1172\n2026-01-18,newsletter,1658\n2026-01-19,direct,6153\n2026-01-19,facebook,279\n2026-01-19,google,1560\n2026-01-19,line,2613\n2026-01-19,newsletter,4677\n2026-01-21,direct,1291\n2026-01-21,facebook,832\n2026-01-21,google,612\n2026-01-21,line,1260\n2026-01-21,newsletter,47\n2026-01-22,direct,2502\n2026-01-22,facebook,537\n2026-01-22,google,1331\n2026-01-22,line,484\n2026-01-22,newsletter,359\n2026-01-23,facebook,4652\n2026-01-23,google,2708\n2026-01-23,line,4484\n2026-01-23,newsletter,6456\n2026-01-24,direct,1052\n2026-01-24,facebook,346\n2026-01-24,google,3104\n2026-01-24,line,2558\n2026-01-24,newsletter,1280\n2026-01-25,direct,2272\n2026-01-25,facebook,6516\n2026-01-25,google,4588\n2026-01-25,line,2372\n2026-01-26,direct,978\n2026-01-26,facebook,1680\n2026-01-26,line,1638\n2026-01-26,newsletter,1248\n2026-01-27,direct,426\n2026-01-27,facebook,1996\n2026-01-27,google,1053\n2026-01-27,line,166\n2026-01-27,newsletter,708\n2026-01-28,direct,1796\n2026-01-28,facebook,908\n2026-01-28,google,1830\n2026-01-28,line,3032\n2026-01-28,newsletter,1466\n2026-01-29,direct,1658\n2026-01-29,facebook,1231\n2026-01-29,google,2438\n2026-01-29,line,508\n2026-01-30,facebook,2988\n2026-01-30,google,1262\n2026-01-30,line,2648\n2026-01-30,newsletter,4190\n2026-01-31,direct,1496\n2026-01-31,facebook,569\n2026-01-31,line,2128\n2026-01-31,newsletter,1603\n2026-02-01,direct,278\n2026-02-01,facebook,1834\n2026-02-01,google,1342\n2026-02-01,line,1650\n2026-02-01,newsletter,5402\n2026-02-02,direct,5096\n2026-02-02,facebook,4756\n2026-02-02,google,1760\n2026-02-02,line,6144\n2026-02-02,newsletter,2236\n2026-02-03,direct,864\n2026-02-03,facebook,679\n2026-02-03,google,942\n2026-02-03,line,1104\n2026-02-03,newsletter,539\n2026-02-05,direct,3861\n2026-02-05,facebook,1629\n2026-02-05,google,1992\n2026-02-05,line,2490\n2026-02-05,newsletter,3183\n2026-02-06,direct,128\n2026-02-06,facebook,2206\n2026-02-06,google,1634\n2026-02-06,line,1430\n2026-02-06,newsletter,2918\n2026-02-08,direct,7290\n2026-02-08,google,750\n2026-02-08,line,1563\n2026-02-08,newsletter,4449\n2026-02-09,direct,823\n2026-02-09,facebook,1381\n2026-02-09,google,636\n2026-02-09,line,1028\n2026-02-09,newsletter,1246\n2026-02-10,direct,2160\n2026-02-10,facebook,8382\n2026-02-10,google,861\n2026-02-10,line,2631\n2026-02-10,newsletter,2466\n2026-02-11,direct,2420\n2026-02-11,facebook,1392\n2026-02-11,google,2018\n2026-02-11,line,1878\n2026-02-11,newsletter,2424\n2026-02-13,direct,311\n2026-02-13,facebook,580\n2026-02-13,google,464\n2026-02-13,line,1380\n2026-02-13,newsletter,741\n2026-02-14,direct,1980\n2026-02-14,facebook,950\n2026-02-14,google,4086\n2026-02-14,newsletter,3362\n2026-02-16,direct,3334\n2026-02-16,facebook,1564\n2026-02-16,google,1216\n2026-02-16,line,1250\n2026-02-16,newsletter,2830\n2026-02-17,direct,4665\n2026-02-17,facebook,1530\n2026-02-17,google,4695\n2026-02-17,line,3395\n2026-02-17,newsletter,1725\n2026-02-18,direct,1076\n2026-02-18,facebook,905\n2026-02-18,line,1063\n2026-02-18,newsletter,1854\n2026-02-19,direct,5476\n2026-02-19,facebook,3532\n2026-02-19,google,556\n2026-02-19,line,3756\n2026-02-19,newsletter,4812\n2026-02-20,direct,1352\n2026-02-20,facebook,5020\n2026-02-20,line,4852\n2026-02-20,newsletter,8112\n2026-02-21,direct,1500\n2026-02-21,google,4980\n2026-02-21,line,321\n2026-02-21,newsletter,3798\n2026-02-22,direct,2398\n2026-02-22,facebook,399\n2026-02-22,line,722\n2026-02-22,newsletter,339\n2026-02-23,direct,1273\n2026-02-23,google,222\n2026-02-23,line,2401\n2026-02-23,newsletter,454\n2026-02-24,direct,3357\n2026-02-24,facebook,2172\n2026-02-24,google,1812\n2026-02-24,line,3534\n2026-02-24,newsletter,2553\n2026-02-25,direct,940\n2026-02-25,facebook,2754\n2026-02-25,line,3234\n2026-02-25,newsletter,1204\n2026-02-27,direct,757\n2026-02-27,facebook,1287\n2026-02-27,google,1215\n2026-02-27,line,523\n2026-02-27,newsletter,597\n2026-03-01,direct,3694\n2026-03-01,facebook,390\n2026-03-01,google,670\n2026-03-01,line,1744\n2026-03-01,newsletter,1622\n2026-03-02,direct,2622\n2026-03-02,facebook,924\n2026-03-02,line,3740\n2026-03-02,newsletter,2714\n2026-03-03,direct,921\n2026-03-03,facebook,603\n2026-03-03,google,1736\n2026-03-03,line,2156\n2026-03-03,newsletter,414\n2026-03-04,direct,1974\n2026-03-04,facebook,926\n2026-03-04,google,1613\n2026-03-04,line,105\n2026-03-04,newsletter,573\n2026-03-05,facebook,4776\n2026-03-05,google,1784\n2026-03-05,line,1486\n2026-03-05,newsletter,1478\n2026-03-06,direct,1128\n2026-03-06,facebook,3978\n2026-03-06,google,2222\n2026-03-06,line,2978\n2026-03-06,newsletter,1596\n2026-03-07,direct,56\n2026-03-07,facebook,1284\n2026-03-07,google,3238\n2026-03-07,line,930\n2026-03-07,newsletter,3358\n2026-03-08,direct,2358\n2026-03-08,facebook,861\n2026-03-08,google,2140\n2026-03-08,line,510\n2026-03-09,direct,1466\n2026-03-09,facebook,1226\n2026-03-09,google,3430\n2026-03-09,line,1876\n2026-03-09,newsletter,512\n2026-03-10,direct,3060\n2026-03-10,facebook,5560\n2026-03-10,google,3424\n2026-03-10,line,5476\n2026-03-10,newsletter,580\n2026-03-12,direct,864\n2026-03-12,facebook,3756\n2026-03-12,google,348\n2026-03-12,line,3879\n2026-03-12,newsletter,3372\n2026-03-13,direct,1821\n2026-03-13,facebook,384\n2026-03-13,google,843\n2026-03-13,line,58\n2026-03-13,newsletter,320\n2026-03-14,direct,1299\n2026-03-14,facebook,1052\n2026-03-14,google,950\n2026-03-14,line,1044\n2026-03-14,newsletter,727\n2026-03-15,direct,314\n2026-03-15,facebook,524\n2026-03-15,google,1101\n2026-03-15,line,2362\n2026-03-15,newsletter,533\n2026-03-16,direct,2511\n2026-03-16,facebook,2769\n2026-03-16,google,3570\n2026-03-16,line,1734\n2026-03-16,newsletter,501\n2026-03-17,direct,914\n2026-03-17,facebook,1634\n2026-03-17,google,826\n2026-03-17,line,1378\n2026-03-17,newsletter,1690\n2026-03-18,direct,184\n2026-03-18,facebook,2174\n2026-03-18,google,1274\n2026-03-18,line,2300\n2026-03-18,newsletter,3568\n2026-03-20,direct,922\n2026-03-20,facebook,526\n2026-03-20,google,1358\n2026-03-20,line,1175\n2026-03-20,newsletter,836\n2026-03-21,direct,1917\n2026-03-21,facebook,6975\n2026-03-21,google,3585\n2026-03-21,line,5088\n2026-03-22,direct,497\n2026-03-22,facebook,507\n2026-03-22,google,36\n2026-03-22,line,1255\n2026-03-22,newsletter,963\n2026-03-23,direct,7525\n2026-03-23,facebook,1255\n2026-03-23,google,5080\n2026-03-23,line,4280\n2026-03-23,newsletter,7665\n2026-03-24,direct,985\n2026-03-24,facebook,1311\n2026-03-24,google,1074\n2026-03-24,line,1752\n2026-03-25,direct,1542\n2026-03-25,facebook,921\n2026-03-25,google,2336\n2026-03-25,line,430\n2026-03-25,newsletter,480\n2026-03-26,direct,2640\n2026-03-26,facebook,2020\n2026-03-26,google,750\n2026-03-26,line,1462\n2026-03-26,newsletter,3138\n2026-03-27,direct,1238\n2026-03-27,facebook,796\n2026-03-27,google,874\n2026-03-27,line,1234\n2026-03-30,direct,778\n2026-03-30,facebook,1702\n2026-03-30,google,942\n2026-03-30,line,587\n2026-03-30,newsletter,622\n2026-03-31,direct,94\n2026-03-31,facebook,1660\n2026-03-31,google,1480\n2026-03-31,line,2852\n2026-03-31,newsletter,2026\n2026-04-01,direct,4380\n2026-04-01,facebook,4896\n2026-04-01,line,453\n2026-04-01,newsletter,5640\n2026-04-02,direct,1104\n2026-04-02,facebook,2706\n2026-04-02,google,2402\n2026-04-02,line,1498\n2026-04-02,newsletter,1618\n2026-04-03,direct,1500\n2026-04-03,facebook,1284\n2026-04-03,google,1481\n2026-04-03,line,1592\n2026-04-03,newsletter,1422\n2026-04-06,direct,479\n2026-04-06,facebook,2217\n2026-04-06,google,155\n2026-04-06,line,972\n2026-04-06,newsletter,703\n2026-04-07,direct,147\n2026-04-07,facebook,111\n2026-04-07,google,1636\n2026-04-07,line,605\n2026-04-07,newsletter,1430\n2026-04-09,direct,2178\n2026-04-09,facebook,1704\n2026-04-09,google,1851\n2026-04-09,line,3993\n2026-04-09,newsletter,2313\n2026-04-10,direct,1440\n2026-04-10,google,782\n2026-04-10,line,1171\n2026-04-10,newsletter,1777\n2026-04-11,direct,1716\n2026-04-11,google,1818\n2026-04-11,line,2400\n2026-04-11,newsletter,4179\n2026-04-12,direct,1694\n2026-04-12,facebook,1978\n2026-04-12,google,3068\n2026-04-12,line,1198\n2026-04-12,newsletter,1658\n2026-04-13,direct,568\n2026-04-13,facebook,806\n2026-04-13,google,1552\n2026-04-13,line,609\n2026-04-13,newsletter,1811\n2026-04-14,direct,2037\n2026-04-14,google,162\n2026-04-14,line,6165\n2026-04-14,newsletter,1935\n2026-04-16,direct,1199\n2026-04-16,facebook,2111\n2026-04-16,google,1119\n2026-04-16,line,853\n2026-04-16,newsletter,1327\n2026-04-17,direct,420\n2026-04-17,facebook,1614\n2026-04-17,google,2418\n2026-04-17,line,3628\n2026-04-17,newsletter,2000\n2026-04-18,direct,1440\n2026-04-18,facebook,2228\n2026-04-18,google,4524\n2026-04-18,line,3328\n2026-04-18,newsletter,7916\n2026-04-19,direct,6230\n2026-04-19,facebook,1750\n2026-04-19,google,4130\n2026-04-19,line,6025\n2026-04-19,newsletter,1710\n2026-04-20,direct,722\n2026-04-20,facebook,1489\n2026-04-20,google,521\n2026-04-20,line,480\n2026-04-20,newsletter,964\n2026-04-21,direct,1634\n2026-04-21,facebook,1022\n2026-04-21,google,2388\n2026-04-21,newsletter,1992\n2026-04-25,direct,234\n2026-04-25,facebook,2490\n2026-04-25,google,6348\n2026-04-25,line,309\n2026-04-25,newsletter,3942\n2026-04-27,direct,692\n2026-04-27,facebook,639\n2026-04-27,google,1831\n2026-04-27,newsletter,672\n2026-04-28,direct,3807\n2026-04-28,facebook,4356\n2026-04-28,newsletter,2775\n2026-04-29,direct,2912\n2026-04-29,facebook,1736\n2026-04-29,line,1640\n2026-04-29,newsletter,3014\n2026-04-30,direct,414\n2026-04-30,facebook,745\n2026-04-30,google,845\n2026-04-30,newsletter,1050\n2026-05-01,direct,140\n2026-05-01,facebook,1118\n2026-05-01,google,526\n2026-05-01,line,1473\n2026-05-01,newsletter,532\n2026-05-02,direct,970\n2026-05-02,google,1377\n2026-05-02,line,718\n2026-05-02,newsletter,1040\n2026-05-03,direct,2745\n2026-05-03,facebook,8620\n2026-05-03,google,6105\n2026-05-03,line,10020\n2026-05-03,newsletter,485\n2026-05-04,direct,429\n2026-05-04,facebook,648\n2026-05-04,google,705\n2026-05-04,line,955\n2026-05-04,newsletter,1230\n2026-05-05,direct,334\n2026-05-05,facebook,2274\n2026-05-05,google,2398\n2026-05-05,line,2610\n2026-05-05,newsletter,2882\n2026-05-06,direct,8308\n2026-05-06,facebook,5136\n2026-05-06,line,3624\n2026-05-06,newsletter,1404\n2026-05-07,direct,1128\n2026-05-07,facebook,1102\n2026-05-07,google,4786\n2026-05-07,line,1896\n2026-05-07,newsletter,3358\n2026-05-08,direct,691\n2026-05-08,facebook,1077\n2026-05-08,google,1580\n2026-05-08,line,1208\n2026-05-08,newsletter,585\n2026-05-10,direct,487\n2026-05-10,facebook,1418\n2026-05-10,line,1285\n2026-05-10,newsletter,638\n2026-05-11,direct,4173\n2026-05-11,facebook,4263\n2026-05-11,line,5733\n2026-05-11,newsletter,2379\n2026-05-13,direct,1136\n2026-05-13,facebook,1380\n2026-05-13,google,1158\n2026-05-13,line,1884\n2026-05-13,newsletter,1754\n2026-05-15,direct,2815\n2026-05-15,facebook,2660\n2026-05-15,google,6310\n2026-05-15,line,1365\n2026-05-15,newsletter,9615\n2026-05-16,direct,3083\n2026-05-16,facebook,1658\n2026-05-16,line,957\n2026-05-16,newsletter,871\n2026-05-17,direct,2784\n2026-05-17,facebook,3326\n2026-05-17,google,4136\n2026-05-18,direct,1361\n2026-05-18,facebook,1644\n2026-05-18,google,374\n2026-05-18,newsletter,1895\n2026-05-20,direct,601\n2026-05-20,facebook,448\n2026-05-20,google,853\n2026-05-20,line,2162\n2026-05-20,newsletter,669\n2026-05-21,direct,2050\n2026-05-21,facebook,336\n2026-05-21,google,3074\n2026-05-21,line,1778\n2026-05-21,newsletter,1468\n2026-05-22,direct,1674\n2026-05-22,facebook,641\n2026-05-22,google,823\n2026-05-22,line,1932\n2026-05-22,newsletter,360\n2026-05-24,direct,4174\n2026-05-24,facebook,1440\n2026-05-24,google,1132\n2026-05-24,line,886\n2026-05-24,newsletter,886\n2026-05-25,direct,4650\n2026-05-25,facebook,4731\n2026-05-25,line,2763\n2026-05-25,newsletter,2712\n2026-05-26,direct,3078\n2026-05-26,facebook,2004\n2026-05-26,google,2056\n2026-05-26,line,706\n2026-05-27,direct,2991\n2026-05-27,facebook,6483\n2026-05-27,line,2412\n2026-05-27,newsletter,2601\n2026-05-28,direct,7251\n2026-05-28,google,1803\n2026-05-28,line,573\n2026-05-28,newsletter,3192\n2026-05-29,direct,485\n2026-05-29,facebook,621\n2026-05-29,google,387\n2026-05-29,line,1059\n2026-05-29,newsletter,1118\n2026-05-30,direct,670\n2026-05-30,facebook,2076\n2026-05-30,google,2902\n2026-05-30,line,1604\n2026-05-30,newsletter,1562\n2026-05-31,direct,666\n2026-05-31,facebook,3804\n2026-05-31,google,738\n2026-05-31,line,1450\n2026-05-31,newsletter,1740\n2026-06-01,direct,1953\n2026-06-01,facebook,4404\n2026-06-01,line,4986\n2026-06-01,newsletter,2358\n2026-06-02,direct,4338\n2026-06-02,facebook,6216\n2026-06-02,google,3372\n2026-06-02,line,1710\n2026-06-02,newsletter,9372\n2026-06-04,direct,1593\n2026-06-04,facebook,124\n2026-06-04,google,83\n2026-06-04,line,1670\n2026-06-04,newsletter,892\n2026-06-05,direct,1490\n2026-06-05,facebook,3614\n2026-06-05,google,312\n2026-06-05,line,1648\n2026-06-05,newsletter,2956\n2026-06-06,direct,828\n2026-06-06,facebook,3294\n2026-06-06,google,768\n2026-06-06,line,4956\n2026-06-06,newsletter,5175\n2026-06-07,direct,419\n2026-06-07,facebook,2361\n2026-06-07,google,1207\n2026-06-07,line,541\n2026-06-08,direct,642\n2026-06-08,facebook,634\n2026-06-08,google,810\n2026-06-08,line,1704\n2026-06-08,newsletter,1496\n2026-06-09,direct,570\n2026-06-09,facebook,962\n2026-06-09,google,1116\n2026-06-09,line,1964\n2026-06-09,newsletter,2302\n2026-06-11,direct,566\n2026-06-11,facebook,796\n2026-06-11,google,301\n2026-06-11,line,1336\n2026-06-11,newsletter,66\n2026-06-13,direct,1059\n2026-06-13,facebook,1932\n2026-06-13,google,450\n2026-06-13,line,4149\n2026-06-13,newsletter,4848\n2026-06-14,direct,8544\n2026-06-14,facebook,1020\n2026-06-14,google,1104\n2026-06-14,line,723\n2026-06-14,newsletter,1419\n2026-06-15,direct,180\n2026-06-15,facebook,1684\n2026-06-15,google,878\n2026-06-15,newsletter,5124\n2026-06-16,direct,526\n2026-06-16,facebook,3446\n2026-06-16,google,3864\n2026-06-16,line,1746\n2026-06-16,newsletter,90\n2026-06-17,direct,1043\n2026-06-17,facebook,875\n2026-06-17,google,1288\n2026-06-17,line,581\n2026-06-17,newsletter,1807\n2026-06-19,facebook,558\n2026-06-19,google,1521\n2026-06-19,line,2280\n2026-06-19,newsletter,1843\n2026-06-20,direct,2576\n2026-06-20,facebook,208\n2026-06-20,google,1360\n2026-06-20,line,2706\n2026-06-20,newsletter,3118\n2026-06-21,direct,760\n2026-06-21,facebook,6360\n2026-06-21,google,4288\n2026-06-21,line,4080\n2026-06-21,newsletter,1852\n2026-06-22,direct,3820\n2026-06-22,facebook,4672\n2026-06-22,line,5196\n2026-06-22,newsletter,2352\n2026-06-23,facebook,342\n2026-06-23,google,1387\n2026-06-23,line,992\n2026-06-23,newsletter,65\n2026-06-24,direct,4323\n2026-06-24,google,2673\n2026-06-24,line,1080\n2026-06-24,newsletter,1557\n2026-06-25,direct,874\n2026-06-25,facebook,1427\n2026-06-25,google,723\n2026-06-25,line,951\n2026-06-26,direct,4420\n2026-06-26,facebook,3536\n2026-06-26,google,4164\n2026-06-26,line,3516\n2026-06-26,newsletter,1360\n2026-06-27,direct,1063\n2026-06-27,facebook,130\n2026-06-27,google,1354\n2026-06-27,line,242\n2026-06-27,newsletter,839\n2026-06-28,direct,674\n2026-06-28,facebook,846\n2026-06-28,google,466\n2026-06-28,line,4138\n2026-06-28,newsletter,3598\n"
+  },
+  {
+   "question": "Weekly total sessions by visit_date using date_trunc",
+   "kind": "example",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.3,
+   "sql": "SELECT date_trunc('week', w.visit_date) AS visit_week, SUM(w.sessions) AS total_sessions FROM web_traffic w GROUP BY 1 ORDER BY 1",
+   "error": null,
+   "n_rows": 27,
+   "columns": [
+    "visit_week",
+    "total_sessions"
+   ],
+   "csv": "visit_week,total_sessions\n2025-12-29T00:00:00.000000,15946\n2026-01-05T00:00:00.000000,32921\n2026-01-12T00:00:00.000000,33017\n2026-01-19T00:00:00.000000,31763\n2026-01-26T00:00:00.000000,36837\n2026-02-02T00:00:00.000000,32055\n2026-02-09T00:00:00.000000,33886\n2026-02-16T00:00:00.000000,29955\n2026-02-23T00:00:00.000000,28793\n2026-03-02T00:00:00.000000,37036\n2026-03-09T00:00:00.000000,31276\n2026-03-16T00:00:00.000000,31414\n2026-03-23T00:00:00.000000,33913\n2026-03-30T00:00:00.000000,34675\n2026-04-06T00:00:00.000000,31530\n2026-04-13T00:00:00.000000,32998\n2026-04-20T00:00:00.000000,28759\n2026-04-27T00:00:00.000000,28674\n2026-05-04T00:00:00.000000,33742\n2026-05-11T00:00:00.000000,35802\n2026-05-18T00:00:00.000000,32933\n2026-05-25T00:00:00.000000,30252\n2026-06-01T00:00:00.000000,32253\n2026-06-08T00:00:00.000000,29725\n2026-06-15T00:00:00.000000,35349\n2026-06-22T00:00:00.000000,26720\n2026-06-29T00:00:00.000000,4869\n",
+   "full": "visit_week,total_sessions\n2025-12-29T00:00:00.000000,15946\n2026-01-05T00:00:00.000000,32921\n2026-01-12T00:00:00.000000,33017\n2026-01-19T00:00:00.000000,31763\n2026-01-26T00:00:00.000000,36837\n2026-02-02T00:00:00.000000,32055\n2026-02-09T00:00:00.000000,33886\n2026-02-16T00:00:00.000000,29955\n2026-02-23T00:00:00.000000,28793\n2026-03-02T00:00:00.000000,37036\n2026-03-09T00:00:00.000000,31276\n2026-03-16T00:00:00.000000,31414\n2026-03-23T00:00:00.000000,33913\n2026-03-30T00:00:00.000000,34675\n2026-04-06T00:00:00.000000,31530\n2026-04-13T00:00:00.000000,32998\n2026-04-20T00:00:00.000000,28759\n2026-04-27T00:00:00.000000,28674\n2026-05-04T00:00:00.000000,33742\n2026-05-11T00:00:00.000000,35802\n2026-05-18T00:00:00.000000,32933\n2026-05-25T00:00:00.000000,30252\n2026-06-01T00:00:00.000000,32253\n2026-06-08T00:00:00.000000,29725\n2026-06-15T00:00:00.000000,35349\n2026-06-22T00:00:00.000000,26720\n2026-06-29T00:00:00.000000,4869\n"
+  },
+  {
+   "question": "Which source brings the most sessions to /pricing?",
+   "kind": "example",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.3,
+   "sql": "SELECT w.source, SUM(w.sessions) AS total_sessions FROM web_traffic w WHERE w.page = '/pricing' GROUP BY w.source ORDER BY total_sessions DESC LIMIT 1",
+   "error": null,
+   "n_rows": 1,
+   "columns": [
+    "source",
+    "total_sessions"
+   ],
+   "csv": "source,total_sessions\nline,39040\n",
+   "full": "source,total_sessions\nline,39040\n"
+  },
+  {
+   "question": "Daily sessions trend by source",
+   "kind": "hard",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 3,
+   "seconds": 8.5,
+   "sql": "SELECT t.opened_date AS day, t.channel AS channel, SUM(t.resolution_hours) AS total_resolution_hours, SUM(t.csat_score) AS total_csat_score FROM support_tickets t GROUP BY 1, 2 ORDER BY 1, 2",
+   "error": null,
+   "n_rows": 405,
+   "columns": [
+    "day",
+    "channel",
+    "total_resolution_hours",
+    "total_csat_score"
+   ],
+   "csv": "day,channel,total_resolution_hours,total_csat_score\n2026-01-01,line,9.7,4\n2026-01-01,phone,23.3,4\n2026-01-02,email,51.8,5\n2026-01-03,line,47.8,4\n2026-01-03,phone,36.9,9\n2026-01-04,line,14.4,5\n2026-01-06,email,4.0,2\n2026-01-06,line,39.7,3\n2026-01-07,chat,28.4,3\n2026-01-07,email,1.3,2\n2026-01-08,phone,82.2,4\n2026-01-11,phone,26.3,8\n2026-01-12,email,4.8,2\n2026-01-13,chat,7.7,2\n2026-01-13,phone,29.1,1\n2026-01-14,email,14.4,9\n2026-01-15,email,3.6,3\n2026-01-17,chat,21.5,9\n2026-01-18,chat,69.8,4\n2026-01-19,line,92.4,9\n2026-01-21,phone,11.5,4\n2026-01-22,line,2.2,2\n2026-01-23,chat,18.8,2\n2026-01-23,email,26.799999999999997,4\n2026-01-23,line,27.7,2\n2026-01-24,chat,4.8,4\n2026-01-24,phone,36.5,5\n2026-01-25,chat,30.8,10\n2026-01-25,email,6.9,5\n2026-01-25,phone,9.3,4\n",
+   "full": "day,channel,total_resolution_hours,total_csat_score\n2026-01-01,line,9.7,4\n2026-01-01,phone,23.3,4\n2026-01-02,email,51.8,5\n2026-01-03,line,47.8,4\n2026-01-03,phone,36.9,9\n2026-01-04,line,14.4,5\n2026-01-06,email,4.0,2\n2026-01-06,line,39.7,3\n2026-01-07,chat,28.4,3\n2026-01-07,email,1.3,2\n2026-01-08,phone,82.2,4\n2026-01-11,phone,26.3,8\n2026-01-12,email,4.8,2\n2026-01-13,chat,7.7,2\n2026-01-13,phone,29.1,1\n2026-01-14,email,14.4,9\n2026-01-15,email,3.6,3\n2026-01-17,chat,21.5,9\n2026-01-18,chat,69.8,4\n2026-01-19,line,92.4,9\n2026-01-21,phone,11.5,4\n2026-01-22,line,2.2,2\n2026-01-23,chat,18.8,2\n2026-01-23,email,26.799999999999997,4\n2026-01-23,line,27.7,2\n2026-01-24,chat,4.8,4\n2026-01-24,phone,36.5,5\n2026-01-25,chat,30.8,10\n2026-01-25,email,6.9,5\n2026-01-25,phone,9.3,4\n2026-01-26,chat,15.3,4\n2026-01-27,phone,5.3,2\n2026-01-28,email,14.1,5\n2026-01-28,line,3.4,2\n2026-01-29,phone,8.0,2\n2026-01-30,chat,87.9,5\n2026-01-31,phone,73.5,2\n2026-02-01,phone,51.8,10\n2026-02-02,chat,7.2,2\n2026-02-02,email,34.5,2\n2026-02-02,line,7.4,1\n2026-02-02,phone,6.3,1\n2026-02-03,email,2.4,3\n2026-02-05,chat,10.0,2\n2026-02-05,email,7.8,7\n2026-02-06,chat,4.8,4\n2026-02-06,email,28.3,1\n2026-02-08,chat,34.9,2\n2026-02-08,line,4.4,4\n2026-02-08,phone,18.6,5\n2026-02-09,phone,6.9,5\n2026-02-10,chat,10.4,2\n2026-02-10,email,3.5,3\n2026-02-10,phone,15.8,3\n2026-02-11,chat,4.2,2\n2026-02-11,line,8.4,5\n2026-02-13,email,0.0,1\n2026-02-14,chat,11.6,1\n2026-02-14,line,19.1,4\n2026-02-16,email,4.6,3\n2026-02-17,chat,27.9,8\n2026-02-17,email,5.9,2\n2026-02-17,line,62.6,2\n2026-02-17,phone,19.0,5\n2026-02-18,chat,20.8,5\n2026-02-19,chat,4.1,3\n2026-02-19,email,36.8,5\n2026-02-19,line,1.2,4\n2026-02-19,phone,6.7,1\n2026-02-20,chat,13.9,5\n2026-02-20,email,54.199999999999996,6\n2026-02-20,phone,2.9,1\n2026-02-21,email,7.9,3\n2026-02-21,line,40.2,2\n2026-02-21,phone,2.6,1\n2026-02-22,chat,1.3,1\n2026-02-23,email,21.0,2\n2026-02-24,chat,0.1,1\n2026-02-24,line,10.4,3\n2026-02-24,phone,13.5,3\n2026-02-25,line,14.3,5\n2026-02-27,line,3.6,4\n2026-03-01,chat,57.1,2\n2026-03-01,line,8.4,1\n2026-03-02,chat,5.2,2\n2026-03-02,email,23.8,2\n2026-03-03,chat,7.6,4\n2026-03-04,line,18.0,4\n2026-03-05,chat,2.9,1\n2026-03-05,email,33.4,2\n2026-03-06,chat,21.9,4\n2026-03-06,phone,39.5,2\n2026-03-07,line,53.2,8\n2026-03-08,line,66.4,2\n2026-03-09,email,32.0,1\n2026-03-09,line,5.3,1\n2026-03-10,chat,26.7,1\n2026-03-10,line,4.9,4\n2026-03-10,phone,0.7,2\n2026-03-12,chat,52.3,3\n2026-03-12,phone,29.3,5\n2026-03-13,line,3.2,3\n2026-03-14,phone,0.3,1\n2026-03-15,phone,52.1,3\n2026-03-16,chat,30.6,2\n2026-03-16,email,58.4,4\n2026-03-17,email,7.5,4\n2026-03-17,phone,39.2,4\n2026-03-18,chat,56.0,7\n2026-03-20,phone,23.7,3\n2026-03-21,chat,27.0,4\n2026-03-22,chat,12.7,4\n2026-03-23,email,25.1,6\n2026-03-23,line,56.5,9\n2026-03-24,phone,163.3,1\n2026-03-25,chat,25.5,3\n2026-03-26,email,2.9,5\n2026-03-26,line,2.1,2\n2026-03-27,line,54.0,2\n2026-03-30,email,8.9,1\n2026-03-31,chat,32.9,5\n2026-03-31,email,26.4,2\n2026-04-01,line,23.3,9\n2026-04-01,phone,7.5,3\n2026-04-02,chat,28.2,2\n2026-04-02,phone,6.5,2\n2026-04-03,chat,4.7,3\n2026-04-06,email,16.7,5\n2026-04-07,chat,7.5,2\n2026-04-09,email,19.9,2\n2026-04-09,phone,81.4,3\n2026-04-10,chat,7.2,1\n2026-04-11,chat,4.4,4\n2026-04-11,line,11.4,7\n2026-04-12,chat,13.2,5\n2026-04-12,email,39.7,2\n2026-04-13,line,4.4,3\n2026-04-14,chat,32.2,3\n2026-04-14,phone,16.2,2\n2026-04-16,chat,35.6,2\n2026-04-17,chat,27.0,1\n2026-04-17,line,22.4,5\n2026-04-18,chat,13.299999999999999,6\n2026-04-18,email,63.0,4\n2026-04-19,chat,20.5,12\n2026-04-19,email,42.6,7\n2026-04-20,chat,4.6,1\n2026-04-21,chat,14.6,3\n2026-04-21,line,0.6,1\n2026-04-25,email,20.5,5\n2026-04-25,phone,13.3,5\n2026-04-27,email,13.6,2\n2026-04-28,line,15.0,4\n2026-04-28,phone,5.1,2\n2026-04-29,line,45.8,1\n2026-04-29,phone,23.4,1\n2026-04-30,line,1.6,3\n2026-05-01,chat,9.1,3\n2026-05-02,chat,3.3,5\n2026-05-03,chat,72.2,5\n2026-05-03,email,14.9,4\n2026-05-03,line,8.1,3\n2026-05-03,phone,21.4,4\n2026-05-04,chat,0.4,5\n2026-05-05,email,25.9,4\n2026-05-06,chat,45.300000000000004,11\n2026-05-06,email,28.8,3\n2026-05-07,email,5.1,2\n2026-05-07,line,94.7,3\n2026-05-08,line,4.7,4\n2026-05-10,phone,7.1,4\n2026-05-11,line,27.9,5\n2026-05-11,phone,57.4,8\n2026-05-13,chat,39.9,5\n2026-05-13,email,4.6,3\n2026-05-15,chat,10.7,2\n2026-05-15,line,33.0,7\n2026-05-15,phone,42.699999999999996,9\n2026-05-16,email,19.3,3\n2026-05-17,email,12.3,4\n2026-05-17,phone,14.7,2\n2026-05-18,email,0.3,1\n2026-05-20,email,9.7,5\n2026-05-21,email,1.8,1\n2026-05-21,line,15.2,2\n2026-05-22,email,3.7,4\n2026-05-24,email,30.0,1\n2026-05-24,line,3.7,3\n2026-05-25,line,18.799999999999997,6\n2026-05-25,phone,48.0,4\n2026-05-26,email,21.7,1\n2026-05-26,phone,37.5,2\n2026-05-27,email,12.799999999999999,5\n2026-05-27,line,15.1,1\n2026-05-28,chat,4.6,4\n2026-05-28,line,3.2,2\n2026-05-28,phone,10.0,5\n2026-05-29,line,8.2,1\n2026-05-30,line,8.7,2\n2026-05-30,phone,30.3,4\n2026-05-31,email,28.2,1\n2026-05-31,phone,7.1,2\n2026-06-01,email,87.69999999999999,8\n2026-06-01,phone,13.6,5\n2026-06-02,chat,60.9,3\n2026-06-02,line,25.099999999999998,6\n2026-06-02,phone,17.4,7\n2026-06-04,email,40.7,2\n2026-06-05,phone,58.800000000000004,4\n2026-06-06,email,41.699999999999996,8\n2026-06-06,line,66.2,2\n2026-06-07,email,1.8,3\n2026-06-08,chat,36.9,4\n2026-06-09,email,8.2,4\n2026-06-09,phone,6.1,3\n2026-06-11,phone,12.5,3\n2026-06-13,chat,70.0,6\n2026-06-13,email,32.2,3\n2026-06-14,chat,4.1,3\n2026-06-14,email,61.7,6\n2026-06-15,email,5.6,5\n2026-06-15,phone,54.5,4\n2026-06-16,email,20.9,3\n2026-06-16,line,2.4,3\n2026-06-17,line,9.5,1\n2026-06-19,email,46.2,5\n2026-06-20,chat,34.7,5\n2026-06-20,email,2.0,1\n2026-06-21,chat,38.900000000000006,7\n2026-06-21,email,1.2,2\n2026-06-21,phone,14.4,3\n2026-06-22,email,12.6,3\n2026-06-22,line,8.3,2\n2026-06-22,phone,31.6,9\n2026-06-23,chat,14.2,1\n2026-06-24,line,3.0,4\n2026-06-24,phone,52.7,1\n2026-06-25,line,26.4,5\n2026-06-26,chat,34.7,5\n2026-06-26,email,35.9,3\n2026-06-26,phone,15.1,8\n2026-06-27,chat,13.2,1\n2026-06-28,email,97.4,3\n2026-06-28,phone,16.8,1\n2026-06-30,chat,4.9,3\n2026-06-30,email,33.0,2\n2026-07-02,email,41.9,6\n2026-07-02,phone,5.7,3\n2026-07-03,chat,2.2,1\n2026-07-03,phone,48.8,2\n2026-07-04,chat,4.7,4\n2026-07-04,line,17.2,3\n2026-07-05,email,2.3,2\n2026-07-05,phone,11.2,2\n2026-07-06,chat,19.0,5\n2026-07-06,line,21.4,5\n2026-07-06,phone,7.5,2\n2026-07-07,email,0.4,3\n2026-07-07,line,10.5,2\n2026-07-07,phone,31.6,2\n2026-07-08,line,2.5,3\n2026-07-09,chat,24.0,3\n2026-07-09,line,21.2,2\n2026-07-10,chat,14.7,5\n2026-07-10,email,20.3,4\n2026-07-10,phone,47.1,5\n2026-07-11,chat,38.1,5\n2026-07-11,phone,3.1,1\n2026-07-12,chat,8.3,4\n2026-07-12,line,48.9,2\n2026-07-12,phone,25.3,2\n2026-07-13,chat,2.4,4\n2026-07-13,phone,8.7,2\n2026-07-14,email,12.9,5\n2026-07-15,phone,0.2,4\n2026-07-16,line,35.0,2\n2026-07-16,phone,17.7,5\n2026-07-17,chat,22.1,2\n2026-07-17,email,53.8,4\n2026-07-17,line,19.9,2\n2026-07-18,line,6.2,4\n2026-07-19,email,22.9,4\n2026-07-20,chat,11.5,4\n2026-07-20,email,4.0,1\n2026-07-20,line,53.7,10\n2026-07-20,phone,10.6,5\n2026-07-21,phone,26.4,7\n2026-07-22,line,19.4,5\n2026-07-23,chat,9.4,1\n2026-07-23,email,0.6,1\n2026-07-24,email,10.7,4\n2026-07-24,line,63.3,6\n2026-07-24,phone,15.3,1\n2026-07-25,line,48.7,1\n2026-07-25,phone,16.1,2\n2026-07-26,phone,52.9,8\n2026-07-27,chat,8.4,2\n2026-07-27,email,10.3,3\n2026-07-28,email,9.4,5\n2026-07-28,line,2.0,4\n2026-07-28,phone,38.5,6\n2026-07-29,line,18.400000000000002,7\n2026-07-30,chat,14.0,5\n2026-07-30,email,13.7,2\n2026-07-31,chat,17.3,1\n2026-07-31,email,64.2,4\n2026-08-01,email,8.2,5\n2026-08-02,phone,10.3,3\n2026-08-05,email,13.8,4\n2026-08-06,line,56.8,2\n2026-08-07,chat,9.3,3\n2026-08-07,email,3.4,1\n2026-08-08,chat,34.9,5\n2026-08-08,email,3.3,4\n2026-08-10,chat,67.0,2\n2026-08-10,line,97.3,6\n2026-08-11,line,53.0,2\n2026-08-11,phone,22.4,1\n2026-08-13,phone,0.9,3\n2026-08-15,chat,65.0,3\n2026-08-16,phone,5.3,2\n2026-08-17,phone,17.1,4\n2026-08-18,phone,46.5,3\n2026-08-19,chat,15.5,4\n2026-08-19,line,13.6,1\n2026-08-21,email,55.4,6\n2026-08-22,line,51.4,5\n2026-08-23,chat,41.0,1\n2026-08-24,chat,55.2,4\n2026-08-25,chat,15.4,4\n2026-08-25,email,54.4,4\n2026-08-26,line,15.3,5\n2026-08-27,chat,6.0,1\n2026-08-29,chat,2.0,4\n2026-08-30,phone,1.9,2\n2026-09-02,email,27.1,5\n2026-09-02,phone,23.6,5\n2026-09-04,phone,11.5,3\n2026-09-06,chat,49.6,2\n2026-09-08,line,14.2,4\n2026-09-08,phone,0.4,1\n2026-09-09,chat,41.2,5\n2026-09-10,line,27.5,3\n2026-09-12,chat,64.5,3\n2026-09-12,line,54.9,5\n2026-09-13,line,32.8,3\n2026-09-14,email,11.8,5\n2026-09-14,line,22.5,5\n2026-09-16,phone,48.2,4\n2026-09-17,line,7.0,3\n2026-09-18,chat,10.0,2\n2026-09-18,email,1.6,2\n2026-09-18,line,36.4,10\n2026-09-19,phone,46.6,6\n2026-09-20,line,20.8,4\n2026-09-21,email,30.4,5\n2026-09-21,line,2.5,5\n2026-09-22,line,20.1,5\n2026-09-23,phone,37.9,4\n2026-09-24,chat,47.9,6\n2026-09-24,phone,49.7,6\n2026-09-25,email,49.7,2\n2026-09-26,email,6.7,2\n2026-09-28,chat,13.7,1\n2026-09-28,line,5.4,4\n2026-09-29,email,24.4,3\n2026-09-29,line,11.6,3\n2026-09-30,chat,23.4,3\n2026-09-30,email,23.0,3\n2026-09-30,line,14.4,5\n2026-10-02,line,9.6,3\n2026-10-03,email,22.0,9\n2026-10-03,phone,11.5,3\n2026-10-04,chat,28.5,4\n2026-10-05,email,46.7,3\n2026-10-06,line,7.0,1\n2026-10-07,phone,10.799999999999999,4\n2026-10-08,line,0.3,5\n2026-10-09,line,3.1,5\n2026-10-10,line,15.3,3\n2026-10-12,email,50.4,5\n2026-10-13,email,7.3,1\n2026-10-13,line,8.5,3\n2026-10-13,phone,12.1,1\n2026-10-14,chat,3.2,3\n2026-10-14,line,14.1,2\n2026-10-14,phone,21.5,4\n2026-10-15,phone,6.7,3\n2026-10-16,chat,17.0,2\n2026-10-16,phone,17.7,3\n2026-10-17,chat,6.2,3\n2026-10-18,line,50.6,3\n2026-10-18,phone,10.6,5\n2026-10-19,email,12.9,5\n2026-10-19,line,16.3,7\n2026-10-19,phone,2.5,3\n2026-10-21,chat,17.5,7\n2026-10-21,phone,4.4,5\n2026-10-22,chat,39.5,8\n2026-10-24,email,14.2,3\n2026-10-26,line,38.9,2\n2026-10-27,email,70.9,12\n2026-10-27,line,16.3,5\n2026-10-27,phone,98.3,11\n2026-10-28,line,90.30000000000001,7\n"
+  },
+  {
+   "question": "Order counts by customer region",
+   "kind": "hard",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.4,
+   "sql": "SELECT c.region AS region, COUNT(*) AS order_count\nFROM orders o JOIN customers c ON o.customer_id = c.customer_id\nGROUP BY 1\nORDER BY 1",
+   "error": null,
+   "n_rows": 4,
+   "columns": [
+    "region",
+    "order_count"
+   ],
+   "csv": "region,order_count\nAPAC,4603\nEurope,5156\nLATAM,4776\nNorth America,5465\n",
+   "full": "region,order_count\nAPAC,4603\nEurope,5156\nLATAM,4776\nNorth America,5465\n"
+  },
+  {
+   "question": "Win rate by owner, counting only closed deals",
+   "kind": "hard",
+   "source": "data/test/crm.sqlite",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.8,
+   "sql": "SELECT d.owner AS owner, AVG(CASE WHEN d.stage = 'Closed Won' THEN 1.0 ELSE 0.0 END) AS win_rate\nFROM deals d\nWHERE d.stage IN ('Closed Won', 'Closed Lost')\nGROUP BY 1\nORDER BY 1",
+   "error": null,
+   "n_rows": 4,
+   "columns": [
+    "owner",
+    "win_rate"
+   ],
+   "csv": "owner,win_rate\nKen,0.6785714285714286\nMai,0.3870967741935484\nNat,0.5333333333333333\nPloy,0.5483870967741935\n",
+   "full": "owner,win_rate\nKen,0.6785714285714286\nMai,0.3870967741935484\nNat,0.5333333333333333\nPloy,0.5483870967741935\n"
+  },
+  {
+   "question": "Month-over-month change in completed revenue during 2025",
+   "kind": "hard",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 2,
+   "seconds": 7.5,
+   "sql": "SELECT date_trunc('month', o.order_date) AS month_start, SUM(o.revenue) AS completed_revenue, SUM(o.revenue) - LAG(SUM(o.revenue)) OVER (ORDER BY date_trunc('month', o.order_date)) AS change FROM orders o WHERE o.status = 'completed' AND year(o.order_date) = 2025 GROUP BY 1 ORDER BY 1",
+   "error": null,
+   "n_rows": 11,
+   "columns": [
+    "month_start",
+    "completed_revenue",
+    "change"
+   ],
+   "csv": "month_start,completed_revenue,change\n2025-01-01T00:00:00.000000,792769.0100000012,\n2025-02-01T00:00:00.000000,680867.5300000003,-111901.48000000091\n2025-03-01T00:00:00.000000,762949.7500000005,82082.2200000002\n2025-04-01T00:00:00.000000,802672.46,39722.7099999995\n2025-05-01T00:00:00.000000,744458.5199999998,-58213.94000000018\n2025-06-01T00:00:00.000000,686537.13,-57921.38999999978\n2025-07-01T00:00:00.000000,770269.2600000001,83732.13000000012\n2025-08-01T00:00:00.000000,893092.9999999994,122823.73999999929\n2025-09-01T00:00:00.000000,679035.78,-214057.2199999994\n2025-10-01T00:00:00.000000,803081.3500000002,124045.57000000018\n2025-11-01T00:00:00.000000,35883.92,-767197.4300000002\n",
+   "full": "month_start,completed_revenue,change\n2025-01-01T00:00:00.000000,792769.0100000012,\n2025-02-01T00:00:00.000000,680867.5300000003,-111901.48000000091\n2025-03-01T00:00:00.000000,762949.7500000005,82082.2200000002\n2025-04-01T00:00:00.000000,802672.46,39722.7099999995\n2025-05-01T00:00:00.000000,744458.5199999998,-58213.94000000018\n2025-06-01T00:00:00.000000,686537.13,-57921.38999999978\n2025-07-01T00:00:00.000000,770269.2600000001,83732.13000000012\n2025-08-01T00:00:00.000000,893092.9999999994,122823.73999999929\n2025-09-01T00:00:00.000000,679035.78,-214057.2199999994\n2025-10-01T00:00:00.000000,803081.3500000002,124045.57000000018\n2025-11-01T00:00:00.000000,35883.92,-767197.4300000002\n"
+  },
+  {
+   "question": "Average number of days between invoice issue date and payment date, per customer",
+   "kind": "hard",
+   "source": "data/test/warehouse.duckdb",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.6,
+   "sql": "SELECT i.customer AS customer, AVG(date_diff('day', i.issue_date, p.paid_date)) AS avg_days FROM payments p JOIN invoices i ON p.invoice_id = i.invoice_id GROUP BY 1 ORDER BY 2 DESC",
+   "error": null,
+   "n_rows": 6,
+   "columns": [
+    "customer",
+    "avg_days"
+   ],
+   "csv": "customer,avg_days\nLotus Foods,29.333333333333332\nSiam Retail,28.043478260869566\nBlue Ocean Ltd,27.625\nAcme Co,27.396551724137932\nNorthwind,26.904761904761905\nKanto Labs,25.442622950819672\n",
+   "full": "customer,avg_days\nLotus Foods,29.333333333333332\nSiam Retail,28.043478260869566\nBlue Ocean Ltd,27.625\nAcme Co,27.396551724137932\nNorthwind,26.904761904761905\nKanto Labs,25.442622950819672\n"
+  },
+  {
+   "question": "Which customers placed orders in 2024 but none in 2025?",
+   "kind": "hard",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 2.4,
+   "sql": "SELECT c.customer_id, c.customer_name FROM customers c WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id AND year(o.order_date) = 2024) AND NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id AND year(o.order_date) = 2025) ORDER BY 1",
+   "error": null,
+   "n_rows": 0,
+   "columns": [
+    "customer_id",
+    "customer_name"
+   ],
+   "csv": "customer_id,customer_name\n",
+   "full": "customer_id,customer_name\n"
+  },
+  {
+   "question": "Percentage of tickets resolved in under 24 hours for each priority",
+   "kind": "hard",
+   "source": "data/test/upload_me",
+   "success": false,
+   "attempts": 4,
+   "seconds": 12.3,
+   "sql": "SELECT t.priority AS priority, 100.0 * AVG(CASE WHEN t.resolution_hours < 24 THEN 1 ELSE 0 END)) AS pct_fast FROM support_tickets t GROUP BY 1 ORDER BY 2 DESC",
+   "error": "Could not produce a working query after 4 attempts. Last error: ParserException: Parser Error: syntax error at or near \")\"\n\nLINE 1: ....0 * AVG(CASE WHEN t.resolution_hours < 24 THEN 1 ELSE 0 END)) AS pct_fast FROM support_tickets t GROUP BY 1 ORDER BY...\n                                                                        ^",
+   "n_rows": null,
+   "columns": null,
+   "csv": null,
+   "full": null
+  },
+  {
+   "question": "Which department spends the largest share of its annual budget on salaries?",
+   "kind": "hard",
+   "source": "data/test/lake",
+   "success": true,
+   "attempts": 1,
+   "seconds": 2.0,
+   "sql": "SELECT d.department_name, SUM(d.annual_budget) AS total, SUM(e.monthly_salary) AS salary, SUM(e.monthly_salary) / SUM(d.annual_budget) AS share FROM employees e JOIN departments d ON e.department_id = d.department_id GROUP BY d.department_name ORDER BY share DESC LIMIT 1",
+   "error": null,
+   "n_rows": 1,
+   "columns": [
+    "department_name",
+    "total",
+    "salary",
+    "share"
+   ],
+   "csv": "department_name,total,salary,share\nSupport,13600000,2168500,0.1594485294117647\n",
+   "full": "department_name,total,salary,share\nSupport,13600000,2168500,0.1594485294117647\n"
+  },
+  {
+   "question": "Running total of Closed Won deal amount by close month",
+   "kind": "hard",
+   "source": "data/test/crm.sqlite",
+   "success": true,
+   "attempts": 1,
+   "seconds": 2.1,
+   "sql": "SELECT month(CAST(d.close_date AS DATE)) AS month, SUM(d.amount) AS deal_amount, SUM(SUM(d.amount)) OVER (ORDER BY month(CAST(d.close_date AS DATE))) AS cumulative_amount FROM deals d WHERE d.stage = 'Closed Won' GROUP BY 1 ORDER BY month(CAST(d.close_date AS DATE))",
+   "error": null,
+   "n_rows": 12,
+   "columns": [
+    "month",
+    "deal_amount",
+    "cumulative_amount"
+   ],
+   "csv": "month,deal_amount,cumulative_amount\n1,4769018.49,4769018.49\n2,6790617.050000001,11559635.540000001\n3,10538340.979999999,22097976.52\n4,130231.32,22228207.84\n5,3523229.99,25751437.83\n6,13047461.879999999,38798899.70999999\n7,8603653.4,47402553.10999999\n8,7691395.7,55093948.809999995\n9,17229135.65,72323084.46\n10,11901768.679999998,84224853.13999999\n11,2667121.17,86891974.30999999\n12,10639546.24,97531520.54999998\n",
+   "full": "month,deal_amount,cumulative_amount\n1,4769018.49,4769018.49\n2,6790617.050000001,11559635.540000001\n3,10538340.979999999,22097976.52\n4,130231.32,22228207.84\n5,3523229.99,25751437.83\n6,13047461.879999999,38798899.70999999\n7,8603653.4,47402553.10999999\n8,7691395.7,55093948.809999995\n9,17229135.65,72323084.46\n10,11901768.679999998,84224853.13999999\n11,2667121.17,86891974.30999999\n12,10639546.24,97531520.54999998\n"
+  },
+  {
+   "question": "Revenue lost to cancelled and returned orders by product category",
+   "kind": "hard",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.7,
+   "sql": "SELECT p.category AS category, SUM(o.revenue) AS lost_revenue\nFROM orders o JOIN products p ON o.product_id = p.product_id\nWHERE o.status IN ('cancelled', 'returned')\nGROUP BY 1\nORDER BY 1",
+   "error": null,
+   "n_rows": 5,
+   "columns": [
+    "category",
+    "lost_revenue"
+   ],
+   "csv": "category,lost_revenue\nAccessories,23434.719999999994\nAudio,97269.41999999985\nLaptops,1065798.909999999\nMonitors,258645.4400000005\nPhones,418705.07000000007\n",
+   "full": "category,lost_revenue\nAccessories,23434.719999999994\nAudio,97269.41999999985\nLaptops,1065798.909999999\nMonitors,258645.4400000005\nPhones,418705.07000000007\n"
+  },
+  {
+   "question": "Weekly order count in the first quarter of 2025",
+   "kind": "heldout",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 2.1,
+   "sql": "SELECT date_trunc('week', o.order_date) AS week_start, COUNT(*) AS order_count FROM orders o WHERE o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2025-04-01' GROUP BY 1 ORDER BY 1",
+   "error": null,
+   "n_rows": 14,
+   "columns": [
+    "week_start",
+    "order_count"
+   ],
+   "csv": "week_start,order_count\n2024-12-30T00:00:00.000000,143\n2025-01-06T00:00:00.000000,203\n2025-01-13T00:00:00.000000,208\n2025-01-20T00:00:00.000000,185\n2025-01-27T00:00:00.000000,197\n2025-02-03T00:00:00.000000,200\n2025-02-10T00:00:00.000000,215\n2025-02-17T00:00:00.000000,198\n2025-02-24T00:00:00.000000,215\n2025-03-03T00:00:00.000000,182\n2025-03-10T00:00:00.000000,209\n2025-03-17T00:00:00.000000,192\n2025-03-24T00:00:00.000000,224\n2025-03-31T00:00:00.000000,29\n",
+   "full": "week_start,order_count\n2024-12-30T00:00:00.000000,143\n2025-01-06T00:00:00.000000,203\n2025-01-13T00:00:00.000000,208\n2025-01-20T00:00:00.000000,185\n2025-01-27T00:00:00.000000,197\n2025-02-03T00:00:00.000000,200\n2025-02-10T00:00:00.000000,215\n2025-02-17T00:00:00.000000,198\n2025-02-24T00:00:00.000000,215\n2025-03-03T00:00:00.000000,182\n2025-03-10T00:00:00.000000,209\n2025-03-17T00:00:00.000000,192\n2025-03-24T00:00:00.000000,224\n2025-03-31T00:00:00.000000,29\n"
+  },
+  {
+   "question": "Yearly completed revenue for each product category",
+   "kind": "heldout",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 2.0,
+   "sql": "SELECT year(o.order_date) AS year, p.category AS category, SUM(o.revenue) AS completed_revenue\nFROM orders o JOIN products p ON o.product_id = p.product_id\nWHERE o.status = 'completed'\nGROUP BY 1, 2\nORDER BY 1, 2",
+   "error": null,
+   "n_rows": 10,
+   "columns": [
+    "year",
+    "category",
+    "completed_revenue"
+   ],
+   "csv": "year,category,completed_revenue\n2024,Accessories,129403.88000000032\n2024,Audio,472098.64000000415\n2024,Laptops,5527099.939999996\n2024,Monitors,1090049.7500000005\n2024,Phones,2174204.469999997\n2025,Accessories,103435.65999999997\n2025,Audio,396094.28000000265\n2025,Laptops,4519448.249999987\n2025,Monitors,915333.2600000002\n2025,Phones,1717306.2599999972\n",
+   "full": "year,category,completed_revenue\n2024,Accessories,129403.88000000032\n2024,Audio,472098.64000000415\n2024,Laptops,5527099.939999996\n2024,Monitors,1090049.7500000005\n2024,Phones,2174204.469999997\n2025,Accessories,103435.65999999997\n2025,Audio,396094.28000000265\n2025,Laptops,4519448.249999987\n2025,Monitors,915333.2600000002\n2025,Phones,1717306.2599999972\n"
+  },
+  {
+   "question": "Daily ticket count trend by channel",
+   "kind": "heldout",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.3,
+   "sql": "SELECT t.opened_date AS day, t.channel AS channel, COUNT(*) AS ticket_count FROM support_tickets t GROUP BY 1, 2 ORDER BY 1, 2",
+   "error": null,
+   "n_rows": 405,
+   "columns": [
+    "day",
+    "channel",
+    "ticket_count"
+   ],
+   "csv": "day,channel,ticket_count\n2026-01-01,line,1\n2026-01-01,phone,1\n2026-01-02,email,1\n2026-01-03,line,1\n2026-01-03,phone,2\n2026-01-04,line,1\n2026-01-06,email,1\n2026-01-06,line,2\n2026-01-07,chat,1\n2026-01-07,email,1\n2026-01-08,phone,1\n2026-01-11,phone,2\n2026-01-12,email,1\n2026-01-13,chat,1\n2026-01-13,phone,1\n2026-01-14,email,2\n2026-01-15,email,1\n2026-01-17,chat,2\n2026-01-18,chat,2\n2026-01-19,line,3\n2026-01-21,phone,1\n2026-01-22,line,1\n2026-01-23,chat,1\n2026-01-23,email,2\n2026-01-23,line,1\n2026-01-24,chat,1\n2026-01-24,phone,1\n2026-01-25,chat,2\n2026-01-25,email,1\n2026-01-25,phone,1\n",
+   "full": "day,channel,ticket_count\n2026-01-01,line,1\n2026-01-01,phone,1\n2026-01-02,email,1\n2026-01-03,line,1\n2026-01-03,phone,2\n2026-01-04,line,1\n2026-01-06,email,1\n2026-01-06,line,2\n2026-01-07,chat,1\n2026-01-07,email,1\n2026-01-08,phone,1\n2026-01-11,phone,2\n2026-01-12,email,1\n2026-01-13,chat,1\n2026-01-13,phone,1\n2026-01-14,email,2\n2026-01-15,email,1\n2026-01-17,chat,2\n2026-01-18,chat,2\n2026-01-19,line,3\n2026-01-21,phone,1\n2026-01-22,line,1\n2026-01-23,chat,1\n2026-01-23,email,2\n2026-01-23,line,1\n2026-01-24,chat,1\n2026-01-24,phone,1\n2026-01-25,chat,2\n2026-01-25,email,1\n2026-01-25,phone,1\n2026-01-26,chat,1\n2026-01-27,phone,1\n2026-01-28,email,1\n2026-01-28,line,1\n2026-01-29,phone,1\n2026-01-30,chat,2\n2026-01-31,phone,1\n2026-02-01,phone,2\n2026-02-02,chat,1\n2026-02-02,email,1\n2026-02-02,line,1\n2026-02-02,phone,1\n2026-02-03,email,1\n2026-02-05,chat,1\n2026-02-05,email,2\n2026-02-06,chat,1\n2026-02-06,email,1\n2026-02-08,chat,1\n2026-02-08,line,1\n2026-02-08,phone,1\n2026-02-09,phone,1\n2026-02-10,chat,1\n2026-02-10,email,1\n2026-02-10,phone,1\n2026-02-11,chat,1\n2026-02-11,line,1\n2026-02-13,email,1\n2026-02-14,chat,1\n2026-02-14,line,1\n2026-02-16,email,2\n2026-02-17,chat,2\n2026-02-17,email,1\n2026-02-17,line,1\n2026-02-17,phone,1\n2026-02-18,chat,1\n2026-02-19,chat,1\n2026-02-19,email,1\n2026-02-19,line,1\n2026-02-19,phone,1\n2026-02-20,chat,1\n2026-02-20,email,2\n2026-02-20,phone,1\n2026-02-21,email,1\n2026-02-21,line,1\n2026-02-21,phone,1\n2026-02-22,chat,1\n2026-02-23,email,1\n2026-02-24,chat,1\n2026-02-24,line,1\n2026-02-24,phone,1\n2026-02-25,line,2\n2026-02-27,line,1\n2026-03-01,chat,1\n2026-03-01,line,1\n2026-03-02,chat,1\n2026-03-02,email,1\n2026-03-03,chat,1\n2026-03-04,line,1\n2026-03-05,chat,1\n2026-03-05,email,1\n2026-03-06,chat,1\n2026-03-06,phone,1\n2026-03-07,line,2\n2026-03-08,line,1\n2026-03-09,email,1\n2026-03-09,line,1\n2026-03-10,chat,1\n2026-03-10,line,2\n2026-03-10,phone,1\n2026-03-12,chat,1\n2026-03-12,phone,2\n2026-03-13,line,1\n2026-03-14,phone,1\n2026-03-15,phone,1\n2026-03-16,chat,2\n2026-03-16,email,1\n2026-03-17,email,1\n2026-03-17,phone,1\n2026-03-18,chat,2\n2026-03-20,phone,1\n2026-03-21,chat,3\n2026-03-22,chat,1\n2026-03-23,email,2\n2026-03-23,line,3\n2026-03-24,phone,1\n2026-03-25,chat,1\n2026-03-26,email,1\n2026-03-26,line,1\n2026-03-27,line,1\n2026-03-30,email,1\n2026-03-31,chat,1\n2026-03-31,email,1\n2026-04-01,line,2\n2026-04-01,phone,1\n2026-04-02,chat,1\n2026-04-02,phone,1\n2026-04-03,chat,1\n2026-04-06,email,1\n2026-04-07,chat,1\n2026-04-09,email,1\n2026-04-09,phone,2\n2026-04-10,chat,1\n2026-04-11,chat,1\n2026-04-11,line,2\n2026-04-12,chat,1\n2026-04-12,email,1\n2026-04-13,line,1\n2026-04-14,chat,2\n2026-04-14,phone,1\n2026-04-16,chat,1\n2026-04-17,chat,1\n2026-04-17,line,1\n2026-04-18,chat,2\n2026-04-18,email,2\n2026-04-19,chat,3\n2026-04-19,email,2\n2026-04-20,chat,1\n2026-04-21,chat,1\n2026-04-21,line,1\n2026-04-25,email,1\n2026-04-25,phone,2\n2026-04-27,email,1\n2026-04-28,line,1\n2026-04-28,phone,2\n2026-04-29,line,1\n2026-04-29,phone,1\n2026-04-30,line,1\n2026-05-01,chat,1\n2026-05-02,chat,1\n2026-05-03,chat,2\n2026-05-03,email,1\n2026-05-03,line,1\n2026-05-03,phone,1\n2026-05-04,chat,1\n2026-05-05,email,2\n2026-05-06,chat,3\n2026-05-06,email,1\n2026-05-07,email,1\n2026-05-07,line,1\n2026-05-08,line,1\n2026-05-10,phone,1\n2026-05-11,line,1\n2026-05-11,phone,2\n2026-05-13,chat,1\n2026-05-13,email,1\n2026-05-15,chat,1\n2026-05-15,line,2\n2026-05-15,phone,2\n2026-05-16,email,1\n2026-05-17,email,1\n2026-05-17,phone,1\n2026-05-18,email,1\n2026-05-20,email,1\n2026-05-21,email,1\n2026-05-21,line,1\n2026-05-22,email,1\n2026-05-24,email,1\n2026-05-24,line,1\n2026-05-25,line,2\n2026-05-25,phone,1\n2026-05-26,email,1\n2026-05-26,phone,1\n2026-05-27,email,2\n2026-05-27,line,1\n2026-05-28,chat,1\n2026-05-28,line,1\n2026-05-28,phone,1\n2026-05-29,line,1\n2026-05-30,line,1\n2026-05-30,phone,1\n2026-05-31,email,1\n2026-05-31,phone,1\n2026-06-01,email,2\n2026-06-01,phone,1\n2026-06-02,chat,2\n2026-06-02,line,2\n2026-06-02,phone,2\n2026-06-04,email,1\n2026-06-05,phone,2\n2026-06-06,email,2\n2026-06-06,line,1\n2026-06-07,email,1\n2026-06-08,chat,1\n2026-06-09,email,1\n2026-06-09,phone,1\n2026-06-11,phone,1\n2026-06-13,chat,2\n2026-06-13,email,1\n2026-06-14,chat,1\n2026-06-14,email,2\n2026-06-15,email,1\n2026-06-15,phone,1\n2026-06-16,email,1\n2026-06-16,line,1\n2026-06-17,line,1\n2026-06-19,email,1\n2026-06-20,chat,1\n2026-06-20,email,1\n2026-06-21,chat,2\n2026-06-21,email,1\n2026-06-21,phone,1\n2026-06-22,email,1\n2026-06-22,line,1\n2026-06-22,phone,2\n2026-06-23,chat,1\n2026-06-24,line,2\n2026-06-24,phone,1\n2026-06-25,line,1\n2026-06-26,chat,1\n2026-06-26,email,1\n2026-06-26,phone,2\n2026-06-27,chat,1\n2026-06-28,email,1\n2026-06-28,phone,1\n2026-06-30,chat,1\n2026-06-30,email,1\n2026-07-02,email,2\n2026-07-02,phone,1\n2026-07-03,chat,1\n2026-07-03,phone,1\n2026-07-04,chat,1\n2026-07-04,line,1\n2026-07-05,email,1\n2026-07-05,phone,1\n2026-07-06,chat,1\n2026-07-06,line,2\n2026-07-06,phone,1\n2026-07-07,email,1\n2026-07-07,line,1\n2026-07-07,phone,1\n2026-07-08,line,1\n2026-07-09,chat,1\n2026-07-09,line,1\n2026-07-10,chat,1\n2026-07-10,email,1\n2026-07-10,phone,1\n2026-07-11,chat,2\n2026-07-11,phone,1\n2026-07-12,chat,1\n2026-07-12,line,1\n2026-07-12,phone,1\n2026-07-13,chat,1\n2026-07-13,phone,1\n2026-07-14,email,1\n2026-07-15,phone,1\n2026-07-16,line,1\n2026-07-16,phone,1\n2026-07-17,chat,1\n2026-07-17,email,1\n2026-07-17,line,1\n2026-07-18,line,1\n2026-07-19,email,2\n2026-07-20,chat,1\n2026-07-20,email,1\n2026-07-20,line,3\n2026-07-20,phone,2\n2026-07-21,phone,2\n2026-07-22,line,1\n2026-07-23,chat,1\n2026-07-23,email,1\n2026-07-24,email,1\n2026-07-24,line,2\n2026-07-24,phone,1\n2026-07-25,line,1\n2026-07-25,phone,1\n2026-07-26,phone,2\n2026-07-27,chat,1\n2026-07-27,email,1\n2026-07-28,email,1\n2026-07-28,line,1\n2026-07-28,phone,2\n2026-07-29,line,2\n2026-07-30,chat,1\n2026-07-30,email,1\n2026-07-31,chat,1\n2026-07-31,email,2\n2026-08-01,email,1\n2026-08-02,phone,1\n2026-08-05,email,1\n2026-08-06,line,1\n2026-08-07,chat,1\n2026-08-07,email,1\n2026-08-08,chat,1\n2026-08-08,email,1\n2026-08-10,chat,1\n2026-08-10,line,2\n2026-08-11,line,1\n2026-08-11,phone,1\n2026-08-13,phone,1\n2026-08-15,chat,1\n2026-08-16,phone,1\n2026-08-17,phone,2\n2026-08-18,phone,1\n2026-08-19,chat,1\n2026-08-19,line,1\n2026-08-21,email,2\n2026-08-22,line,1\n2026-08-23,chat,1\n2026-08-24,chat,2\n2026-08-25,chat,1\n2026-08-25,email,1\n2026-08-26,line,1\n2026-08-27,chat,1\n2026-08-29,chat,1\n2026-08-30,phone,1\n2026-09-02,email,1\n2026-09-02,phone,1\n2026-09-04,phone,1\n2026-09-06,chat,2\n2026-09-08,line,1\n2026-09-08,phone,1\n2026-09-09,chat,1\n2026-09-10,line,1\n2026-09-12,chat,1\n2026-09-12,line,1\n2026-09-13,line,1\n2026-09-14,email,1\n2026-09-14,line,1\n2026-09-16,phone,1\n2026-09-17,line,1\n2026-09-18,chat,1\n2026-09-18,email,1\n2026-09-18,line,2\n2026-09-19,phone,2\n2026-09-20,line,1\n2026-09-21,email,1\n2026-09-21,line,1\n2026-09-22,line,1\n2026-09-23,phone,2\n2026-09-24,chat,2\n2026-09-24,phone,2\n2026-09-25,email,1\n2026-09-26,email,1\n2026-09-28,chat,1\n2026-09-28,line,1\n2026-09-29,email,1\n2026-09-29,line,1\n2026-09-30,chat,1\n2026-09-30,email,1\n2026-09-30,line,1\n2026-10-02,line,1\n2026-10-03,email,2\n2026-10-03,phone,1\n2026-10-04,chat,1\n2026-10-05,email,1\n2026-10-06,line,1\n2026-10-07,phone,2\n2026-10-08,line,1\n2026-10-09,line,1\n2026-10-10,line,1\n2026-10-12,email,1\n2026-10-13,email,1\n2026-10-13,line,1\n2026-10-13,phone,1\n2026-10-14,chat,1\n2026-10-14,line,1\n2026-10-14,phone,1\n2026-10-15,phone,1\n2026-10-16,chat,1\n2026-10-16,phone,2\n2026-10-17,chat,1\n2026-10-18,line,1\n2026-10-18,phone,1\n2026-10-19,email,1\n2026-10-19,line,2\n2026-10-19,phone,1\n2026-10-21,chat,2\n2026-10-21,phone,2\n2026-10-22,chat,2\n2026-10-24,email,1\n2026-10-26,line,1\n2026-10-27,email,4\n2026-10-27,line,1\n2026-10-27,phone,3\n2026-10-28,line,2\n"
+  },
+  {
+   "question": "Monthly total hours worked by department",
+   "kind": "heldout",
+   "source": "data/test/lake",
+   "success": true,
+   "attempts": 2,
+   "seconds": 4.7,
+   "sql": "SELECT date_trunc('month', a.work_date) AS month_start, d.department_name AS department, SUM(a.hours_worked) AS total_hours, SUM(a.hours_worked) / 30 AS avg_hours_per_month FROM attendance a JOIN employees e ON a.employee_id = e.employee_id JOIN departments d ON e.department_id = d.department_id GROUP BY 1, 2 ORDER BY 1, 2",
+   "error": null,
+   "n_rows": 30,
+   "columns": [
+    "month_start",
+    "department",
+    "total_hours",
+    "avg_hours_per_month"
+   ],
+   "csv": "month_start,department,total_hours,avg_hours_per_month\n2026-01-01T00:00:00.000000,Engineering,3994.7999999999993,133.15999999999997\n2026-01-01T00:00:00.000000,Finance,583.0999999999998,19.43666666666666\n2026-01-01T00:00:00.000000,Marketing,1261.5999999999995,42.05333333333331\n2026-01-01T00:00:00.000000,Sales,2665.9999999999995,88.86666666666665\n2026-01-01T00:00:00.000000,Support,1389.1000000000001,46.303333333333335\n2026-02-01T00:00:00.000000,Engineering,4025.000000000001,134.16666666666669\n2026-02-01T00:00:00.000000,Finance,558.1,18.603333333333335\n2026-02-01T00:00:00.000000,Marketing,1231.0000000000005,41.033333333333346\n2026-02-01T00:00:00.000000,Sales,2649.700000000001,88.32333333333337\n2026-02-01T00:00:00.000000,Support,1383.7999999999997,46.12666666666666\n2026-03-01T00:00:00.000000,Engineering,4036.500000000002,134.55000000000007\n2026-03-01T00:00:00.000000,Finance,574.0000000000001,19.133333333333336\n2026-03-01T00:00:00.000000,Marketing,1249.2,41.64\n2026-03-01T00:00:00.000000,Sales,2639.0,87.96666666666667\n2026-03-01T00:00:00.000000,Support,1397.8999999999996,46.59666666666666\n2026-04-01T00:00:00.000000,Engineering,4067.900000000001,135.5966666666667\n2026-04-01T00:00:00.000000,Finance,567.0000000000001,18.900000000000002\n2026-04-01T00:00:00.000000,Marketing,1225.4,40.84666666666667\n2026-04-01T00:00:00.000000,Sales,2654.0999999999995,88.46999999999998\n2026-04-01T00:00:00.000000,Support,1414.9000000000008,47.16333333333336\n2026-05-01T00:00:00.000000,Engineering,4028.8,134.29333333333335\n2026-05-01T00:00:00.000000,Finance,592.2000000000002,19.740000000000006\n2026-05-01T00:00:00.000000,Marketing,1247.3,41.57666666666667\n2026-05-01T00:00:00.000000,Sales,2670.3999999999996,89.01333333333332\n2026-05-01T00:00:00.000000,Support,1389.100000000001,46.30333333333337\n2026-06-01T00:00:00.000000,Engineering,4060.699999999997,135.35666666666657\n2026-06-01T00:00:00.000000,Finance,589.9000000000001,19.663333333333338\n2026-06-01T00:00:00.000000,Marketing,1261.6,42.05333333333333\n2026-06-01T00:00:00.000000,Sales,2661.899999999999,88.72999999999998\n2026-06-01T00:00:00.000000,Support,1406.3000000000002,46.87666666666667\n",
+   "full": "month_start,department,total_hours,avg_hours_per_month\n2026-01-01T00:00:00.000000,Engineering,3994.7999999999993,133.15999999999997\n2026-01-01T00:00:00.000000,Finance,583.0999999999998,19.43666666666666\n2026-01-01T00:00:00.000000,Marketing,1261.5999999999995,42.05333333333331\n2026-01-01T00:00:00.000000,Sales,2665.9999999999995,88.86666666666665\n2026-01-01T00:00:00.000000,Support,1389.1000000000001,46.303333333333335\n2026-02-01T00:00:00.000000,Engineering,4025.000000000001,134.16666666666669\n2026-02-01T00:00:00.000000,Finance,558.1,18.603333333333335\n2026-02-01T00:00:00.000000,Marketing,1231.0000000000005,41.033333333333346\n2026-02-01T00:00:00.000000,Sales,2649.700000000001,88.32333333333337\n2026-02-01T00:00:00.000000,Support,1383.7999999999997,46.12666666666666\n2026-03-01T00:00:00.000000,Engineering,4036.500000000002,134.55000000000007\n2026-03-01T00:00:00.000000,Finance,574.0000000000001,19.133333333333336\n2026-03-01T00:00:00.000000,Marketing,1249.2,41.64\n2026-03-01T00:00:00.000000,Sales,2639.0,87.96666666666667\n2026-03-01T00:00:00.000000,Support,1397.8999999999996,46.59666666666666\n2026-04-01T00:00:00.000000,Engineering,4067.900000000001,135.5966666666667\n2026-04-01T00:00:00.000000,Finance,567.0000000000001,18.900000000000002\n2026-04-01T00:00:00.000000,Marketing,1225.4,40.84666666666667\n2026-04-01T00:00:00.000000,Sales,2654.0999999999995,88.46999999999998\n2026-04-01T00:00:00.000000,Support,1414.9000000000008,47.16333333333336\n2026-05-01T00:00:00.000000,Engineering,4028.8,134.29333333333335\n2026-05-01T00:00:00.000000,Finance,592.2000000000002,19.740000000000006\n2026-05-01T00:00:00.000000,Marketing,1247.3,41.57666666666667\n2026-05-01T00:00:00.000000,Sales,2670.3999999999996,89.01333333333332\n2026-05-01T00:00:00.000000,Support,1389.100000000001,46.30333333333337\n2026-06-01T00:00:00.000000,Engineering,4060.699999999997,135.35666666666657\n2026-06-01T00:00:00.000000,Finance,589.9000000000001,19.663333333333338\n2026-06-01T00:00:00.000000,Marketing,1261.6,42.05333333333333\n2026-06-01T00:00:00.000000,Sales,2661.899999999999,88.72999999999998\n2026-06-01T00:00:00.000000,Support,1406.3000000000002,46.87666666666667\n"
+  },
+  {
+   "question": "Quarterly invoiced amount",
+   "kind": "heldout",
+   "source": "data/test/warehouse.duckdb",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.3,
+   "sql": "SELECT date_trunc('quarter', i.issue_date) AS quarter_start, SUM(i.amount) AS invoiced_amount FROM invoices i GROUP BY 1 ORDER BY 1",
+   "error": null,
+   "n_rows": 8,
+   "columns": [
+    "quarter_start",
+    "invoiced_amount"
+   ],
+   "csv": "quarter_start,invoiced_amount\n2025-01-01T00:00:00.000000,7282814.460000001\n2025-04-01T00:00:00.000000,7178554.44\n2025-07-01T00:00:00.000000,6397999.520000001\n2025-10-01T00:00:00.000000,8002832.479999999\n2026-01-01T00:00:00.000000,9682933.669999998\n2026-04-01T00:00:00.000000,6717630.5\n2026-07-01T00:00:00.000000,6017624.609999999\n2026-10-01T00:00:00.000000,151298.41\n",
+   "full": "quarter_start,invoiced_amount\n2025-01-01T00:00:00.000000,7282814.460000001\n2025-04-01T00:00:00.000000,7178554.44\n2025-07-01T00:00:00.000000,6397999.520000001\n2025-10-01T00:00:00.000000,8002832.479999999\n2026-01-01T00:00:00.000000,9682933.669999998\n2026-04-01T00:00:00.000000,6717630.5\n2026-07-01T00:00:00.000000,6017624.609999999\n2026-10-01T00:00:00.000000,151298.41\n"
+  },
+  {
+   "question": "Number of deals closing in each month of 2026",
+   "kind": "heldout",
+   "source": "data/test/crm.sqlite",
+   "success": true,
+   "attempts": 3,
+   "seconds": 5.9,
+   "sql": "SELECT monthname(CAST(d.close_date AS DATE)) AS month, COUNT(*) AS deals FROM deals d WHERE year(CAST(d.close_date AS DATE)) = 2026 GROUP BY 1, month(CAST(d.close_date AS DATE)) ORDER BY month(CAST(d.close_date AS DATE))",
+   "error": null,
+   "n_rows": 10,
+   "columns": [
+    "month",
+    "deals"
+   ],
+   "csv": "month,deals\nJanuary,19\nFebruary,10\nMarch,19\nApril,16\nMay,9\nJune,15\nJuly,13\nAugust,16\nSeptember,16\nOctober,7\n",
+   "full": "month,deals\nJanuary,19\nFebruary,10\nMarch,19\nApril,16\nMay,9\nJune,15\nJuly,13\nAugust,16\nSeptember,16\nOctober,7\n"
+  },
+  {
+   "question": "Weekly average bounce rate for the /pricing page",
+   "kind": "heldout",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.6,
+   "sql": "SELECT date_trunc('week', w.visit_date) AS week_start, AVG(w.bounce_rate) AS avg_bounce_rate\nFROM web_traffic w\nWHERE w.page = '/pricing'\nGROUP BY 1\nORDER BY 1",
+   "error": null,
+   "n_rows": 27,
+   "columns": [
+    "week_start",
+    "avg_bounce_rate"
+   ],
+   "csv": "week_start,avg_bounce_rate\n2025-12-29T00:00:00.000000,0.5962500000000001\n2026-01-05T00:00:00.000000,0.5221428571428571\n2026-01-12T00:00:00.000000,0.48\n2026-01-19T00:00:00.000000,0.48428571428571426\n2026-01-26T00:00:00.000000,0.45285714285714285\n2026-02-02T00:00:00.000000,0.3935714285714286\n2026-02-09T00:00:00.000000,0.5078571428571429\n2026-02-16T00:00:00.000000,0.53\n2026-02-23T00:00:00.000000,0.47785714285714276\n2026-03-02T00:00:00.000000,0.5392857142857143\n2026-03-09T00:00:00.000000,0.5678571428571428\n2026-03-16T00:00:00.000000,0.5650000000000001\n2026-03-23T00:00:00.000000,0.5021428571428571\n2026-03-30T00:00:00.000000,0.49642857142857144\n2026-04-06T00:00:00.000000,0.44142857142857145\n2026-04-13T00:00:00.000000,0.49214285714285716\n2026-04-20T00:00:00.000000,0.5271428571428572\n2026-04-27T00:00:00.000000,0.4592857142857144\n2026-05-04T00:00:00.000000,0.42000000000000004\n2026-05-11T00:00:00.000000,0.39928571428571435\n2026-05-18T00:00:00.000000,0.4878571428571429\n2026-05-25T00:00:00.000000,0.4385714285714285\n2026-06-01T00:00:00.000000,0.5428571428571429\n2026-06-08T00:00:00.000000,0.4828571428571428\n2026-06-15T00:00:00.000000,0.4985714285714286\n2026-06-22T00:00:00.000000,0.5592857142857143\n2026-06-29T00:00:00.000000,0.51\n",
+   "full": "week_start,avg_bounce_rate\n2025-12-29T00:00:00.000000,0.5962500000000001\n2026-01-05T00:00:00.000000,0.5221428571428571\n2026-01-12T00:00:00.000000,0.48\n2026-01-19T00:00:00.000000,0.48428571428571426\n2026-01-26T00:00:00.000000,0.45285714285714285\n2026-02-02T00:00:00.000000,0.3935714285714286\n2026-02-09T00:00:00.000000,0.5078571428571429\n2026-02-16T00:00:00.000000,0.53\n2026-02-23T00:00:00.000000,0.47785714285714276\n2026-03-02T00:00:00.000000,0.5392857142857143\n2026-03-09T00:00:00.000000,0.5678571428571428\n2026-03-16T00:00:00.000000,0.5650000000000001\n2026-03-23T00:00:00.000000,0.5021428571428571\n2026-03-30T00:00:00.000000,0.49642857142857144\n2026-04-06T00:00:00.000000,0.44142857142857145\n2026-04-13T00:00:00.000000,0.49214285714285716\n2026-04-20T00:00:00.000000,0.5271428571428572\n2026-04-27T00:00:00.000000,0.4592857142857144\n2026-05-04T00:00:00.000000,0.42000000000000004\n2026-05-11T00:00:00.000000,0.39928571428571435\n2026-05-18T00:00:00.000000,0.4878571428571429\n2026-05-25T00:00:00.000000,0.4385714285714285\n2026-06-01T00:00:00.000000,0.5428571428571429\n2026-06-08T00:00:00.000000,0.4828571428571428\n2026-06-15T00:00:00.000000,0.4985714285714286\n2026-06-22T00:00:00.000000,0.5592857142857143\n2026-06-29T00:00:00.000000,0.51\n"
+  },
+  {
+   "question": "Cumulative number of completed orders by month in 2025",
+   "kind": "heldout",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 2.3,
+   "sql": "SELECT monthname(o.order_date) AS month, COUNT(*) AS completed_orders, SUM(COUNT(*)) OVER (ORDER BY month(o.order_date)) AS cumulative_completed_orders FROM orders o WHERE o.status = 'completed' AND year(o.order_date) = 2025 GROUP BY 1, month(o.order_date) ORDER BY month(o.order_date)",
+   "error": null,
+   "n_rows": 11,
+   "columns": [
+    "month",
+    "completed_orders",
+    "cumulative_completed_orders"
+   ],
+   "csv": "month,completed_orders,cumulative_completed_orders\nJanuary,786,786\nFebruary,735,1521\nMarch,824,2345\nApril,826,3171\nMay,810,3981\nJune,781,4762\nJuly,842,5604\nAugust,853,6457\nSeptember,781,7238\nOctober,823,8061\nNovember,39,8100\n",
+   "full": "month,completed_orders,cumulative_completed_orders\nJanuary,786,786\nFebruary,735,1521\nMarch,824,2345\nApril,826,3171\nMay,810,3981\nJune,781,4762\nJuly,842,5604\nAugust,853,6457\nSeptember,781,7238\nOctober,823,8061\nNovember,39,8100\n"
+  },
+  {
+   "question": "Month-over-month change in average hours per shift",
+   "kind": "heldout",
+   "source": "data/test/lake",
+   "success": true,
+   "attempts": 4,
+   "seconds": 17.8,
+   "sql": "SELECT month(a.work_date) AS month, AVG(a.hours_worked) AS avg_hours, AVG(a.hours_worked) - LAG(AVG(a.hours_worked)) OVER (ORDER BY month(a.work_date)) AS change FROM attendance a GROUP BY 1 ORDER BY month(a.work_date)",
+   "error": null,
+   "n_rows": 6,
+   "columns": [
+    "month",
+    "avg_hours",
+    "change"
+   ],
+   "csv": "month,avg_hours,change\n1,8.2455,\n2,8.20633333333333,-0.039166666666670125\n3,8.247166666666667,0.04083333333333705\n4,8.274416666666674,0.027250000000007546\n5,8.273166666666663,-0.0012500000000112976\n6,8.316999999999997,0.04383333333333361\n",
+   "full": "month,avg_hours,change\n1,8.2455,\n2,8.20633333333333,-0.039166666666670125\n3,8.247166666666667,0.04083333333333705\n4,8.274416666666674,0.027250000000007546\n5,8.273166666666663,-0.0012500000000112976\n6,8.316999999999997,0.04383333333333361\n"
+  },
+  {
+   "question": "Cancellation rate by customer region",
+   "kind": "heldout",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.9,
+   "sql": "SELECT c.region AS region, AVG(CASE WHEN o.status = 'cancelled' THEN 1.0 ELSE 0.0 END) AS cancellation_rate\nFROM orders o JOIN customers c ON o.customer_id = c.customer_id\nGROUP BY 1\nORDER BY 1",
+   "error": null,
+   "n_rows": 4,
+   "columns": [
+    "region",
+    "cancellation_rate"
+   ],
+   "csv": "region,cancellation_rate\nAPAC,0.03736693460786444\nEurope,0.043638479441427465\nLATAM,0.038316582914572864\nNorth America,0.040073193046660564\n",
+   "full": "region,cancellation_rate\nAPAC,0.03736693460786444\nEurope,0.043638479441427465\nLATAM,0.038316582914572864\nNorth America,0.040073193046660564\n"
+  },
+  {
+   "question": "For each industry, what share of closed deals were won?",
+   "kind": "heldout",
+   "source": "data/test/crm.sqlite",
+   "success": true,
+   "attempts": 1,
+   "seconds": 2.0,
+   "sql": "SELECT a.industry AS industry, AVG(CASE WHEN dl.stage = 'Closed Won' THEN 1.0 ELSE 0.0 END) AS share FROM deals dl JOIN accounts a ON dl.account_id = a.account_id WHERE dl.stage IN ('Closed Won', 'Closed Lost') GROUP BY 1 ORDER BY 2 DESC",
+   "error": null,
+   "n_rows": 5,
+   "columns": [
+    "industry",
+    "share"
+   ],
+   "csv": "industry,share\nRetail,0.7142857142857143\nHealthcare,0.5769230769230769\nFintech,0.5294117647058824\nLogistics,0.5\nManufacturing,0.40625\n",
+   "full": "industry,share\nRetail,0.7142857142857143\nHealthcare,0.5769230769230769\nFintech,0.5294117647058824\nLogistics,0.5\nManufacturing,0.40625\n"
+  },
+  {
+   "question": "Percentage of high-priority tickets resolved within 8 hours, by channel",
+   "kind": "heldout",
+   "source": "data/test/upload_me",
+   "success": false,
+   "attempts": 4,
+   "seconds": 17.3,
+   "sql": "SELECT t.channel AS channel, 100.0 * AVG(CASE WHEN t.resolution_hours <= 8 THEN 1.0 ELSE 0.0 END)) AS pct_fast_high_priority FROM support_tickets t WHERE t.priority = 'high' GROUP BY 1 ORDER BY 1",
+   "error": "Could not produce a working query after 4 attempts. Last error: This query is identical to an earlier attempt that already failed with: ParserException: Parser Error: syntax error at or near \")\"\n\nLINE 1: ... * AVG(CASE WHEN t.resolution_hours <= 8 THEN 1.0 ELSE 0.0 END)) AS pct_fast_high_priority FROM support_tickets t WHERE...\n                                                                          ^\nYou must change the query to fix that error.",
+   "n_rows": null,
+   "columns": null,
+   "csv": null,
+   "full": null
+  },
+  {
+   "question": "What fraction of each city's employees were hired in 2024 or later?",
+   "kind": "heldout",
+   "source": "data/test/lake",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.8,
+   "sql": "SELECT e.city AS city, AVG(CASE WHEN e.hire_date >= DATE '2024-01-01' THEN 1.0 ELSE 0.0 END) AS fraction FROM employees e GROUP BY 1 ORDER BY 2 DESC",
+   "error": null,
+   "n_rows": 4,
+   "columns": [
+    "city",
+    "fraction"
+   ],
+   "csv": "city,fraction\nTokyo,0.3870967741935484\nBangkok,0.3333333333333333\nChiang Mai,0.2222222222222222\nSingapore,0.15384615384615385\n",
+   "full": "city,fraction\nTokyo,0.3870967741935484\nBangkok,0.3333333333333333\nChiang Mai,0.2222222222222222\nSingapore,0.15384615384615385\n"
+  },
+  {
+   "question": "Percentage of payments that arrived after the invoice due date, by customer",
+   "kind": "heldout",
+   "source": "data/test/warehouse.duckdb",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.9,
+   "sql": "SELECT i.customer AS customer, 100.0 * AVG(CASE WHEN p.paid_date > i.due_date THEN 1.0 ELSE 0.0 END) AS pct FROM payments p JOIN invoices i ON p.invoice_id = i.invoice_id GROUP BY 1 ORDER BY 2 DESC",
+   "error": null,
+   "n_rows": 6,
+   "columns": [
+    "customer",
+    "pct"
+   ],
+   "csv": "customer,pct\nLotus Foods,53.70370370370371\nAcme Co,44.827586206896555\nNorthwind,42.857142857142854\nBlue Ocean Ltd,39.285714285714285\nSiam Retail,39.130434782608695\nKanto Labs,36.0655737704918\n",
+   "full": "customer,pct\nLotus Foods,53.70370370370371\nAcme Co,44.827586206896555\nNorthwind,42.857142857142854\nBlue Ocean Ltd,39.285714285714285\nSiam Retail,39.130434782608695\nKanto Labs,36.0655737704918\n"
+  },
+  {
+   "question": "Each customer segment's share of total completed revenue",
+   "kind": "heldout",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 2.0,
+   "sql": "SELECT c.segment AS segment, SUM(o.revenue) AS total, SUM(o.revenue) / SUM(SUM(o.revenue)) OVER () AS share FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.status = 'completed' GROUP BY 1 ORDER BY 3 DESC",
+   "error": null,
+   "n_rows": 3,
+   "columns": [
+    "segment",
+    "total",
+    "share"
+   ],
+   "csv": "segment,total,share\nSMB,6453984.929999989,0.3786555561834495\nConsumer,5904353.529999969,0.3464086597744589\nEnterprise,4686135.929999987,0.2749357840420917\n",
+   "full": "segment,total,share\nSMB,6453984.929999989,0.3786555561834495\nConsumer,5904353.529999969,0.3464086597744589\nEnterprise,4686135.929999987,0.2749357840420917\n"
+  },
+  {
+   "question": "Bounce rate weighted by sessions for each source",
+   "kind": "heldout",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.4,
+   "sql": "SELECT w.source AS source, SUM(w.bounce_rate * w.sessions) / SUM(w.sessions) AS weighted_bounce_rate FROM web_traffic w GROUP BY 1 ORDER BY 2 DESC",
+   "error": null,
+   "n_rows": 5,
+   "columns": [
+    "source",
+    "weighted_bounce_rate"
+   ],
+   "csv": "source,weighted_bounce_rate\nfacebook,0.5130870721908274\nnewsletter,0.5124170150426988\ngoogle,0.5060494703678581\ndirect,0.5024747474747476\nline,0.49484447355152084\n",
+   "full": "source,weighted_bounce_rate\nfacebook,0.5130870721908274\nnewsletter,0.5124170150426988\ngoogle,0.5060494703678581\ndirect,0.5024747474747476\nline,0.49484447355152084\n"
+  },
+  {
+   "question": "Accounts that have no Closed Won deals",
+   "kind": "heldout",
+   "source": "data/test/crm.sqlite",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.3,
+   "sql": "SELECT DISTINCT a.name FROM accounts a WHERE NOT EXISTS (SELECT 1 FROM deals dl WHERE dl.account_id = a.account_id AND dl.stage = 'Closed Won')",
+   "error": null,
+   "n_rows": 20,
+   "columns": [
+    "name"
+   ],
+   "csv": "name\nAccount 05\nAccount 09\nAccount 14\nAccount 21\nAccount 25\nAccount 30\nAccount 49\nAccount 51\nAccount 29\nAccount 34\nAccount 42\nAccount 50\nAccount 16\nAccount 26\nAccount 54\nAccount 06\nAccount 17\nAccount 19\nAccount 24\nAccount 43\n",
+   "full": "name\nAccount 05\nAccount 09\nAccount 14\nAccount 21\nAccount 25\nAccount 30\nAccount 49\nAccount 51\nAccount 29\nAccount 34\nAccount 42\nAccount 50\nAccount 16\nAccount 26\nAccount 54\nAccount 06\nAccount 17\nAccount 19\nAccount 24\nAccount 43\n"
+  },
+  {
+   "question": "Customers who ordered in the first quarter of 2025 but not in the second quarter",
+   "kind": "heldout",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 3.4,
+   "sql": "SELECT c.customer_id, c.customer_name FROM customers c WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2025-04-01') AND NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id AND o.order_date >= DATE '2025-04-01' AND o.order_date < DATE '2025-07-01') ORDER BY 1",
+   "error": null,
+   "n_rows": 5,
+   "columns": [
+    "customer_id",
+    "customer_name"
+   ],
+   "csv": "customer_id,customer_name\n69,Customer 069\n157,Customer 157\n181,Customer 181\n263,Customer 263\n375,Customer 375\n",
+   "full": "customer_id,customer_name\n69,Customer 069\n157,Customer 157\n181,Customer 181\n263,Customer 263\n375,Customer 375\n"
+  },
+  {
+   "question": "Customers who have never returned an order",
+   "kind": "heldout",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.5,
+   "sql": "SELECT c.customer_id, c.customer_name FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id AND o.status = 'returned') ORDER BY 1",
+   "error": null,
+   "n_rows": 46,
+   "columns": [
+    "customer_id",
+    "customer_name"
+   ],
+   "csv": "customer_id,customer_name\n25,Customer 025\n44,Customer 044\n57,Customer 057\n75,Customer 075\n78,Customer 078\n97,Customer 097\n109,Customer 109\n118,Customer 118\n134,Customer 134\n146,Customer 146\n149,Customer 149\n164,Customer 164\n172,Customer 172\n179,Customer 179\n180,Customer 180\n187,Customer 187\n197,Customer 197\n203,Customer 203\n209,Customer 209\n216,Customer 216\n219,Customer 219\n226,Customer 226\n252,Customer 252\n255,Customer 255\n264,Customer 264\n265,Customer 265\n273,Customer 273\n276,Customer 276\n278,Customer 278\n295,Customer 295\n",
+   "full": "customer_id,customer_name\n25,Customer 025\n44,Customer 044\n57,Customer 057\n75,Customer 075\n78,Customer 078\n97,Customer 097\n109,Customer 109\n118,Customer 118\n134,Customer 134\n146,Customer 146\n149,Customer 149\n164,Customer 164\n172,Customer 172\n179,Customer 179\n180,Customer 180\n187,Customer 187\n197,Customer 197\n203,Customer 203\n209,Customer 209\n216,Customer 216\n219,Customer 219\n226,Customer 226\n252,Customer 252\n255,Customer 255\n264,Customer 264\n265,Customer 265\n273,Customer 273\n276,Customer 276\n278,Customer 278\n295,Customer 295\n305,Customer 305\n306,Customer 306\n310,Customer 310\n320,Customer 320\n327,Customer 327\n376,Customer 376\n382,Customer 382\n391,Customer 391\n396,Customer 396\n400,Customer 400\n402,Customer 402\n437,Customer 437\n443,Customer 443\n461,Customer 461\n470,Customer 470\n483,Customer 483\n"
+  },
+  {
+   "question": "Accounts that have lost deals but never won one",
+   "kind": "heldout",
+   "source": "data/test/crm.sqlite",
+   "success": true,
+   "attempts": 1,
+   "seconds": 2.1,
+   "sql": "SELECT DISTINCT a.name FROM deals dl JOIN accounts a ON dl.account_id = a.account_id WHERE dl.stage = 'Closed Lost' AND NOT EXISTS (SELECT 1 FROM deals dl2 JOIN accounts a2 ON dl2.account_id = a2.account_id WHERE dl2.stage = 'Closed Won' AND dl2.account_id = dl.account_id)",
+   "error": null,
+   "n_rows": 14,
+   "columns": [
+    "name"
+   ],
+   "csv": "name\nAccount 29\nAccount 34\nAccount 05\nAccount 09\nAccount 14\nAccount 25\nAccount 51\nAccount 26\nAccount 54\nAccount 06\nAccount 17\nAccount 19\nAccount 24\nAccount 43\n",
+   "full": "name\nAccount 29\nAccount 34\nAccount 05\nAccount 09\nAccount 14\nAccount 25\nAccount 51\nAccount 26\nAccount 54\nAccount 06\nAccount 17\nAccount 19\nAccount 24\nAccount 43\n"
+  },
+  {
+   "question": "Employees who never worked a shift longer than 10 hours",
+   "kind": "heldout",
+   "source": "data/test/lake",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.6,
+   "sql": "SELECT e.full_name, e.employee_id FROM employees e WHERE NOT EXISTS (SELECT 1 FROM attendance a WHERE a.employee_id = e.employee_id AND a.hours_worked > 10) ORDER BY 1",
+   "error": null,
+   "n_rows": 1,
+   "columns": [
+    "full_name",
+    "employee_id"
+   ],
+   "csv": "full_name,employee_id\nEmployee 062,62\n",
+   "full": "full_name,employee_id\nEmployee 062,62\n"
+  },
+  {
+   "question": "Invoices that have been partly paid but not in full",
+   "kind": "heldout",
+   "source": "data/test/warehouse.duckdb",
+   "success": false,
+   "attempts": 4,
+   "seconds": 10.3,
+   "sql": "SELECT i.invoice_id, i.customer, i.amount, SUM(p.amount) AS paid FROM payments p JOIN invoices i ON p.invoice_id = i.invoice_id WHERE SUM(p.amount) < i.amount AND SUM(p.amount) > 0 GROUP BY i.invoice_id, i.customer, i.amount HAVING SUM(p.amount) > 0",
+   "error": "Could not produce a working query after 4 attempts. Last error: BinderException: Binder Error: WHERE clause cannot contain aggregates!",
+   "n_rows": null,
+   "columns": null,
+   "csv": null,
+   "full": null
+  },
+  {
+   "question": "Average number of days from signup to first order, by customer region",
+   "kind": "heldout",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 3,
+   "seconds": 11.4,
+   "sql": "SELECT c.region, AVG(date_diff('day', c.signup_date, (SELECT MIN(o.order_date) FROM orders o WHERE o.customer_id = c.customer_id))) AS avg_days FROM customers c GROUP BY 1 ORDER BY 2",
+   "error": null,
+   "n_rows": 4,
+   "columns": [
+    "region",
+    "avg_days"
+   ],
+   "csv": "region,avg_days\nAPAC,-96.14782608695653\nLATAM,-60.90756302521008\nNorth America,-55.4485294117647\nEurope,1.0769230769230769\n",
+   "full": "region,avg_days\nAPAC,-96.14782608695653\nLATAM,-60.90756302521008\nNorth America,-55.4485294117647\nEurope,1.0769230769230769\n"
+  },
+  {
+   "question": "Average days late per customer, for payments made after the due date",
+   "kind": "heldout",
+   "source": "data/test/warehouse.duckdb",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.9,
+   "sql": "SELECT i.customer AS customer, AVG(date_diff('day', i.due_date, p.paid_date)) AS avg_days_late\nFROM payments p JOIN invoices i ON p.invoice_id = i.invoice_id\nWHERE p.paid_date > i.due_date\nGROUP BY 1\nORDER BY 1",
+   "error": null,
+   "n_rows": 6,
+   "columns": [
+    "customer",
+    "avg_days_late"
+   ],
+   "csv": "customer,avg_days_late\nAcme Co,10.26923076923077\nBlue Ocean Ltd,11.181818181818182\nKanto Labs,10.636363636363637\nLotus Foods,9.96551724137931\nNorthwind,10.925925925925926\nSiam Retail,9.185185185185185\n",
+   "full": "customer,avg_days_late\nAcme Co,10.26923076923077\nBlue Ocean Ltd,11.181818181818182\nKanto Labs,10.636363636363637\nLotus Foods,9.96551724137931\nNorthwind,10.925925925925926\nSiam Retail,9.185185185185185\n"
+  },
+  {
+   "question": "Number of deals per stage with a close date in the first quarter of 2026",
+   "kind": "heldout",
+   "source": "data/test/crm.sqlite",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.9,
+   "sql": "SELECT dl.stage AS stage, COUNT(*) AS deal_count\nFROM deals dl\nWHERE dl.close_date >= '2026-01-01' AND dl.close_date < '2026-04-01'\nGROUP BY 1\nORDER BY 1",
+   "error": null,
+   "n_rows": 5,
+   "columns": [
+    "stage",
+    "deal_count"
+   ],
+   "csv": "stage,deal_count\nClosed Lost,7\nClosed Won,15\nNegotiation,7\nProposal,7\nProspecting,12\n",
+   "full": "stage,deal_count\nClosed Lost,7\nClosed Won,15\nNegotiation,7\nProposal,7\nProspecting,12\n"
+  },
+  {
+   "question": "Total deal amount by close year and owner",
+   "kind": "heldout",
+   "source": "data/test/crm.sqlite",
+   "success": false,
+   "attempts": 4,
+   "seconds": 16.0,
+   "sql": "SELECT year(CAST(d.close_date AS DATE))) AS close_year, d.owner AS owner, SUM(d.amount) AS total_amount\nFROM deals d\nGROUP BY 1, 2\nORDER BY 1, 2",
+   "error": "Could not produce a working query after 4 attempts. Last error: This query is identical to an earlier attempt that already failed with: ParserException: Parser Error: syntax error at or near \")\"\n\nLINE 1: SELECT year(CAST(d.close_date AS DATE))) AS close_year, d.owner AS owner, SUM(d.amount) AS total_a...\n                                               ^\nYou must change the query to fix that error.",
+   "n_rows": null,
+   "columns": null,
+   "csv": null,
+   "full": null
+  },
+  {
+   "question": "How many employees were hired in each quarter of 2024?",
+   "kind": "heldout",
+   "source": "data/test/lake",
+   "success": false,
+   "attempts": 4,
+   "seconds": 12.2,
+   "sql": "SELECT quarter(e.hire_date) AS quarter, COUNT(*) AS employees FROM employees e WHERE year(e.hire_date)) = 2024 GROUP BY 1, quarter(e.hire_date) ORDER BY quarter(e.hire_date)",
+   "error": "Could not produce a working query after 4 attempts. Last error: ParserException: Parser Error: syntax error at or near \")\"\n\nLINE 1: ... COUNT(*) AS employees FROM employees e WHERE year(e.hire_date)) = 2024 GROUP BY 1, quarter(e.hire_date) ORDER BY quarter...\n                                                                          ^",
+   "n_rows": null,
+   "columns": null,
+   "csv": null,
+   "full": null
+  },
+  {
+   "question": "Total sessions on weekends versus weekdays for each source",
+   "kind": "heldout",
+   "source": "data/test/upload_me",
+   "success": false,
+   "attempts": 4,
+   "seconds": 53.5,
+   "sql": "SELECT weekend_source, SUM(weekend_total) AS weekend_total FROM (SELECT w.visit_date, w.source AS weekend_source, SUM(w.sessions) AS weekend_total FROM web_traffic w WHERE dayofweek(w.visit_date)) IN (0, 6) GROUP BY 1, weekend_source, weekend_total, weekend_total AS weekend_total FROM web_traffic w WHERE dayofweek(w.visit_date)) IN (0, 6) GROUP BY 1, weekend_source, weekend_total, weekend_total AS weekend_total FROM web_traffic w WHERE dayofweek(w.visit_date)) IN (0, 6) GROUP BY 1, weekend_source, weekend_total, weekend_total AS weekend_total FROM web_traffic w WHERE dayofweek(w.visit_date)) IN (0, 6) GROUP BY 1, weekend_source, weekend_total, weekend_total AS weekend_total FROM web_traffic w WHERE dayofweek(w.visit_date)) IN (0, 6) GROUP BY 1, weekend_source, weekend_total, weekend_total AS weekend_total FROM web_traffic w WHERE dayofweek(w.visit_date)) IN (0, 6) GROUP BY 1, weekend_source, weekend_total, weekend_total AS weekend_total FROM web_traffic w WHERE dayofweek(w.visit_date)) IN (0, 6) GROUP BY 1, weekend_source, weekend_total, weekend_total AS weekend_total FROM web_traffic w WHERE dayofweek(w.visit_date)) IN (0, 6) GROUP BY 1, weekend_source, weekend_total, weekend_total AS weekend_total FROM web_traffic w WHERE dayofweek(w.visit_date)) IN (0, 6) GROUP BY 1, weekend_source, weekend_total, weekend_total AS weekend_total FROM web_traffic w WHERE dayofweek(w.visit_date)) IN (0, 6) GROUP BY 1, weekend_source, weekend_total, weekend_total AS weekend_total FROM web_traffic w WHERE dayofweek(w.visit_date)) IN (0, 6) GROUP BY 1, weekend_source, weekend_total, weekend_total AS weekend_total FROM web_traffic w WHERE dayofweek(w.visit_date)) IN (0, 6) GROUP BY 1, weekend_source, weekend_total, weekend_total AS weekend_total FROM web_traffic w WHERE dayofweek(w.visit_date)) IN (0, 6) GROUP BY 1, weekend_source, weekend_total, weekend_total AS weekend_total FROM web_traffic w WHERE dayofweek(w.visit_date)) IN (0, 6) GROUP",
+   "error": "Could not produce a working query after 4 attempts. Last error: ParserException: Parser Error: syntax error at or near \"IN\"\n\nLINE 1: ...nd_total FROM web_traffic w WHERE dayofweek(w.visit_date)) IN (0, 6) GROUP BY 1, weekend_source, weekend_total, weeken...\n                                                                      ^^",
+   "n_rows": null,
+   "columns": null,
+   "csv": null,
+   "full": null
+  },
+  {
+   "question": "Open deals (not yet won or lost) with a close date before 2026-03-01",
+   "kind": "heldout",
+   "source": "data/test/crm.sqlite",
+   "success": false,
+   "attempts": 4,
+   "seconds": 14.7,
+   "sql": "SELECT d.deal_id, d.amount, CAST(d.close_date AS DATE)) AS close_date FROM deals d WHERE d.stage NOT IN ('Closed Won', 'Closed Lost') AND CAST(d.close_date AS DATE)) < DATE '2026-03-01'",
+   "error": "Could not produce a working query after 4 attempts. Last error: This query is identical to an earlier attempt that already failed with: ParserException: Parser Error: syntax error at or near \")\"\n\nLINE 1: SELECT d.deal_id, d.amount, CAST(d.close_date AS DATE)) AS close_date FROM deals d WHERE d.stage NOT IN ('Closed...\n                                                              ^\nYou must change the query to fix that error.",
+   "n_rows": null,
+   "columns": null,
+   "csv": null,
+   "full": null
+  },
+  {
+   "question": "Average resolution hours for tickets opened on Mondays, by priority",
+   "kind": "heldout",
+   "source": "data/test/upload_me",
+   "success": false,
+   "attempts": 4,
+   "seconds": 12.0,
+   "sql": "SELECT t.priority AS priority, AVG(t.resolution_hours) AS avg_resolution_hours\nFROM support_tickets t\nWHERE dayofweek(t.opened_date)) = 1\nGROUP BY 1\nORDER BY 1",
+   "error": "Could not produce a working query after 4 attempts. Last error: This query is identical to an earlier attempt that already failed with: ParserException: Parser Error: syntax error at or near \")\"\n\nLINE 3: WHERE dayofweek(t.opened_date)) = 1\n                                      ^\nYou must change the query to fix that error.",
+   "n_rows": null,
+   "columns": null,
+   "csv": null,
+   "full": null
+  },
+  {
+   "question": "Running total of payments received by month",
+   "kind": "heldout2",
+   "source": "data/test/warehouse.duckdb",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.8,
+   "sql": "SELECT monthname(p.paid_date) AS month, SUM(p.amount) AS payments, SUM(SUM(p.amount)) OVER (ORDER BY month(p.paid_date)) AS cumulative_payments FROM payments p GROUP BY 1, month(p.paid_date) ORDER BY month(p.paid_date)",
+   "error": null,
+   "n_rows": 12,
+   "columns": [
+    "month",
+    "payments",
+    "cumulative_payments"
+   ],
+   "csv": "month,payments,cumulative_payments\nJanuary,2627276.8400000003,2627276.8400000003\nFebruary,3867471.7400000007,6494748.580000001\nMarch,5295570.289999999,11790318.870000001\nApril,4356583.529999999,16146902.4\nMay,6481390.480000002,22628292.880000003\nJune,3336488.85,25964781.730000004\nJuly,2498987.6100000003,28463769.340000004\nAugust,2255859.21,30719628.550000004\nSeptember,3002053.43,33721681.980000004\nOctober,4898202.91,38619884.89\nNovember,1943863.99,40563748.88\nDecember,2849527.2699999996,43413276.150000006\n",
+   "full": "month,payments,cumulative_payments\nJanuary,2627276.8400000003,2627276.8400000003\nFebruary,3867471.7400000007,6494748.580000001\nMarch,5295570.289999999,11790318.870000001\nApril,4356583.529999999,16146902.4\nMay,6481390.480000002,22628292.880000003\nJune,3336488.85,25964781.730000004\nJuly,2498987.6100000003,28463769.340000004\nAugust,2255859.21,30719628.550000004\nSeptember,3002053.43,33721681.980000004\nOctober,4898202.91,38619884.89\nNovember,1943863.99,40563748.88\nDecember,2849527.2699999996,43413276.150000006\n"
+  },
+  {
+   "question": "Cumulative headcount of hires by hire year",
+   "kind": "heldout2",
+   "source": "data/test/lake",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.6,
+   "sql": "SELECT year(e.hire_date) AS hire_year, COUNT(*) AS hires, SUM(COUNT(*)) OVER (ORDER BY year(e.hire_date)) AS cumulative_hires FROM employees e GROUP BY 1 ORDER BY 1",
+   "error": null,
+   "n_rows": 7,
+   "columns": [
+    "hire_year",
+    "hires",
+    "cumulative_hires"
+   ],
+   "csv": "hire_year,hires,cumulative_hires\n2019,21,21\n2020,14,35\n2021,18,53\n2022,19,72\n2023,14,86\n2024,25,111\n2025,9,120\n",
+   "full": "hire_year,hires,cumulative_hires\n2019,21,21\n2020,14,35\n2021,18,53\n2022,19,72\n2023,14,86\n2024,25,111\n2025,9,120\n"
+  },
+  {
+   "question": "Change in tickets opened compared with the previous month",
+   "kind": "heldout2",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.9,
+   "sql": "SELECT date_trunc('month', t.opened_date) AS month_start, COUNT(*) AS tickets_opened, COUNT(*) - LAG(COUNT(*)) OVER (ORDER BY date_trunc('month', t.opened_date)) AS change FROM support_tickets t GROUP BY 1 ORDER BY 1",
+   "error": null,
+   "n_rows": 10,
+   "columns": [
+    "month_start",
+    "tickets_opened",
+    "change"
+   ],
+   "csv": "month_start,tickets_opened,change\n2026-01-01T00:00:00.000000,48,\n2026-02-01T00:00:00.000000,51,3\n2026-03-01T00:00:00.000000,50,-1\n2026-04-01T00:00:00.000000,46,-4\n2026-05-01T00:00:00.000000,54,8\n2026-06-01T00:00:00.000000,56,2\n2026-07-01T00:00:00.000000,73,17\n2026-08-01T00:00:00.000000,33,-40\n2026-09-01T00:00:00.000000,41,8\n2026-10-01T00:00:00.000000,48,7\n",
+   "full": "month_start,tickets_opened,change\n2026-01-01T00:00:00.000000,48,\n2026-02-01T00:00:00.000000,51,3\n2026-03-01T00:00:00.000000,50,-1\n2026-04-01T00:00:00.000000,46,-4\n2026-05-01T00:00:00.000000,54,8\n2026-06-01T00:00:00.000000,56,2\n2026-07-01T00:00:00.000000,73,17\n2026-08-01T00:00:00.000000,33,-40\n2026-09-01T00:00:00.000000,41,8\n2026-10-01T00:00:00.000000,48,7\n"
+  },
+  {
+   "question": "The two best-selling products by completed revenue in each category",
+   "kind": "heldout2",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 2.5,
+   "sql": "SELECT p.category, p.product_name, SUM(o.revenue) AS total_revenue FROM orders o JOIN products p ON o.product_id = p.product_id WHERE o.status = 'completed' GROUP BY p.category, p.product_id, p.product_name QUALIFY ROW_NUMBER() OVER (PARTITION BY p.category ORDER BY SUM(o.revenue) DESC) <= 2 ORDER BY p.category, total_revenue DESC",
+   "error": null,
+   "n_rows": 10,
+   "columns": [
+    "category",
+    "product_name",
+    "total_revenue"
+   ],
+   "csv": "category,product_name,total_revenue\nAccessories,Accessorie Model 42,31994.620000000017\nAccessories,Accessorie Model 27,30215.149999999878\nAudio,Audi Model 41,119176.82999999993\nAudio,Audi Model 47,117557.42000000001\nLaptops,Laptop Model 12,886710.8399999975\nLaptops,Laptop Model 45,843730.1300000006\nMonitors,Monitor Model 48,200557.3599999997\nMonitors,Monitor Model 28,195536.08000000045\nPhones,Phone Model 15,610231.320000001\nPhones,Phone Model 9,529620.1700000007\n",
+   "full": "category,product_name,total_revenue\nAccessories,Accessorie Model 42,31994.620000000017\nAccessories,Accessorie Model 27,30215.149999999878\nAudio,Audi Model 41,119176.82999999993\nAudio,Audi Model 47,117557.42000000001\nLaptops,Laptop Model 12,886710.8399999975\nLaptops,Laptop Model 45,843730.1300000006\nMonitors,Monitor Model 48,200557.3599999997\nMonitors,Monitor Model 28,195536.08000000045\nPhones,Phone Model 15,610231.320000001\nPhones,Phone Model 9,529620.1700000007\n"
+  },
+  {
+   "question": "Each department's share of the company's total monthly payroll",
+   "kind": "heldout2",
+   "source": "data/test/lake",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.9,
+   "sql": "SELECT d.department_name AS department, SUM(e.monthly_salary) AS total, SUM(e.monthly_salary) / SUM(SUM(e.monthly_salary)) OVER () AS share FROM employees e JOIN departments d ON e.department_id = d.department_id GROUP BY 1 ORDER BY 3 DESC",
+   "error": null,
+   "n_rows": 5,
+   "columns": [
+    "department",
+    "total",
+    "share"
+   ],
+   "csv": "department,total,share\nEngineering,5363000,0.39561817645323105\nSales,3608500,0.26619209206255534\nSupport,2168500,0.15996606668633814\nMarketing,1719500,0.12684420182944822\nFinance,696500,0.05137946296842726\n",
+   "full": "department,total,share\nEngineering,5363000,0.39561817645323105\nSales,3608500,0.26619209206255534\nSupport,2168500,0.15996606668633814\nMarketing,1719500,0.12684420182944822\nFinance,696500,0.05137946296842726\n"
+  },
+  {
+   "question": "Running total of sessions by week for the /signup page",
+   "kind": "heldout2",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 3,
+   "seconds": 8.8,
+   "sql": "SELECT week_start, SUM(sessions) AS sessions, SUM(SUM(sessions)) OVER (ORDER BY week_start) AS cumulative_sessions FROM (SELECT date_trunc('week', w.visit_date) AS week_start, SUM(w.sessions) AS sessions FROM web_traffic w WHERE w.page = '/signup' GROUP BY 1) w GROUP BY 1 ORDER BY week_start",
+   "error": null,
+   "n_rows": 27,
+   "columns": [
+    "week_start",
+    "sessions",
+    "cumulative_sessions"
+   ],
+   "csv": "week_start,sessions,cumulative_sessions\n2025-12-29T00:00:00.000000,3935,3935\n2026-01-05T00:00:00.000000,6945,10880\n2026-01-12T00:00:00.000000,5223,16103\n2026-01-19T00:00:00.000000,7504,23607\n2026-01-26T00:00:00.000000,8671,32278\n2026-02-02T00:00:00.000000,5692,37970\n2026-02-09T00:00:00.000000,7416,45386\n2026-02-16T00:00:00.000000,6737,52123\n2026-02-23T00:00:00.000000,7287,59410\n2026-03-02T00:00:00.000000,8866,68276\n2026-03-09T00:00:00.000000,7143,75419\n2026-03-16T00:00:00.000000,6007,81426\n2026-03-23T00:00:00.000000,5780,87206\n2026-03-30T00:00:00.000000,6183,93389\n2026-04-06T00:00:00.000000,6545,99934\n2026-04-13T00:00:00.000000,6315,106249\n2026-04-20T00:00:00.000000,4528,110777\n2026-04-27T00:00:00.000000,6485,117262\n2026-05-04T00:00:00.000000,6685,123947\n2026-05-11T00:00:00.000000,6860,130807\n2026-05-18T00:00:00.000000,5830,136637\n2026-05-25T00:00:00.000000,4931,141568\n2026-06-01T00:00:00.000000,6619,148187\n2026-06-08T00:00:00.000000,5696,153883\n2026-06-15T00:00:00.000000,7837,161720\n2026-06-22T00:00:00.000000,4242,165962\n2026-06-29T00:00:00.000000,587,166549\n",
+   "full": "week_start,sessions,cumulative_sessions\n2025-12-29T00:00:00.000000,3935,3935\n2026-01-05T00:00:00.000000,6945,10880\n2026-01-12T00:00:00.000000,5223,16103\n2026-01-19T00:00:00.000000,7504,23607\n2026-01-26T00:00:00.000000,8671,32278\n2026-02-02T00:00:00.000000,5692,37970\n2026-02-09T00:00:00.000000,7416,45386\n2026-02-16T00:00:00.000000,6737,52123\n2026-02-23T00:00:00.000000,7287,59410\n2026-03-02T00:00:00.000000,8866,68276\n2026-03-09T00:00:00.000000,7143,75419\n2026-03-16T00:00:00.000000,6007,81426\n2026-03-23T00:00:00.000000,5780,87206\n2026-03-30T00:00:00.000000,6183,93389\n2026-04-06T00:00:00.000000,6545,99934\n2026-04-13T00:00:00.000000,6315,106249\n2026-04-20T00:00:00.000000,4528,110777\n2026-04-27T00:00:00.000000,6485,117262\n2026-05-04T00:00:00.000000,6685,123947\n2026-05-11T00:00:00.000000,6860,130807\n2026-05-18T00:00:00.000000,5830,136637\n2026-05-25T00:00:00.000000,4931,141568\n2026-06-01T00:00:00.000000,6619,148187\n2026-06-08T00:00:00.000000,5696,153883\n2026-06-15T00:00:00.000000,7837,161720\n2026-06-22T00:00:00.000000,4242,165962\n2026-06-29T00:00:00.000000,587,166549\n"
+  },
+  {
+   "question": "Among deals that closed in 2025, what percentage were won, by owner?",
+   "kind": "heldout2",
+   "source": "data/test/crm.sqlite",
+   "success": true,
+   "attempts": 1,
+   "seconds": 2.0,
+   "sql": "SELECT d.owner AS owner, 100.0 * AVG(CASE WHEN d.stage = 'Closed Won' THEN 1.0 ELSE 0.0 END) AS pct FROM deals d WHERE year(CAST(d.close_date AS DATE)) = 2025 GROUP BY 1 ORDER BY 2 DESC",
+   "error": null,
+   "n_rows": 4,
+   "columns": [
+    "owner",
+    "pct"
+   ],
+   "csv": "owner,pct\nNat,27.027027027027028\nPloy,25.64102564102564\nKen,21.052631578947366\nMai,13.043478260869565\n",
+   "full": "owner,pct\nNat,27.027027027027028\nPloy,25.64102564102564\nKen,21.052631578947366\nMai,13.043478260869565\n"
+  },
+  {
+   "question": "Percentage of urgent tickets that got a CSAT score of 4 or 5, by channel",
+   "kind": "heldout2",
+   "source": "data/test/upload_me",
+   "success": false,
+   "attempts": 4,
+   "seconds": 15.8,
+   "sql": "SELECT t.channel AS channel, 100.0 * AVG(CASE WHEN t.csat_score >= 4 THEN 1.0 ELSE 0.0 END)) AS pct_urgent_csat_45 FROM support_tickets t WHERE t.priority = 'urgent' GROUP BY 1 ORDER BY 1",
+   "error": "Could not produce a working query after 4 attempts. Last error: ParserException: Parser Error: syntax error at or near \")\"\n\nLINE 1: ... 100.0 * AVG(CASE WHEN t.csat_score >= 4 THEN 1.0 ELSE 0.0 END)) AS pct_urgent_csat_45 FROM support_tickets t WHERE t.prio...\n                                                                          ^",
+   "n_rows": null,
+   "columns": null,
+   "csv": null,
+   "full": null
+  },
+  {
+   "question": "Of the completed orders, what share had a quantity of 3 or more, by customer segment?",
+   "kind": "heldout2",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 2.0,
+   "sql": "SELECT c.segment AS segment, AVG(CASE WHEN o.quantity >= 3 THEN 1.0 ELSE 0.0 END) AS share FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.status = 'completed' GROUP BY 1 ORDER BY 2 DESC",
+   "error": null,
+   "n_rows": 3,
+   "columns": [
+    "segment",
+    "share"
+   ],
+   "csv": "segment,share\nConsumer,0.20274584929757344\nSMB,0.20087527352297593\nEnterprise,0.19955065359477125\n",
+   "full": "segment,share\nConsumer,0.20274584929757344\nSMB,0.20087527352297593\nEnterprise,0.19955065359477125\n"
+  },
+  {
+   "question": "Return rate by product category, out of orders that were delivered (completed or returned)",
+   "kind": "heldout2",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 2.2,
+   "sql": "SELECT p.category AS category, 100.0 * AVG(CASE WHEN o.status = 'returned' THEN 1.0 ELSE 0.0 END) AS return_pct FROM orders o JOIN products p ON o.product_id = p.product_id WHERE o.status IN ('completed', 'returned') GROUP BY 1 ORDER BY 2 DESC",
+   "error": null,
+   "n_rows": 5,
+   "columns": [
+    "category",
+    "return_pct"
+   ],
+   "csv": "category,return_pct\nMonitors,6.854838709677419\nAudio,6.504065040650407\nLaptops,6.247787610619469\nAccessories,5.513307984790875\nPhones,5.404498153742867\n",
+   "full": "category,return_pct\nMonitors,6.854838709677419\nAudio,6.504065040650407\nLaptops,6.247787610619469\nAccessories,5.513307984790875\nPhones,5.404498153742867\n"
+  },
+  {
+   "question": "In the Engineering department, what percentage of employees in each city earn over 150,000 a month?",
+   "kind": "heldout2",
+   "source": "data/test/lake",
+   "success": true,
+   "attempts": 1,
+   "seconds": 2.3,
+   "sql": "SELECT e.city AS city, 100.0 * AVG(CASE WHEN e.monthly_salary > 150000 THEN 1.0 ELSE 0.0 END) AS pct FROM employees e JOIN departments d ON e.department_id = d.department_id WHERE d.department_name = 'Engineering' GROUP BY 1 ORDER BY 2 DESC",
+   "error": null,
+   "n_rows": 4,
+   "columns": [
+    "city",
+    "pct"
+   ],
+   "csv": "city,pct\nTokyo,37.5\nBangkok,33.33333333333333\nSingapore,12.5\nChiang Mai,7.6923076923076925\n",
+   "full": "city,pct\nTokyo,37.5\nBangkok,33.33333333333333\nSingapore,12.5\nChiang Mai,7.6923076923076925\n"
+  },
+  {
+   "question": "Customers who returned an order in 2024 but made no returns in 2025",
+   "kind": "heldout2",
+   "source": "data/sample",
+   "success": false,
+   "attempts": 4,
+   "seconds": 19.4,
+   "sql": "SELECT c.customer_id, c.customer_name, c.region, c.segment FROM customers c WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id AND o.status = 'returned' AND year(o.order_date) = 2024)) AND NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id AND o.status = 'returned' AND year(o.order_date) = 2025))",
+   "error": "Could not produce a working query after 4 attempts. Last error: ParserException: Parser Error: syntax error at or near \")\"\n\nLINE 1: ... AND o.status = 'returned' AND year(o.order_date) = 2024)) AND NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id...\n                                                                    ^",
+   "n_rows": null,
+   "columns": null,
+   "csv": null,
+   "full": null
+  },
+  {
+   "question": "Employees with a shift over 10 hours in January 2026 but no shift over 10 hours in February 2026",
+   "kind": "heldout2",
+   "source": "data/test/lake",
+   "success": true,
+   "attempts": 1,
+   "seconds": 3.7,
+   "sql": "SELECT e.employee_id, e.full_name FROM employees e WHERE EXISTS (SELECT 1 FROM attendance a WHERE a.employee_id = e.employee_id AND a.work_date >= DATE '2026-01-01' AND a.work_date < DATE '2026-01-01' AND a.hours_worked > 10) AND NOT EXISTS (SELECT 1 FROM attendance a WHERE a.employee_id = e.employee_id AND a.work_date >= DATE '2026-02-01' AND a.work_date < DATE '2026-02-01' AND a.hours_worked > 10)",
+   "error": null,
+   "n_rows": 0,
+   "columns": [
+    "employee_id",
+    "full_name"
+   ],
+   "csv": "employee_id,full_name\n",
+   "full": "employee_id,full_name\n"
+  },
+  {
+   "question": "Accounts in Thailand with no deal in the Proposal stage",
+   "kind": "heldout2",
+   "source": "data/test/crm.sqlite",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.4,
+   "sql": "SELECT DISTINCT a.name FROM accounts a WHERE a.country = 'Thailand' AND NOT EXISTS (SELECT 1 FROM deals dl WHERE dl.account_id = a.account_id AND dl.stage = 'Proposal')",
+   "error": null,
+   "n_rows": 5,
+   "columns": [
+    "name"
+   ],
+   "csv": "name\nAccount 14\nAccount 40\nAccount 59\nAccount 38\nAccount 45\n",
+   "full": "name\nAccount 14\nAccount 40\nAccount 59\nAccount 38\nAccount 45\n"
+  },
+  {
+   "question": "Customers who signed up in 2025 and have never had an order cancelled",
+   "kind": "heldout2",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.8,
+   "sql": "SELECT c.customer_id, c.customer_name FROM customers c WHERE c.signup_date >= DATE '2025-01-01' AND NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id AND o.status = 'cancelled')",
+   "error": null,
+   "n_rows": 16,
+   "columns": [
+    "customer_id",
+    "customer_name"
+   ],
+   "csv": "customer_id,customer_name\n73,Customer 073\n98,Customer 098\n103,Customer 103\n148,Customer 148\n168,Customer 168\n176,Customer 176\n197,Customer 197\n202,Customer 202\n214,Customer 214\n283,Customer 283\n324,Customer 324\n349,Customer 349\n382,Customer 382\n384,Customer 384\n415,Customer 415\n496,Customer 496\n",
+   "full": "customer_id,customer_name\n73,Customer 073\n98,Customer 098\n103,Customer 103\n148,Customer 148\n168,Customer 168\n176,Customer 176\n197,Customer 197\n202,Customer 202\n214,Customer 214\n283,Customer 283\n324,Customer 324\n349,Customer 349\n382,Customer 382\n384,Customer 384\n415,Customer 415\n496,Customer 496\n"
+  },
+  {
+   "question": "Customers with an invoice over 245,000 issued in 2025 but none over 245,000 issued in 2026",
+   "kind": "heldout2",
+   "source": "data/test/warehouse.duckdb",
+   "success": true,
+   "attempts": 1,
+   "seconds": 3.0,
+   "sql": "SELECT DISTINCT i.customer FROM invoices i WHERE i.amount > 245000 AND i.issue_date >= DATE '2025-01-01' AND i.issue_date < DATE '2025-12-31' EXCEPT SELECT DISTINCT i.customer FROM invoices i WHERE i.amount > 245000 AND i.issue_date >= DATE '2026-01-01' AND i.issue_date < DATE '2026-12-31'",
+   "error": null,
+   "n_rows": 2,
+   "columns": [
+    "customer"
+   ],
+   "csv": "customer\nNorthwind\nAcme Co\n",
+   "full": "customer\nNorthwind\nAcme Co\n"
+  },
+  {
+   "question": "Number of payments made more than 7 days after the invoice due date, per customer",
+   "kind": "heldout2",
+   "source": "data/test/warehouse.duckdb",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.8,
+   "sql": "SELECT i.customer AS customer, COUNT(*) AS payment_count\nFROM payments p JOIN invoices i ON p.invoice_id = i.invoice_id\nWHERE date_diff('day', i.due_date, i.due_date) > 7\nGROUP BY 1\nORDER BY 1",
+   "error": null,
+   "n_rows": 0,
+   "columns": [
+    "customer",
+    "payment_count"
+   ],
+   "csv": "customer,payment_count\n",
+   "full": "customer,payment_count\n"
+  },
+  {
+   "question": "Average hours worked on Fridays, by department",
+   "kind": "heldout2",
+   "source": "data/test/lake",
+   "success": false,
+   "attempts": 4,
+   "seconds": 22.6,
+   "sql": "SELECT d.department_name AS department, AVG(a.hours_worked) AS avg_hours FROM attendance a JOIN employees e ON a.employee_id = e.employee_id JOIN departments d ON e.department_id = d.department_id WHERE dayofweek(a.work_date)) = 5 AND dayofweek(a.work_date)) = 120 AND dayofweek(a.work_date)) = 120 AND dayofweek(a.work_date)) = 120 AND dayofweek(a.work_date)) = 120 AND dayofweek(a.work_date)) = 120 AND dayofweek(a.work_date)) = 120 AND dayofweek(a.work_date)) = 120 AND dayofweek(a.work_date)) = 120 AND dayofweek(a.work_date)) = 120 AND dayofweek(a.work_date)) = 120 AND dayofweek(a.work_date)) = 120 AND dayofweek(a.work_date)) = 120 AND dayofweek(a.work_date)) = 120 AND dayofweek(a.work_date)) = 120 AND dayofweek(a.work_date)) = 120 AND dayofweek(a.work_date)) = 120 AND dayofweek(a.work_date)) = 120 AND dayofweek(a.work_date)) = 120 AND dayofweek(a.work_date)) = 120 AND dayofweek(a.work_date)) = 120 AND dayofweek(a.work_date)) = 120 AND dayofweek(a.work_date)) = 120 AND dayofweek(a.work_date)) = 120 AND dayofweek(a.work_date)) = 120 AND dayofweek(a.work_date)) = 120 AND dayofweek(a.work_date)) = 120 AND dayofweek(a.work_date)) = 120 AND dayofweek(a.work_date)) = 120 AND dayofweek(a.work_date)) = 120 AND dayofweek(a.work_date)) = 120 AND dayofweek(a.work_date)) = 120 AND dayofweek(a.work_date)) = 120 AND dayofweek(a.work_date)) = 120 AND dayofweek(a.work_date)) = 120 AND dayofweek(a.work_date)) = 120 AND",
+   "error": "Could not produce a working query after 4 attempts. Last error: ParserException: Parser Error: syntax error at or near \")\"\n\nLINE 1: ... e.department_id = d.department_id WHERE dayofweek(a.work_date)) = 5 AND dayofweek(a.work_date)) = 120 AND dayofweek(a...\n                                                                          ^",
+   "n_rows": null,
+   "columns": null,
+   "csv": null,
+   "full": null
+  },
+  {
+   "question": "Total sessions on the /docs page for each day of the week",
+   "kind": "heldout2",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.4,
+   "sql": "SELECT dayname(w.visit_date) AS day_of_week, SUM(w.sessions) AS total_sessions\nFROM web_traffic w\nWHERE w.page = '/docs'\nGROUP BY 1\nORDER BY 1",
+   "error": null,
+   "n_rows": 7,
+   "columns": [
+    "day_of_week",
+    "total_sessions"
+   ],
+   "csv": "day_of_week,total_sessions\nFriday,22450\nMonday,25805\nSaturday,24582\nSunday,25824\nThursday,21348\nTuesday,22935\nWednesday,22374\n",
+   "full": "day_of_week,total_sessions\nFriday,22450\nMonday,25805\nSaturday,24582\nSunday,25824\nThursday,21348\nTuesday,22935\nWednesday,22374\n"
+  },
+  {
+   "question": "Average deal amount for deals closing on a Friday, by stage",
+   "kind": "heldout2",
+   "source": "data/test/crm.sqlite",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.5,
+   "sql": "SELECT d.stage AS stage, AVG(d.amount) AS avg_amount\nFROM deals d\nWHERE dayofweek(CAST(d.close_date AS DATE)) = 5\nGROUP BY 1\nORDER BY 1",
+   "error": null,
+   "n_rows": 5,
+   "columns": [
+    "stage",
+    "avg_amount"
+   ],
+   "csv": "stage,avg_amount\nClosed Lost,1151101.897\nClosed Won,1582836.82\nNegotiation,1030744.6028571429\nProposal,1712205.78\nProspecting,950148.5611111112\n",
+   "full": "stage,avg_amount\nClosed Lost,1151101.897\nClosed Won,1582836.82\nNegotiation,1030744.6028571429\nProposal,1712205.78\nProspecting,950148.5611111112\n"
+  },
+  {
+   "question": "For payments made on or before the due date, how many days early did they arrive on average, by customer?",
+   "kind": "heldout2",
+   "source": "data/test/warehouse.duckdb",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.9,
+   "sql": "SELECT i.customer AS customer, AVG(date_diff('day', p.paid_date, i.due_date)) AS avg_days_early FROM payments p JOIN invoices i ON p.invoice_id = i.invoice_id WHERE p.paid_date <= i.due_date GROUP BY 1 ORDER BY 2 DESC",
+   "error": null,
+   "n_rows": 6,
+   "columns": [
+    "customer",
+    "avg_days_early"
+   ],
+   "csv": "customer,avg_days_early\nNorthwind,13.61111111111111\nKanto Labs,13.128205128205128\nAcme Co,13.0625\nLotus Foods,13.0\nBlue Ocean Ltd,11.147058823529411\nSiam Retail,9.119047619047619\n",
+   "full": "customer,avg_days_early\nNorthwind,13.61111111111111\nKanto Labs,13.128205128205128\nAcme Co,13.0625\nLotus Foods,13.0\nBlue Ocean Ltd,11.147058823529411\nSiam Retail,9.119047619047619\n"
+  },
+  {
+   "question": "How many days before or after 2026-06-30 does each Negotiation deal close?",
+   "kind": "heldout2",
+   "source": "data/test/crm.sqlite",
+   "success": false,
+   "attempts": 4,
+   "seconds": 11.1,
+   "sql": "SELECT date_diff('day', CAST(d.close_date AS DATE))) AS days_before_30, date_diff('day', CAST(d.close_date AS DATE)) - 30 AS days_after_30 FROM deals d WHERE d.stage = 'Negotiation' AND CAST(d.close_date AS DATE)) < DATE '2026-06-30'",
+   "error": "Could not produce a working query after 4 attempts. Last error: ParserException: Parser Error: syntax error at or near \")\"\n\nLINE 1: SELECT date_diff('day', CAST(d.close_date AS DATE))) AS days_before_30, date_diff('day', CAST(d.close_date...\n                                                           ^",
+   "n_rows": null,
+   "columns": null,
+   "csv": null,
+   "full": null
+  },
+  {
+   "question": "Number of customers who placed their first order within 60 days of signing up, by segment",
+   "kind": "heldout2",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.6,
+   "sql": "SELECT c.segment AS segment, COUNT(*) AS customer_count\nFROM customers c\nWHERE date_diff('day', c.signup_date, c.signup_date) <= 60\nGROUP BY 1\nORDER BY 1",
+   "error": null,
+   "n_rows": 3,
+   "columns": [
+    "segment",
+    "customer_count"
+   ],
+   "csv": "segment,customer_count\nConsumer,174\nEnterprise,133\nSMB,193\n",
+   "full": "segment,customer_count\nConsumer,174\nEnterprise,133\nSMB,193\n"
+  },
+  {
+   "question": "Total invoiced amount and total paid amount for each customer",
+   "kind": "heldout2",
+   "source": "data/test/warehouse.duckdb",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.5,
+   "sql": "SELECT i.customer AS customer, SUM(i.amount) AS total_invoiced, SUM(p.amount) AS total_paid FROM invoices i LEFT JOIN payments p ON p.invoice_id = i.invoice_id GROUP BY 1 ORDER BY 1",
+   "error": null,
+   "n_rows": 6,
+   "columns": [
+    "customer",
+    "total_invoiced",
+    "total_paid"
+   ],
+   "csv": "customer,total_invoiced,total_paid\nAcme Co,7871603.16,6941584.920000002\nBlue Ocean Ltd,8033638.000000001,7346143.900000001\nKanto Labs,8706944.909999998,7696073.549999998\nLotus Foods,9355980.049999999,6706091.859999999\nNorthwind,7557422.899999999,6498627.599999999\nSiam Retail,9906099.069999998,8224754.320000001\n",
+   "full": "customer,total_invoiced,total_paid\nAcme Co,7871603.16,6941584.920000002\nBlue Ocean Ltd,8033638.000000001,7346143.900000001\nKanto Labs,8706944.909999998,7696073.549999998\nLotus Foods,9355980.049999999,6706091.859999999\nNorthwind,7557422.899999999,6498627.599999999\nSiam Retail,9906099.069999998,8224754.320000001\n"
+  },
+  {
+   "question": "Each department's annual budget next to its total hours worked in 2026",
+   "kind": "heldout2",
+   "source": "data/test/lake",
+   "success": false,
+   "attempts": 4,
+   "seconds": 18.2,
+   "sql": "SELECT d.department_name, SUM(a.hours_worked) AS total_hours, d.annual_budget FROM attendance a JOIN employees e ON a.employee_id = e.employee_id JOIN departments d ON e.department_id = d.department_id WHERE year(a.work_date)) = 2026 GROUP BY d.department_name, d.annual_budget ORDER BY total_hours DESC",
+   "error": "Could not produce a working query after 4 attempts. Last error: ParserException: Parser Error: syntax error at or near \")\"\n\nLINE 1: ... d ON e.department_id = d.department_id WHERE year(a.work_date)) = 2026 GROUP BY d.department_name, d.annual_budget ORDER...\n                                                                          ^",
+   "n_rows": null,
+   "columns": null,
+   "csv": null,
+   "full": null
+  },
+  {
+   "question": "Unpaid amount still owed on each invoice issued in 2026 that is not fully paid",
+   "kind": "heldout2",
+   "source": "data/test/warehouse.duckdb",
+   "success": false,
+   "attempts": 4,
+   "seconds": 19.6,
+   "sql": "SELECT i.invoice_id, SUM(p.amount) AS paid, SUM(i.amount) - SUM(p.amount) AS owed FROM payments p JOIN invoices i ON p.invoice_id = i.invoice_id WHERE year(i.issue_date)) = 2026 AND NOT EXISTS (SELECT 1 FROM payments p2 WHERE p2.invoice_id = i.invoice_id AND p2.paid_date < i.due_date) GROUP BY i.invoice_id, i.amount, i.due_date HAVING SUM(p.amount) <= SUM(i.amount) ORDER BY SUM(i.amount) - SUM(p.amount) DESC",
+   "error": "Could not produce a working query after 4 attempts. Last error: ParserException: Parser Error: syntax error at or near \")\"\n\nLINE 1: ... i ON p.invoice_id = i.invoice_id WHERE year(i.issue_date)) = 2026 AND NOT EXISTS (SELECT 1 FROM payments p2 WHERE...\n                                                                     ^",
+   "n_rows": null,
+   "columns": null,
+   "csv": null,
+   "full": null
+  },
+  {
+   "question": "New customer signups per quarter by region",
+   "kind": "heldout2",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.6,
+   "sql": "SELECT date_trunc('quarter', c.signup_date) AS quarter_start, c.region AS region, COUNT(*) AS new_signups FROM customers c GROUP BY 1, 2 ORDER BY 1, 2",
+   "error": null,
+   "n_rows": 40,
+   "columns": [
+    "quarter_start",
+    "region",
+    "new_signups"
+   ],
+   "csv": "quarter_start,region,new_signups\n2023-01-01T00:00:00.000000,APAC,9\n2023-01-01T00:00:00.000000,Europe,18\n2023-01-01T00:00:00.000000,LATAM,12\n2023-01-01T00:00:00.000000,North America,14\n2023-04-01T00:00:00.000000,APAC,13\n2023-04-01T00:00:00.000000,Europe,20\n2023-04-01T00:00:00.000000,LATAM,13\n2023-04-01T00:00:00.000000,North America,11\n2023-07-01T00:00:00.000000,APAC,9\n2023-07-01T00:00:00.000000,Europe,16\n2023-07-01T00:00:00.000000,LATAM,16\n2023-07-01T00:00:00.000000,North America,18\n2023-10-01T00:00:00.000000,APAC,11\n2023-10-01T00:00:00.000000,Europe,11\n2023-10-01T00:00:00.000000,LATAM,8\n2023-10-01T00:00:00.000000,North America,10\n2024-01-01T00:00:00.000000,APAC,11\n2024-01-01T00:00:00.000000,Europe,15\n2024-01-01T00:00:00.000000,LATAM,15\n2024-01-01T00:00:00.000000,North America,21\n2024-04-01T00:00:00.000000,APAC,10\n2024-04-01T00:00:00.000000,Europe,13\n2024-04-01T00:00:00.000000,LATAM,11\n2024-04-01T00:00:00.000000,North America,13\n2024-07-01T00:00:00.000000,APAC,17\n2024-07-01T00:00:00.000000,Europe,14\n2024-07-01T00:00:00.000000,LATAM,4\n2024-07-01T00:00:00.000000,North America,15\n2024-10-01T00:00:00.000000,APAC,10\n2024-10-01T00:00:00.000000,Europe,4\n",
+   "full": "quarter_start,region,new_signups\n2023-01-01T00:00:00.000000,APAC,9\n2023-01-01T00:00:00.000000,Europe,18\n2023-01-01T00:00:00.000000,LATAM,12\n2023-01-01T00:00:00.000000,North America,14\n2023-04-01T00:00:00.000000,APAC,13\n2023-04-01T00:00:00.000000,Europe,20\n2023-04-01T00:00:00.000000,LATAM,13\n2023-04-01T00:00:00.000000,North America,11\n2023-07-01T00:00:00.000000,APAC,9\n2023-07-01T00:00:00.000000,Europe,16\n2023-07-01T00:00:00.000000,LATAM,16\n2023-07-01T00:00:00.000000,North America,18\n2023-10-01T00:00:00.000000,APAC,11\n2023-10-01T00:00:00.000000,Europe,11\n2023-10-01T00:00:00.000000,LATAM,8\n2023-10-01T00:00:00.000000,North America,10\n2024-01-01T00:00:00.000000,APAC,11\n2024-01-01T00:00:00.000000,Europe,15\n2024-01-01T00:00:00.000000,LATAM,15\n2024-01-01T00:00:00.000000,North America,21\n2024-04-01T00:00:00.000000,APAC,10\n2024-04-01T00:00:00.000000,Europe,13\n2024-04-01T00:00:00.000000,LATAM,11\n2024-04-01T00:00:00.000000,North America,13\n2024-07-01T00:00:00.000000,APAC,17\n2024-07-01T00:00:00.000000,Europe,14\n2024-07-01T00:00:00.000000,LATAM,4\n2024-07-01T00:00:00.000000,North America,15\n2024-10-01T00:00:00.000000,APAC,10\n2024-10-01T00:00:00.000000,Europe,4\n2024-10-01T00:00:00.000000,LATAM,16\n2024-10-01T00:00:00.000000,North America,14\n2025-01-01T00:00:00.000000,APAC,6\n2025-01-01T00:00:00.000000,Europe,14\n2025-01-01T00:00:00.000000,LATAM,12\n2025-01-01T00:00:00.000000,North America,13\n2025-04-01T00:00:00.000000,APAC,19\n2025-04-01T00:00:00.000000,Europe,5\n2025-04-01T00:00:00.000000,LATAM,12\n2025-04-01T00:00:00.000000,North America,7\n"
+  },
+  {
+   "question": "Total amount paid each month in 2026",
+   "kind": "heldout2",
+   "source": "data/test/warehouse.duckdb",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.7,
+   "sql": "SELECT monthname(p.paid_date) AS month, SUM(p.amount) AS total_paid FROM payments p WHERE year(p.paid_date) = 2026 GROUP BY 1, month(p.paid_date) ORDER BY month(p.paid_date)",
+   "error": null,
+   "n_rows": 11,
+   "columns": [
+    "month",
+    "total_paid"
+   ],
+   "csv": "month,total_paid\nJanuary,2190933.2800000003\nFebruary,2751421.8700000006\nMarch,3484448.8\nApril,1892143.2700000005\nMay,3337074.5\nJune,1553926.57\nJuly,1517714.6099999999\nAugust,1106055.06\nSeptember,1376648.72\nOctober,2561928.6599999997\nNovember,99323.63\n",
+   "full": "month,total_paid\nJanuary,2190933.2800000003\nFebruary,2751421.8700000006\nMarch,3484448.8\nApril,1892143.2700000005\nMay,3337074.5\nJune,1553926.57\nJuly,1517714.6099999999\nAugust,1106055.06\nSeptember,1376648.72\nOctober,2561928.6599999997\nNovember,99323.63\n"
+  },
+  {
+   "question": "Weekly sessions coming from line",
+   "kind": "heldout2",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.4,
+   "sql": "SELECT date_trunc('week', w.visit_date) AS week_start, SUM(w.sessions) AS total_sessions FROM web_traffic w WHERE w.source = 'line' GROUP BY 1 ORDER BY 1",
+   "error": null,
+   "n_rows": 27,
+   "columns": [
+    "week_start",
+    "total_sessions"
+   ],
+   "csv": "week_start,total_sessions\n2025-12-29T00:00:00.000000,2640\n2026-01-05T00:00:00.000000,5838\n2026-01-12T00:00:00.000000,7631\n2026-01-19T00:00:00.000000,7359\n2026-01-26T00:00:00.000000,8105\n2026-02-02T00:00:00.000000,7553\n2026-02-09T00:00:00.000000,6867\n2026-02-16T00:00:00.000000,5348\n2026-02-23T00:00:00.000000,7506\n2026-03-02T00:00:00.000000,7338\n2026-03-09T00:00:00.000000,7247\n2026-03-16T00:00:00.000000,8263\n2026-03-23T00:00:00.000000,6630\n2026-03-30T00:00:00.000000,5074\n2026-04-06T00:00:00.000000,6747\n2026-04-13T00:00:00.000000,7757\n2026-04-20T00:00:00.000000,3650\n2026-04-27T00:00:00.000000,5015\n2026-05-04T00:00:00.000000,7578\n2026-05-11T00:00:00.000000,6068\n2026-05-18T00:00:00.000000,7267\n2026-05-25T00:00:00.000000,4855\n2026-06-01T00:00:00.000000,7789\n2026-06-08T00:00:00.000000,7043\n2026-06-15T00:00:00.000000,7713\n2026-06-22T00:00:00.000000,6792\n2026-06-29T00:00:00.000000,870\n",
+   "full": "week_start,total_sessions\n2025-12-29T00:00:00.000000,2640\n2026-01-05T00:00:00.000000,5838\n2026-01-12T00:00:00.000000,7631\n2026-01-19T00:00:00.000000,7359\n2026-01-26T00:00:00.000000,8105\n2026-02-02T00:00:00.000000,7553\n2026-02-09T00:00:00.000000,6867\n2026-02-16T00:00:00.000000,5348\n2026-02-23T00:00:00.000000,7506\n2026-03-02T00:00:00.000000,7338\n2026-03-09T00:00:00.000000,7247\n2026-03-16T00:00:00.000000,8263\n2026-03-23T00:00:00.000000,6630\n2026-03-30T00:00:00.000000,5074\n2026-04-06T00:00:00.000000,6747\n2026-04-13T00:00:00.000000,7757\n2026-04-20T00:00:00.000000,3650\n2026-04-27T00:00:00.000000,5015\n2026-05-04T00:00:00.000000,7578\n2026-05-11T00:00:00.000000,6068\n2026-05-18T00:00:00.000000,7267\n2026-05-25T00:00:00.000000,4855\n2026-06-01T00:00:00.000000,7789\n2026-06-08T00:00:00.000000,7043\n2026-06-15T00:00:00.000000,7713\n2026-06-22T00:00:00.000000,6792\n2026-06-29T00:00:00.000000,870\n"
+  },
+  {
+   "question": "Which owner closed the largest total Closed Won amount in 2026?",
+   "kind": "heldout2",
+   "source": "data/test/crm.sqlite",
+   "success": true,
+   "attempts": 3,
+   "seconds": 10.9,
+   "sql": "SELECT d.owner, SUM(d.amount) AS total_amount FROM deals d WHERE d.stage = 'Closed Won' AND year(CAST(d.close_date AS DATE)) = 2026 GROUP BY d.owner ORDER BY total_amount DESC LIMIT 1",
+   "error": null,
+   "n_rows": 1,
+   "columns": [
+    "owner",
+    "total_amount"
+   ],
+   "csv": "owner,total_amount\nKen,15386151.980000002\n",
+   "full": "owner,total_amount\nKen,15386151.980000002\n"
+  },
+  {
+   "question": "Bounce rate weighted by sessions for each page",
+   "kind": "heldout3",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.4,
+   "sql": "SELECT w.page AS page, SUM(w.bounce_rate * w.sessions) / SUM(w.sessions) AS weighted_bounce_rate FROM web_traffic w GROUP BY 1 ORDER BY 2 DESC",
+   "error": null,
+   "n_rows": 5,
+   "columns": [
+    "page",
+    "weighted_bounce_rate"
+   ],
+   "csv": "page,weighted_bounce_rate\n/blog,0.515541832469906\n/docs,0.507366892897325\n/signup,0.5066247770926272\n/,0.5054531074567803\n/pricing,0.4945262329997876\n",
+   "full": "page,weighted_bounce_rate\n/blog,0.515541832469906\n/docs,0.507366892897325\n/signup,0.5066247770926272\n/,0.5054531074567803\n/pricing,0.4945262329997876\n"
+  },
+  {
+   "question": "Average realized price per unit sold (total revenue divided by total quantity) by product category",
+   "kind": "heldout3",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.7,
+   "sql": "SELECT p.category AS category, AVG(o.revenue / o.quantity) AS avg_realized_price_per_unit\nFROM orders o JOIN products p ON o.product_id = p.product_id\nGROUP BY 1\nORDER BY 1",
+   "error": null,
+   "n_rows": 5,
+   "columns": [
+    "category",
+    "avg_realized_price_per_unit"
+   ],
+   "csv": "category,avg_realized_price_per_unit\nAccessories,44.59303090373081\nAudio,179.04822981941211\nLaptops,1088.7699847349982\nMonitors,278.64034174687913\nPhones,807.1414931896123\n",
+   "full": "category,avg_realized_price_per_unit\nAccessories,44.59303090373081\nAudio,179.04822981941211\nLaptops,1088.7699847349982\nMonitors,278.64034174687913\nPhones,807.1414931896123\n"
+  },
+  {
+   "question": "What fraction of each customer's total invoiced amount has been paid?",
+   "kind": "heldout3",
+   "source": "data/test/warehouse.duckdb",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.8,
+   "sql": "SELECT i.customer AS customer, SUM(i.amount) AS total_invoiced, SUM(p.amount) AS total_paid, SUM(p.amount) / SUM(i.amount) AS fraction_paid FROM payments p JOIN invoices i ON p.invoice_id = i.invoice_id GROUP BY 1 ORDER BY 3 DESC",
+   "error": null,
+   "n_rows": 6,
+   "columns": [
+    "customer",
+    "total_invoiced",
+    "total_paid",
+    "fraction_paid"
+   ],
+   "csv": "customer,total_invoiced,total_paid,fraction_paid\nSiam Retail,9207636.05,8224754.320000001,0.8932536294155545\nKanto Labs,8021120.659999996,7696073.549999998,0.9594760976953065\nBlue Ocean Ltd,7619785.8500000015,7346143.900000001,0.9640879736797328\nAcme Co,7367750.03,6941584.920000002,0.9421580389854787\nLotus Foods,7367926.05,6706091.859999999,0.9101736112023002\nNorthwind,6775926.96,6498627.599999999,0.9590758044416698\n",
+   "full": "customer,total_invoiced,total_paid,fraction_paid\nSiam Retail,9207636.05,8224754.320000001,0.8932536294155545\nKanto Labs,8021120.659999996,7696073.549999998,0.9594760976953065\nBlue Ocean Ltd,7619785.8500000015,7346143.900000001,0.9640879736797328\nAcme Co,7367750.03,6941584.920000002,0.9421580389854787\nLotus Foods,7367926.05,6706091.859999999,0.9101736112023002\nNorthwind,6775926.96,6498627.599999999,0.9590758044416698\n"
+  },
+  {
+   "question": "For each department, what percentage of its annual budget goes to yearly employee salaries?",
+   "kind": "heldout3",
+   "source": "data/test/lake",
+   "success": true,
+   "attempts": 4,
+   "seconds": 14.2,
+   "sql": "SELECT year(e.hire_date) AS year, d.department_name, 100.0 * SUM(e.monthly_salary) AS pct_of_budget FROM employees e JOIN departments d ON e.department_id = d.department_id GROUP BY 1, d.department_name HAVING SUM(e.monthly_salary) > 0 OR 100.0 * SUM(e.monthly_salary) > 0",
+   "error": null,
+   "n_rows": 29,
+   "columns": [
+    "year",
+    "department_name",
+    "pct_of_budget"
+   ],
+   "csv": "year,department_name,pct_of_budget\n2020,Support,39150000.0\n2024,Support,60950000.0\n2022,Engineering,72400000.0\n2023,Marketing,36200000.0\n2022,Sales,54450000.0\n2025,Finance,4200000.0\n2025,Sales,34050000.0\n2021,Support,20300000.0\n2025,Engineering,20650000.0\n2022,Support,64900000.0\n2020,Engineering,54450000.0\n2024,Sales,99550000.0\n2021,Engineering,97500000.0\n2024,Engineering,52400000.0\n2020,Sales,45550000.0\n2019,Marketing,16100000.0\n2021,Sales,35150000.0\n2020,Finance,17900000.0\n2025,Support,31550000.0\n2024,Finance,20650000.0\n2023,Engineering,94500000.0\n2022,Marketing,10850000.0\n2023,Sales,23250000.0\n2019,Sales,68850000.0\n2019,Engineering,144400000.0\n2021,Marketing,45150000.0\n2019,Finance,26900000.0\n2024,Marketing,38850000.0\n2020,Marketing,24800000.0\n",
+   "full": "year,department_name,pct_of_budget\n2020,Support,39150000.0\n2024,Support,60950000.0\n2022,Engineering,72400000.0\n2023,Marketing,36200000.0\n2022,Sales,54450000.0\n2025,Finance,4200000.0\n2025,Sales,34050000.0\n2021,Support,20300000.0\n2025,Engineering,20650000.0\n2022,Support,64900000.0\n2020,Engineering,54450000.0\n2024,Sales,99550000.0\n2021,Engineering,97500000.0\n2024,Engineering,52400000.0\n2020,Sales,45550000.0\n2019,Marketing,16100000.0\n2021,Sales,35150000.0\n2020,Finance,17900000.0\n2025,Support,31550000.0\n2024,Finance,20650000.0\n2023,Engineering,94500000.0\n2022,Marketing,10850000.0\n2023,Sales,23250000.0\n2019,Sales,68850000.0\n2019,Engineering,144400000.0\n2021,Marketing,45150000.0\n2019,Finance,26900000.0\n2024,Marketing,38850000.0\n2020,Marketing,24800000.0\n"
+  },
+  {
+   "question": "What share of total deal amount is Closed Won, by account country?",
+   "kind": "heldout3",
+   "source": "data/test/crm.sqlite",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.7,
+   "sql": "SELECT a.country AS country, SUM(CASE WHEN dl.stage = 'Closed Won' THEN dl.amount ELSE 0 END) / SUM(dl.amount) AS share FROM deals dl JOIN accounts a ON dl.account_id = a.account_id GROUP BY 1 ORDER BY 2 DESC",
+   "error": null,
+   "n_rows": 5,
+   "columns": [
+    "country",
+    "share"
+   ],
+   "csv": "country,share\nSingapore,0.2980771633435352\nThailand,0.2274182216126671\nIndonesia,0.1954661046765237\nJapan,0.19313522396475527\nVietnam,0.13458014988341646\n",
+   "full": "country,share\nSingapore,0.2980771633435352\nThailand,0.2274182216126671\nIndonesia,0.1954661046765237\nJapan,0.19313522396475527\nVietnam,0.13458014988341646\n"
+  },
+  {
+   "question": "Average number of days from signup to most recent order, by customer region",
+   "kind": "heldout3",
+   "source": "data/sample",
+   "success": false,
+   "attempts": 4,
+   "seconds": 12.0,
+   "sql": "SELECT c.region, AVG(date_diff('day', c.signup_date, MAX(o.order_date)) AS days_since_signup FROM orders o JOIN customers c ON o.customer_id = c.customer_id GROUP BY c.region ORDER BY c.region",
+   "error": "Could not produce a working query after 4 attempts. Last error: ParserException: Parser Error: syntax error at or near \"AS\"\n\nLINE 1: ..., AVG(date_diff('day', c.signup_date, MAX(o.order_date)) AS days_since_signup FROM orders o JOIN customers c ON o...\n                                                                    ^^",
+   "n_rows": null,
+   "columns": null,
+   "csv": null,
+   "full": null
+  },
+  {
+   "question": "How many customers placed their first completed order in 2024, by region?",
+   "kind": "heldout3",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 2.0,
+   "sql": "SELECT c.region AS region, COUNT(*) AS customer_count\nFROM customers c\nWHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id AND o.status = 'completed' AND year(o.order_date) = 2024)\nGROUP BY 1\nORDER BY 1",
+   "error": null,
+   "n_rows": 4,
+   "columns": [
+    "region",
+    "customer_count"
+   ],
+   "csv": "region,customer_count\nAPAC,115\nEurope,130\nLATAM,119\nNorth America,136\n",
+   "full": "region,customer_count\nAPAC,115\nEurope,130\nLATAM,119\nNorth America,136\n"
+  },
+  {
+   "question": "Average days from invoice issue date to the latest payment date, per customer",
+   "kind": "heldout3",
+   "source": "data/test/warehouse.duckdb",
+   "success": false,
+   "attempts": 4,
+   "seconds": 32.1,
+   "sql": "",
+   "error": "Could not produce a working query after 4 attempts. Last error: Rejected by read-only guard: Empty query: the model did not return any SQL.",
+   "n_rows": null,
+   "columns": null,
+   "csv": null,
+   "full": null
+  },
+  {
+   "question": "Number of employees whose first recorded shift was in January 2026, by city",
+   "kind": "heldout3",
+   "source": "data/test/lake",
+   "success": true,
+   "attempts": 3,
+   "seconds": 9.9,
+   "sql": "SELECT e.city, COUNT(*) AS jan_2026_employees FROM employees e WHERE e.hire_date >= DATE '2026-01-01' AND e.hire_date < DATE '2026-02-01' GROUP BY e.city ORDER BY jan_2026_employees DESC",
+   "error": null,
+   "n_rows": 0,
+   "columns": [
+    "city",
+    "jan_2026_employees"
+   ],
+   "csv": "city,jan_2026_employees\n",
+   "full": "city,jan_2026_employees\n"
+  },
+  {
+   "question": "Average span in days between an account's earliest and latest deal close date, by industry",
+   "kind": "heldout3",
+   "source": "data/test/crm.sqlite",
+   "success": false,
+   "attempts": 4,
+   "seconds": 26.6,
+   "sql": "SELECT a.industry AS industry, AVG(date_diff('day', MIN(CAST(d.close_date AS DATE)) AS MIN_CLOSE_DATE, MAX(CAST(d.close_date AS DATE)) AS MAX_CLOSE_DATE, date_diff('day', MIN(CAST(d.close_date AS DATE)) AS MIN_CLOSE_DATE, MAX(CAST(d.close_date AS DATE)) AS MAX_CLOSE_DATE, date_diff('day', MIN(CAST(d.close_date AS DATE)) AS MIN_CLOSE_DATE, MAX(CAST(d.close_date AS DATE)) AS MAX_CLOSE_DATE, date_diff('day', MIN(CAST(d.close_date AS DATE)) AS MIN_CLOSE_DATE, MAX(CAST(d.close_date AS DATE)) AS MAX_CLOSE_DATE, date_diff('day', MIN(CAST(d.close_date AS DATE)) AS MIN_CLOSE_DATE, MAX(CAST(d.close_date AS DATE)) AS MAX_CLOSE_DATE, date_diff('day', MIN(CAST(d.close_date AS DATE)) AS MIN_CLOSE_DATE, MAX(CAST(d.close_date AS DATE)) AS MAX_CLOSE_DATE, date_diff('day', MIN(CAST(d.close_date AS DATE)) AS MIN_CLOSE_DATE, MAX(CAST(d.close_date AS DATE)) AS MAX_CLOSE_DATE, date_diff('day', MIN(CAST(d.close_date AS DATE)) AS MIN_CLOSE_DATE, MAX(CAST(d.close_date AS DATE)) AS MAX_CLOSE_DATE, date_diff('day', MIN(CAST(d.close_date AS DATE)) AS MIN_CLOSE_DATE, MAX(CAST(d.close_date AS DATE)) AS MAX_CLOSE_DATE, date_diff('day', MIN(CAST(d.close_date AS DATE)) AS MIN_CLOSE_DATE, MAX(CAST(d.close_date AS DATE)) AS MAX_CLOSE_DATE, date_diff('day', MIN(CAST(d.close_date AS DATE)) AS MIN_CLOSE_DATE, MAX(CAST(d.close_date AS DATE)) AS MAX_CLOSE_DATE, date_diff('day', MIN(CAST(d.close_date AS DATE)) AS MIN_CLOSE_DATE, MAX(CAST(d.close_date AS DATE)) AS MAX_CLOSE_DATE, date_diff('day', MIN(CAST(d.close_date AS DATE)) AS MIN_CLOSE_DATE, MAX(CAST(d.close_date AS DATE)) AS MAX_CLOSE_DATE, date_diff('day', MIN(CAST(d.close_date AS DATE)) AS MIN_CLOSE_DATE, MAX(CAST(d.close_date AS DATE)) AS MAX_CLOSE_DATE, date_diff('day', MIN(CAST(d.close_date AS DATE)) AS MIN_CLOSE_DATE, MAX(CAST(d.close_date AS DATE)) AS MAX_CLOSE_DATE, date_diff('day',",
+   "error": "Could not produce a working query after 4 attempts. Last error: ParserException: Parser Error: syntax error at or near \"AS\"\n\nLINE 1: ...stry, AVG(date_diff('day', MIN(CAST(d.close_date AS DATE)) AS MIN_CLOSE_DATE, MAX(CAST(d.close_date AS DATE)) AS MAX_C...\n                                                                      ^^",
+   "n_rows": null,
+   "columns": null,
+   "csv": null,
+   "full": null
+  },
+  {
+   "question": "Each department's annual budget alongside its employee headcount",
+   "kind": "heldout3",
+   "source": "data/test/lake",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.6,
+   "sql": "SELECT d.department_name, d.annual_budget, COUNT(*) AS headcount FROM employees e JOIN departments d ON e.department_id = d.department_id GROUP BY d.department_name, d.annual_budget ORDER BY headcount DESC",
+   "error": null,
+   "n_rows": 5,
+   "columns": [
+    "department_name",
+    "annual_budget",
+    "headcount"
+   ],
+   "csv": "department_name,annual_budget,headcount\nEngineering,4200000,49\nSales,2500000,32\nSupport,800000,17\nMarketing,1400000,15\nFinance,900000,7\n",
+   "full": "department_name,annual_budget,headcount\nEngineering,4200000,49\nSales,2500000,32\nSupport,800000,17\nMarketing,1400000,15\nFinance,900000,7\n"
+  },
+  {
+   "question": "Each product's unit price next to its total completed units sold",
+   "kind": "heldout3",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.8,
+   "sql": "SELECT p.product_name, p.unit_price, SUM(o.quantity) AS total_completed FROM orders o JOIN products p ON o.product_id = p.product_id WHERE o.status = 'completed' GROUP BY p.product_name, p.unit_price ORDER BY total_completed DESC",
+   "error": null,
+   "n_rows": 60,
+   "columns": [
+    "product_name",
+    "unit_price",
+    "total_completed"
+   ],
+   "csv": "product_name,unit_price,total_completed\nPhone Model 17,620.31,624\nAudi Model 47,204.27,616\nPhone Model 15,1076.15,604\nLaptop Model 34,1244.66,585\nLaptop Model 14,1170.19,583\nLaptop Model 45,1556.41,580\nAudi Model 33,194.64,579\nPhone Model 16,544.38,564\nAccessorie Model 36,55.57,563\nAccessorie Model 20,52.47,561\nAudi Model 32,160.42,561\nMonitor Model 6,222.68,556\nAudi Model 41,229.34,553\nMonitor Model 52,240.95,550\nMonitor Model 25,205.63,549\nAccessorie Model 42,63.1,545\nAccessorie Model 21,49.43,545\nAudi Model 8,187.14,544\nMonitor Model 56,209.36,544\nLaptop Model 11,1080.32,539\nLaptop Model 38,1398.25,537\nMonitor Model 10,332.57,537\nPhone Model 22,1028.59,535\nPhone Model 13,1052.32,534\nLaptop Model 4,734.82,533\nMonitor Model 44,387.79,532\nAccessorie Model 24,49.68,530\nAccessorie Model 27,60.19,529\nLaptop Model 2,1207.19,528\nPhone Model 51,565.69,526\n",
+   "full": "product_name,unit_price,total_completed\nPhone Model 17,620.31,624\nAudi Model 47,204.27,616\nPhone Model 15,1076.15,604\nLaptop Model 34,1244.66,585\nLaptop Model 14,1170.19,583\nLaptop Model 45,1556.41,580\nAudi Model 33,194.64,579\nPhone Model 16,544.38,564\nAccessorie Model 36,55.57,563\nAccessorie Model 20,52.47,561\nAudi Model 32,160.42,561\nMonitor Model 6,222.68,556\nAudi Model 41,229.34,553\nMonitor Model 52,240.95,550\nMonitor Model 25,205.63,549\nAccessorie Model 42,63.1,545\nAccessorie Model 21,49.43,545\nAudi Model 8,187.14,544\nMonitor Model 56,209.36,544\nLaptop Model 11,1080.32,539\nLaptop Model 38,1398.25,537\nMonitor Model 10,332.57,537\nPhone Model 22,1028.59,535\nPhone Model 13,1052.32,534\nLaptop Model 4,734.82,533\nMonitor Model 44,387.79,532\nAccessorie Model 24,49.68,530\nAccessorie Model 27,60.19,529\nLaptop Model 2,1207.19,528\nPhone Model 51,565.69,526\nMonitor Model 35,351.1,523\nAccessorie Model 29,31.68,521\nAudi Model 26,92.28,520\nLaptop Model 59,1141.08,519\nLaptop Model 46,798.92,517\nLaptop Model 19,867.92,510\nMonitor Model 57,268.34,510\nMonitor Model 39,223.38,507\nLaptop Model 43,757.04,506\nMonitor Model 48,425.27,502\nPhone Model 9,1130.7,501\nPhone Model 30,742.84,501\nMonitor Model 31,293.83,500\nAudi Model 23,235.78,499\nLaptop Model 12,1912.87,495\nMonitor Model 3,227.76,493\nAudi Model 49,223.69,492\nAccessorie Model 55,43.08,491\nLaptop Model 1,793.83,490\nLaptop Model 50,1775.66,488\nAudi Model 5,188.52,485\nLaptop Model 40,854.27,476\nPhone Model 37,978.1,471\nLaptop Model 53,761.31,468\nLaptop Model 54,1710.07,465\nMonitor Model 7,335.48,459\nAccessorie Model 58,40.95,456\nMonitor Model 28,463.41,450\nAccessorie Model 60,25.94,449\nLaptop Model 18,1033.71,442\n"
+  },
+  {
+   "question": "Total invoiced amount and total paid amount by invoice issue quarter",
+   "kind": "heldout3",
+   "source": "data/test/warehouse.duckdb",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.6,
+   "sql": "SELECT quarter(i.issue_date) AS issue_quarter, SUM(i.amount) AS total_invoiced, SUM(p.amount) AS total_paid FROM invoices i JOIN payments p ON i.invoice_id = p.invoice_id GROUP BY 1 ORDER BY 1",
+   "error": null,
+   "n_rows": 4,
+   "columns": [
+    "issue_quarter",
+    "total_invoiced",
+    "total_paid"
+   ],
+   "csv": "issue_quarter,total_invoiced,total_paid\n1,15403940.099999996,14552290.049999995\n2,12302599.849999996,11681089.999999993\n3,10969566.49,9980879.159999998\n4,7684039.159999999,7199016.939999999\n",
+   "full": "issue_quarter,total_invoiced,total_paid\n1,15403940.099999996,14552290.049999995\n2,12302599.849999996,11681089.999999993\n3,10969566.49,9980879.159999998\n4,7684039.159999999,7199016.939999999\n"
+  },
+  {
+   "question": "Number of accounts and total open pipeline amount for each country",
+   "kind": "heldout3",
+   "source": "data/test/crm.sqlite",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.8,
+   "sql": "SELECT a.country AS country, COUNT(*) AS account_count, SUM(d.amount) AS open_amount\nFROM deals d JOIN accounts a ON d.account_id = a.account_id\nWHERE d.stage NOT IN ('Closed Won', 'Closed Lost')\nGROUP BY 1\nORDER BY 1",
+   "error": null,
+   "n_rows": 5,
+   "columns": [
+    "country",
+    "account_count",
+    "open_amount"
+   ],
+   "csv": "country,account_count,open_amount\nIndonesia,41,56618320.07\nJapan,15,23608980.929999996\nSingapore,42,69814767.37\nThailand,30,54841737.800000004\nVietnam,52,77209503.18000002\n",
+   "full": "country,account_count,open_amount\nIndonesia,41,56618320.07\nJapan,15,23608980.929999996\nSingapore,42,69814767.37\nThailand,30,54841737.800000004\nVietnam,52,77209503.18000002\n"
+  },
+  {
+   "question": "Total monthly payroll and total hours worked in the first quarter of 2026, by city",
+   "kind": "heldout3",
+   "source": "data/test/lake",
+   "success": true,
+   "attempts": 1,
+   "seconds": 2.6,
+   "sql": "SELECT e.city AS city, SUM(e.monthly_salary) AS total_monthly_payroll, SUM(a.hours_worked) AS total_hours_worked\nFROM attendance a JOIN employees e ON a.employee_id = e.employee_id\nWHERE a.work_date >= DATE '2026-01-01' AND a.work_date < DATE '2026-04-01'\nGROUP BY 1\nORDER BY 1",
+   "error": null,
+   "n_rows": 4,
+   "columns": [
+    "city",
+    "total_monthly_payroll",
+    "total_hours_worked"
+   ],
+   "csv": "city,total_monthly_payroll,total_hours_worked\nBangkok,122670000,8919.700000000003\nChiang Mai,89130000,6638.9\nSingapore,86505000,6440.399999999998\nTokyo,108375000,7639.800000000002\n",
+   "full": "city,total_monthly_payroll,total_hours_worked\nBangkok,122670000,8919.700000000003\nChiang Mai,89130000,6638.9\nSingapore,86505000,6440.399999999998\nTokyo,108375000,7639.800000000002\n"
+  },
+  {
+   "question": "Running total of tickets opened by month for the email channel",
+   "kind": "heldout3",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 1,
+   "seconds": 2.0,
+   "sql": "SELECT date_trunc('month', t.opened_date) AS month_start, COUNT(*) AS tickets_opened, SUM(COUNT(*)) OVER (ORDER BY date_trunc('month', t.opened_date)) AS cumulative_tickets_opened FROM support_tickets t WHERE t.channel = 'email' GROUP BY 1 ORDER BY 1",
+   "error": null,
+   "n_rows": 10,
+   "columns": [
+    "month_start",
+    "tickets_opened",
+    "cumulative_tickets_opened"
+   ],
+   "csv": "month_start,tickets_opened,cumulative_tickets_opened\n2026-01-01T00:00:00.000000,11,11\n2026-02-01T00:00:00.000000,15,26\n2026-03-01T00:00:00.000000,10,36\n2026-04-01T00:00:00.000000,9,45\n2026-05-01T00:00:00.000000,17,62\n2026-06-01T00:00:00.000000,19,81\n2026-07-01T00:00:00.000000,17,98\n2026-08-01T00:00:00.000000,7,105\n2026-09-01T00:00:00.000000,8,113\n2026-10-01T00:00:00.000000,11,124\n",
+   "full": "month_start,tickets_opened,cumulative_tickets_opened\n2026-01-01T00:00:00.000000,11,11\n2026-02-01T00:00:00.000000,15,26\n2026-03-01T00:00:00.000000,10,36\n2026-04-01T00:00:00.000000,9,45\n2026-05-01T00:00:00.000000,17,62\n2026-06-01T00:00:00.000000,19,81\n2026-07-01T00:00:00.000000,17,98\n2026-08-01T00:00:00.000000,7,105\n2026-09-01T00:00:00.000000,8,113\n2026-10-01T00:00:00.000000,11,124\n"
+  },
+  {
+   "question": "Running total of completed revenue by quarter in 2025",
+   "kind": "heldout3",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 2.4,
+   "sql": "SELECT date_trunc('quarter', o.order_date) AS quarter_start, SUM(o.revenue) AS completed_revenue, SUM(SUM(o.revenue)) OVER (ORDER BY date_trunc('quarter', o.order_date)) AS cumulative_completed_revenue FROM orders o WHERE o.status = 'completed' AND year(o.order_date) = 2025 GROUP BY 1 ORDER BY 1",
+   "error": null,
+   "n_rows": 4,
+   "columns": [
+    "quarter_start",
+    "completed_revenue",
+    "cumulative_completed_revenue"
+   ],
+   "csv": "quarter_start,completed_revenue,cumulative_completed_revenue\n2025-01-01T00:00:00.000000,2236586.289999993,2236586.289999993\n2025-04-01T00:00:00.000000,2233668.109999992,4470254.3999999855\n2025-07-01T00:00:00.000000,2342398.0399999935,6812652.439999979\n2025-10-01T00:00:00.000000,838965.2699999998,7651617.709999979\n",
+   "full": "quarter_start,completed_revenue,cumulative_completed_revenue\n2025-01-01T00:00:00.000000,2236586.289999993,2236586.289999993\n2025-04-01T00:00:00.000000,2233668.109999992,4470254.3999999855\n2025-07-01T00:00:00.000000,2342398.0399999935,6812652.439999979\n2025-10-01T00:00:00.000000,838965.2699999998,7651617.709999979\n"
+  },
+  {
+   "question": "Month-over-month change in total sessions coming from google",
+   "kind": "heldout3",
+   "source": "data/test/upload_me",
+   "success": true,
+   "attempts": 1,
+   "seconds": 2.1,
+   "sql": "SELECT date_trunc('month', w.visit_date) AS month_start, SUM(w.sessions) AS google_sessions, SUM(w.sessions) - LAG(SUM(w.sessions)) OVER (ORDER BY date_trunc('month', w.visit_date)) AS change FROM web_traffic w WHERE w.source = 'google' GROUP BY 1 ORDER BY 1",
+   "error": null,
+   "n_rows": 6,
+   "columns": [
+    "month_start",
+    "google_sessions",
+    "change"
+   ],
+   "csv": "month_start,google_sessions,change\n2026-01-01T00:00:00.000000,27180,\n2026-02-01T00:00:00.000000,19528,-7652\n2026-03-01T00:00:00.000000,31377,11849\n2026-04-01T00:00:00.000000,30761,-616\n2026-05-01T00:00:00.000000,25892,-4869\n2026-06-01T00:00:00.000000,23013,-2879\n",
+   "full": "month_start,google_sessions,change\n2026-01-01T00:00:00.000000,27180,\n2026-02-01T00:00:00.000000,19528,-7652\n2026-03-01T00:00:00.000000,31377,11849\n2026-04-01T00:00:00.000000,30761,-616\n2026-05-01T00:00:00.000000,25892,-4869\n2026-06-01T00:00:00.000000,23013,-2879\n"
+  },
+  {
+   "question": "The two highest-paid employees in each department",
+   "kind": "heldout3",
+   "source": "data/test/lake",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.9,
+   "sql": "SELECT d.department_name, e.full_name, e.monthly_salary FROM employees e JOIN departments d ON e.department_id = d.department_id QUALIFY ROW_NUMBER() OVER (PARTITION BY d.department_name ORDER BY e.monthly_salary DESC) <= 2 ORDER BY 1, 2",
+   "error": null,
+   "n_rows": 10,
+   "columns": [
+    "department_name",
+    "full_name",
+    "monthly_salary"
+   ],
+   "csv": "department_name,full_name,monthly_salary\nEngineering,Employee 007,178000\nEngineering,Employee 031,179000\nFinance,Employee 038,152000\nFinance,Employee 110,138000\nMarketing,Employee 014,174000\nMarketing,Employee 081,172500\nSales,Employee 087,173500\nSales,Employee 107,174000\nSupport,Employee 001,178000\nSupport,Employee 003,178500\n",
+   "full": "department_name,full_name,monthly_salary\nEngineering,Employee 007,178000\nEngineering,Employee 031,179000\nFinance,Employee 038,152000\nFinance,Employee 110,138000\nMarketing,Employee 014,174000\nMarketing,Employee 081,172500\nSales,Employee 087,173500\nSales,Employee 107,174000\nSupport,Employee 001,178000\nSupport,Employee 003,178500\n"
+  },
+  {
+   "question": "The two largest deals by amount in each stage",
+   "kind": "heldout3",
+   "source": "data/test/crm.sqlite",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.4,
+   "sql": "SELECT dl.stage, dl.deal_id, dl.amount FROM deals dl QUALIFY ROW_NUMBER() OVER (PARTITION BY dl.stage ORDER BY dl.amount DESC) <= 2 ORDER BY 1, 2",
+   "error": null,
+   "n_rows": 10,
+   "columns": [
+    "stage",
+    "deal_id",
+    "amount"
+   ],
+   "csv": "stage,deal_id,amount\nClosed Lost,29,2955362.77\nClosed Lost,154,2886020.96\nClosed Won,53,2945175.47\nClosed Won,89,2957302.63\nNegotiation,66,2989440.25\nNegotiation,136,2922294.43\nProposal,15,2889829.8\nProposal,152,2899369.55\nProspecting,20,2962118.09\nProspecting,137,2979070.09\n",
+   "full": "stage,deal_id,amount\nClosed Lost,29,2955362.77\nClosed Lost,154,2886020.96\nClosed Won,53,2945175.47\nClosed Won,89,2957302.63\nNegotiation,66,2989440.25\nNegotiation,136,2922294.43\nProposal,15,2889829.8\nProposal,152,2899369.55\nProspecting,20,2962118.09\nProspecting,137,2979070.09\n"
+  },
+  {
+   "question": "Among deals that closed in 2026, what percentage were lost, by account industry?",
+   "kind": "heldout3",
+   "source": "data/test/crm.sqlite",
+   "success": true,
+   "attempts": 1,
+   "seconds": 2.7,
+   "sql": "SELECT a.industry AS industry, 100.0 * AVG(CASE WHEN dl.stage = 'Closed Lost' THEN 1.0 ELSE 0.0 END) AS pct_lost FROM deals dl JOIN accounts a ON dl.account_id = a.account_id WHERE dl.close_date >= '2026-01-01' AND dl.close_date < '2027-01-01' GROUP BY 1 ORDER BY 2 DESC",
+   "error": null,
+   "n_rows": 5,
+   "columns": [
+    "industry",
+    "pct_lost"
+   ],
+   "csv": "industry,pct_lost\nManufacturing,26.31578947368421\nLogistics,17.391304347826086\nFintech,15.384615384615385\nHealthcare,15.151515151515152\nRetail,5.0\n",
+   "full": "industry,pct_lost\nManufacturing,26.31578947368421\nLogistics,17.391304347826086\nFintech,15.384615384615385\nHealthcare,15.151515151515152\nRetail,5.0\n"
+  },
+  {
+   "question": "Out of chat and phone tickets, what percentage were resolved within 12 hours, by priority?",
+   "kind": "heldout3",
+   "source": "data/test/upload_me",
+   "success": false,
+   "attempts": 4,
+   "seconds": 14.3,
+   "sql": "",
+   "error": "Could not produce a working query after 4 attempts. Last error: Rejected by read-only guard: Empty query: the model did not return any SQL.",
+   "n_rows": null,
+   "columns": null,
+   "csv": null,
+   "full": null
+  },
+  {
+   "question": "Among orders from Consumer customers, what share were completed, by product category?",
+   "kind": "heldout3",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 2,
+   "seconds": 4.3,
+   "sql": "SELECT p.category AS category, AVG(CASE WHEN o.status = 'completed' THEN 1.0 ELSE 0.0 END) AS share FROM orders o JOIN customers c ON o.customer_id = c.customer_id JOIN products p ON o.product_id = p.product_id WHERE c.segment = 'Consumer' GROUP BY 1 ORDER BY 2 DESC",
+   "error": null,
+   "n_rows": 5,
+   "columns": [
+    "category",
+    "share"
+   ],
+   "csv": "category,share\nAccessories,0.9168853893263342\nPhones,0.9038461538461539\nMonitors,0.8982843137254902\nAudio,0.8971698113207547\nLaptops,0.8952569169960475\n",
+   "full": "category,share\nAccessories,0.9168853893263342\nPhones,0.9038461538461539\nMonitors,0.8982843137254902\nAudio,0.8971698113207547\nLaptops,0.8952569169960475\n"
+  },
+  {
+   "question": "Of the invoices issued in 2025, what percentage have been paid in full, by customer?",
+   "kind": "heldout3",
+   "source": "data/test/warehouse.duckdb",
+   "success": false,
+   "attempts": 4,
+   "seconds": 13.2,
+   "sql": "",
+   "error": "Could not produce a working query after 4 attempts. Last error: Rejected by read-only guard: Empty query: the model did not return any SQL.",
+   "n_rows": null,
+   "columns": null,
+   "csv": null,
+   "full": null
+  },
+  {
+   "question": "Among employees hired in 2023 or later, what share work in Bangkok, by department?",
+   "kind": "heldout3",
+   "source": "data/test/lake",
+   "success": true,
+   "attempts": 1,
+   "seconds": 2.3,
+   "sql": "SELECT d.department_name AS department, AVG(CASE WHEN e.city = 'Bangkok' THEN 1.0 ELSE 0.0 END) AS share FROM employees e JOIN departments d ON e.department_id = d.department_id WHERE e.hire_date >= DATE '2023-01-01' GROUP BY 1 ORDER BY 2 DESC",
+   "error": null,
+   "n_rows": 5,
+   "columns": [
+    "department",
+    "share"
+   ],
+   "csv": "department,share\nSales,0.6153846153846154\nSupport,0.375\nMarketing,0.16666666666666666\nEngineering,0.05555555555555555\nFinance,0.0\n",
+   "full": "department,share\nSales,0.6153846153846154\nSupport,0.375\nMarketing,0.16666666666666666\nEngineering,0.05555555555555555\nFinance,0.0\n"
+  },
+  {
+   "question": "Average days late for invoices issued in 2025 that were paid after their due date, by customer",
+   "kind": "heldout3",
+   "source": "data/test/warehouse.duckdb",
+   "success": true,
+   "attempts": 1,
+   "seconds": 2.4,
+   "sql": "SELECT i.customer AS customer, AVG(date_diff('day', i.due_date, i.issue_date)) AS avg_days_late FROM invoices i WHERE i.issue_date >= DATE '2025-01-01' AND i.issue_date < DATE '2026-01-01' AND i.due_date < i.issue_date GROUP BY 1 ORDER BY 2 DESC",
+   "error": null,
+   "n_rows": 0,
+   "columns": [
+    "customer",
+    "avg_days_late"
+   ],
+   "csv": "customer,avg_days_late\n",
+   "full": "customer,avg_days_late\n"
+  },
+  {
+   "question": "Average CSAT score on weekdays versus weekends for each channel",
+   "kind": "heldout3",
+   "source": "data/test/upload_me",
+   "success": false,
+   "attempts": 4,
+   "seconds": 16.7,
+   "sql": "SELECT t.channel, CASE WHEN dayofweek(t.opened_date)) IN (0, 6) THEN 'weekend' ELSE 'weekday' END AS day_type, AVG(t.csat_score) AS avg_csat FROM support_tickets t GROUP BY 1, 2 ORDER BY 1, 2",
+   "error": "Could not produce a working query after 4 attempts. Last error: ParserException: Parser Error: syntax error at or near \")\"\n\nLINE 1: SELECT t.channel, CASE WHEN dayofweek(t.opened_date)) IN (0, 6) THEN 'weekend' ELSE 'weekday' END AS day_type...\n                                                            ^",
+   "n_rows": null,
+   "columns": null,
+   "csv": null,
+   "full": null
+  },
+  {
+   "question": "Average deal amount for deals closing on a Monday, by owner",
+   "kind": "heldout3",
+   "source": "data/test/crm.sqlite",
+   "success": true,
+   "attempts": 1,
+   "seconds": 1.5,
+   "sql": "SELECT d.owner AS owner, AVG(d.amount) AS avg_amount\nFROM deals d\nWHERE dayofweek(CAST(d.close_date AS DATE)) = 1\nGROUP BY 1\nORDER BY 1",
+   "error": null,
+   "n_rows": 4,
+   "columns": [
+    "owner",
+    "avg_amount"
+   ],
+   "csv": "owner,avg_amount\nKen,1743036.6\nMai,1257726.18\nNat,1765526.7875\nPloy,1862601.333846154\n",
+   "full": "owner,avg_amount\nKen,1743036.6\nMai,1257726.18\nNat,1765526.7875\nPloy,1862601.333846154\n"
+  },
+  {
+   "question": "Customers who bought Laptops in 2024 but never bought Monitors in 2024",
+   "kind": "heldout3",
+   "source": "data/sample",
+   "success": true,
+   "attempts": 1,
+   "seconds": 3.9,
+   "sql": "SELECT c.customer_id, c.customer_name FROM customers c WHERE EXISTS (SELECT 1 FROM orders o JOIN customers c2 ON o.customer_id = c2.customer_id WHERE o.product_id IN (SELECT p.product_id FROM products p WHERE p.category = 'Laptop') AND year(o.order_date) = 2024 AND c2.customer_id = c.customer_id) AND NOT EXISTS (SELECT 1 FROM orders o JOIN customers c2 ON o.customer_id = c2.customer_id WHERE o.product_id IN (SELECT p.product_id FROM products p WHERE p.category = 'Monitor') AND year(o.order_date) = 2024 AND c2.customer_id = c.customer_id) ORDER BY 1",
+   "error": null,
+   "n_rows": 0,
+   "columns": [
+    "customer_id",
+    "customer_name"
+   ],
+   "csv": "customer_id,customer_name\n",
+   "full": "customer_id,customer_name\n"
+  },
+  {
+   "question": "Employees who worked a shift over 9 hours in March 2026 but none over 9 hours in April 2026",
+   "kind": "heldout3",
+   "source": "data/test/lake",
+   "success": true,
+   "attempts": 1,
+   "seconds": 3.7,
+   "sql": "SELECT e.employee_id, e.full_name FROM employees e WHERE EXISTS (SELECT 1 FROM attendance a WHERE a.employee_id = e.employee_id AND a.hours_worked > 9 AND a.work_date >= DATE '2026-03-01' AND a.work_date < DATE '2026-04-01') AND NOT EXISTS (SELECT 1 FROM attendance a WHERE a.employee_id = e.employee_id AND a.hours_worked > 9 AND a.work_date >= DATE '2026-04-01' AND a.work_date < DATE '2026-05-01') ORDER BY 1",
+   "error": null,
+   "n_rows": 2,
+   "columns": [
+    "employee_id",
+    "full_name"
+   ],
+   "csv": "employee_id,full_name\n28,Employee 028\n78,Employee 078\n",
+   "full": "employee_id,full_name\n28,Employee 028\n78,Employee 078\n"
+  }
+ ]
+}
