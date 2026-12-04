@@ -26,7 +26,7 @@ st.set_page_config(page_title="MetalSQL – Local BI Agent", page_icon="🦆", l
 
 
 # ----------------------------------------------------------------------- resources
-@st.cache_resource(show_spinner="Loading Qwen3-30B-A3B into unified memory (first run only)…")
+@st.cache_resource(show_spinner=f"Loading {config.MODEL_ID.split('/')[-1]} into unified memory (first run only)…")
 def get_llm():
     from engine.llm_mlx import MLXInferenceEngine
 
