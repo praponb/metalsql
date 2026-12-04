@@ -1,0 +1,91 @@
+Graded = hard + heldout + heldout2 + heldout3. Examples = matching the checked Qwen3-4B answers (differences need a hand check).
+
+ckpt  graded per run      mean  vs ckpt0 orig70  hard/ho/ho2/ho3 (mean)   examples per run   attempts
+   0  77, 78, 79          78.0             57.7  7.7/26.0/24.0/20.3       32, 32, 32             1.14
+   2  84, 85, 83          84.0      +6.0   65.0  9.3/28.0/27.7/19.0       31, 31, 31             1.10
+   3  93, 93, 92          92.7     +14.7   69.0  10.0/29.0/30.0/23.7      32, 32, 32             1.04
+   4  96, 96, 96          96.0     +18.0   70.0  10.0/30.0/30.0/26.0      32, 32, 32             1.01
+
+(out of 100 graded questions per run)
+
+## checkpoint 2: wins 17, losses 11 (majority of runs, vs checkpoint 0)
+  + Month-over-month change in completed revenue during 2025
+  + Running total of Closed Won deal amount by close month
+  + Cumulative number of completed orders by month in 2025
+  + Month-over-month change in average hours per shift
+  + Total sessions on weekends versus weekdays for each source
+  + Cumulative headcount of hires by hire year
+  + Running total of sessions by week for the /signup page
+  + Among deals that closed in 2025, what percentage were won, by owner?
+  + Return rate by product category, out of orders that were delivered (completed or returned)
+  + Total sessions on the /docs page for each day of the week
+  + For payments made on or before the due date, how many days early did they arrive on average, by customer?
+  + Average days from invoice issue date to the latest payment date, per customer
+  + Running total of tickets opened by month for the email channel
+  + Month-over-month change in total sessions coming from google
+  + Among deals that closed in 2026, what percentage were lost, by account industry?
+  + Average CSAT score on weekdays versus weekends for each channel
+  + Employees who worked a shift over 9 hours in March 2026 but none over 9 hours in April 2026
+  - Which department spends the largest share of its annual budget on salaries?
+  - Average resolution hours for tickets opened on Mondays, by priority
+  - Total invoiced amount and total paid amount for each customer
+  - Unpaid amount still owed on each invoice issued in 2026 that is not fully paid
+  - What fraction of each customer's total invoiced amount has been paid?
+  - How many customers placed their first completed order in 2024, by region?
+  - Average span in days between an account's earliest and latest deal close date, by industry
+  - Total invoiced amount and total paid amount by invoice issue quarter
+  - The two highest-paid employees in each department
+  - Of the invoices issued in 2025, what percentage have been paid in full, by customer?
+  - Average deal amount for deals closing on a Monday, by owner
+  example differs in 3 of 3 runs (check by hand): Outstanding balance by customer: invoice amount minus payments
+  example differs in 3 of 3 runs (check by hand): Total hours worked per month in 2026
+
+## checkpoint 3: wins 18, losses 3 (majority of runs, vs checkpoint 0)
+  + Month-over-month change in completed revenue during 2025
+  + Running total of Closed Won deal amount by close month
+  + Cumulative number of completed orders by month in 2025
+  + Month-over-month change in average hours per shift
+  + Average number of days from signup to first order, by customer region
+  + Total sessions on weekends versus weekdays for each source
+  + Cumulative headcount of hires by hire year
+  + Running total of sessions by week for the /signup page
+  + Among deals that closed in 2025, what percentage were won, by owner?
+  + Return rate by product category, out of orders that were delivered (completed or returned)
+  + Total sessions on the /docs page for each day of the week
+  + For payments made on or before the due date, how many days early did they arrive on average, by customer?
+  + Average number of days from signup to most recent order, by customer region
+  + Running total of tickets opened by month for the email channel
+  + Month-over-month change in total sessions coming from google
+  + Among deals that closed in 2026, what percentage were lost, by account industry?
+  + Average CSAT score on weekdays versus weekends for each channel
+  + Employees who worked a shift over 9 hours in March 2026 but none over 9 hours in April 2026
+  - Invoices that have been partly paid but not in full
+  - Total invoiced amount and total paid amount by invoice issue quarter
+  - Of the invoices issued in 2025, what percentage have been paid in full, by customer?
+  example differs in 3 of 3 runs (check by hand): Total hours worked per month in 2026
+
+## checkpoint 4: wins 19, losses 1 (majority of runs, vs checkpoint 0)
+  + Month-over-month change in completed revenue during 2025
+  + Running total of Closed Won deal amount by close month
+  + Cumulative number of completed orders by month in 2025
+  + Month-over-month change in average hours per shift
+  + Average number of days from signup to first order, by customer region
+  + Total sessions on weekends versus weekdays for each source
+  + Cumulative headcount of hires by hire year
+  + Running total of sessions by week for the /signup page
+  + Among deals that closed in 2025, what percentage were won, by owner?
+  + Return rate by product category, out of orders that were delivered (completed or returned)
+  + Total sessions on the /docs page for each day of the week
+  + For payments made on or before the due date, how many days early did they arrive on average, by customer?
+  + Average number of days from signup to most recent order, by customer region
+  + Average days from invoice issue date to the latest payment date, per customer
+  + Running total of tickets opened by month for the email channel
+  + Month-over-month change in total sessions coming from google
+  + Among deals that closed in 2026, what percentage were lost, by account industry?
+  + Average CSAT score on weekdays versus weekends for each channel
+  + Employees who worked a shift over 9 hours in March 2026 but none over 9 hours in April 2026
+  - Of the invoices issued in 2025, what percentage have been paid in full, by customer?
+  example differs in 3 of 3 runs (check by hand): Total hours worked per month in 2026
+
+## checkpoint 0 examples that differ
+  differs in 3 of 3 runs: Top 5 slowest tickets with their channel and priority

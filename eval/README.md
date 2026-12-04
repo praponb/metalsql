@@ -161,3 +161,20 @@ Results are in `results_macmini/qwen3_4b_ft_v4/README.md` and `results_macmini/q
 two independent seeds of the `ft_data_v4` `rank=16` / 24-layer recipe scored **83.0/100** (seed 11, ckpt 4;
 **19.0/30** on blind `heldout3`, 10/10 hard, 33/33 examples) and **82.7/100** (seed 7, ckpt 3; **65.0/70**
 orig70, **17.7/30** `heldout3`, 33/33 examples) against **64.7/100** untrained and **76.7/100** for v3.
+
+## Stronger 7B–14B base models and Qwen2.5-Coder-14B LoRA (2026-12-04)
+
+Four untrained 7B–14B 4-bit MLX models were benchmarked on the full 133-question suite (`100` graded + `33`
+examples) on the 32 GB Mac mini with a 12 GB MLX limit:
+
+- **`mlx-community/Qwen2.5-Coder-14B-Instruct-4bit`** won at **77/100** (3-repeat mean **78.0/100**, `20.3/30`
+  blind `heldout3`, `33/33` examples, `8.40 GB` peak MLX), ahead of `Qwen2.5-Coder-7B-Instruct-4bit`
+  (**74/100**, 31/33 ex), `Qwen3-14B-4bit` (**72/100**, 30/33 ex), and `Qwen3-8B-4bit` (**60/100**, 33/33 ex).
+- Fine-tuning `Qwen2.5-Coder-14B-Instruct-4bit` on `eval/ft_data_v4` with the same `rank=16` / 24-layer /
+  `grad_accum=2` cosine-decay recipe (`lr=2.5e-5`, 2 epochs) reached **96.0/100** on seed 11 `ckpt4`
+  (`96, 96, 96` — **perfect 70.0/70** on `orig70`, **26.0/30** on strictly blind `heldout3`, **33/33**
+  examples, **`1.01` avg attempts**, `5.48 s/Q`, `8.85 GB` peak MLX) and **94.7/100** on seed 7 `ckpt4`
+  (`70.0/70` `orig70`, `24.7/30` blind `heldout3`, `33/33` examples, `1.03` attempts).
+
+Full tables, per-checkpoint breakdowns, and reproduction commands are in
+`results_macmini/stronger_base/README.md`.

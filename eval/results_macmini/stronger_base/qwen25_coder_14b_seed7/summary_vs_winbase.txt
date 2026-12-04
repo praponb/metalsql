@@ -1,0 +1,92 @@
+Graded = hard + heldout + heldout2 + heldout3. Examples = matching the checked Qwen3-4B answers (differences need a hand check).
+
+ckpt  graded per run      mean  vs ckpt0 orig70  hard/ho/ho2/ho3 (mean)   examples per run   attempts
+   0  77, 78, 79          78.0             57.7  7.7/26.0/24.0/20.3       32, 32, 32             1.14
+   2  84, 85, 86          85.0      +7.0   64.3  9.0/29.0/26.3/20.7       32, 32, 32             1.07
+   3  94, 94, 95          94.3     +16.3   70.0  10.0/30.0/30.0/24.3      32, 32, 32             1.06
+   4  95, 95, 94          94.7     +16.7   70.0  10.0/30.0/30.0/24.7      32, 32, 32             1.03
+
+(out of 100 graded questions per run)
+
+## checkpoint 2: wins 16, losses 10 (majority of runs, vs checkpoint 0)
+  + Month-over-month change in completed revenue during 2025
+  + Running total of Closed Won deal amount by close month
+  + Cumulative number of completed orders by month in 2025
+  + Month-over-month change in average hours per shift
+  + Average number of days from signup to first order, by customer region
+  + Total sessions on weekends versus weekdays for each source
+  + Cumulative headcount of hires by hire year
+  + Running total of sessions by week for the /signup page
+  + Return rate by product category, out of orders that were delivered (completed or returned)
+  + Total sessions on the /docs page for each day of the week
+  + For payments made on or before the due date, how many days early did they arrive on average, by customer?
+  + Average number of days from signup to most recent order, by customer region
+  + Running total of tickets opened by month for the email channel
+  + Month-over-month change in total sessions coming from google
+  + Average CSAT score on weekdays versus weekends for each channel
+  + Employees who worked a shift over 9 hours in March 2026 but none over 9 hours in April 2026
+  - Daily sessions trend by source
+  - Average days late per customer, for payments made after the due date
+  - The two best-selling products by completed revenue in each category
+  - Number of payments made more than 7 days after the invoice due date, per customer
+  - Unpaid amount still owed on each invoice issued in 2026 that is not fully paid
+  - How many customers placed their first completed order in 2024, by region?
+  - The two highest-paid employees in each department
+  - The two largest deals by amount in each stage
+  - Of the invoices issued in 2025, what percentage have been paid in full, by customer?
+  - Average days late for invoices issued in 2025 that were paid after their due date, by customer
+  example differs in 3 of 3 runs (check by hand): Total hours worked per month in 2026
+
+## checkpoint 3: wins 20, losses 4 (majority of runs, vs checkpoint 0)
+  + Month-over-month change in completed revenue during 2025
+  + Running total of Closed Won deal amount by close month
+  + Cumulative number of completed orders by month in 2025
+  + Month-over-month change in average hours per shift
+  + Average number of days from signup to first order, by customer region
+  + Total sessions on weekends versus weekdays for each source
+  + Cumulative headcount of hires by hire year
+  + Running total of sessions by week for the /signup page
+  + Among deals that closed in 2025, what percentage were won, by owner?
+  + Return rate by product category, out of orders that were delivered (completed or returned)
+  + Total sessions on the /docs page for each day of the week
+  + For payments made on or before the due date, how many days early did they arrive on average, by customer?
+  + Average number of days from signup to most recent order, by customer region
+  + Average days from invoice issue date to the latest payment date, per customer
+  + Number of accounts and total open pipeline amount for each country
+  + Total monthly payroll and total hours worked in the first quarter of 2026, by city
+  + Running total of tickets opened by month for the email channel
+  + Month-over-month change in total sessions coming from google
+  + Average CSAT score on weekdays versus weekends for each channel
+  + Employees who worked a shift over 9 hours in March 2026 but none over 9 hours in April 2026
+  - Average span in days between an account's earliest and latest deal close date, by industry
+  - The two highest-paid employees in each department
+  - The two largest deals by amount in each stage
+  - Of the invoices issued in 2025, what percentage have been paid in full, by customer?
+  example differs in 3 of 3 runs (check by hand): Total hours worked per month in 2026
+
+## checkpoint 4: wins 19, losses 2 (majority of runs, vs checkpoint 0)
+  + Month-over-month change in completed revenue during 2025
+  + Running total of Closed Won deal amount by close month
+  + Cumulative number of completed orders by month in 2025
+  + Month-over-month change in average hours per shift
+  + Average number of days from signup to first order, by customer region
+  + Total sessions on weekends versus weekdays for each source
+  + Cumulative headcount of hires by hire year
+  + Running total of sessions by week for the /signup page
+  + Among deals that closed in 2025, what percentage were won, by owner?
+  + Return rate by product category, out of orders that were delivered (completed or returned)
+  + Total sessions on the /docs page for each day of the week
+  + For payments made on or before the due date, how many days early did they arrive on average, by customer?
+  + Average number of days from signup to most recent order, by customer region
+  + Average days from invoice issue date to the latest payment date, per customer
+  + Number of accounts and total open pipeline amount for each country
+  + Running total of tickets opened by month for the email channel
+  + Month-over-month change in total sessions coming from google
+  + Average CSAT score on weekdays versus weekends for each channel
+  + Employees who worked a shift over 9 hours in March 2026 but none over 9 hours in April 2026
+  - Average span in days between an account's earliest and latest deal close date, by industry
+  - Of the invoices issued in 2025, what percentage have been paid in full, by customer?
+  example differs in 3 of 3 runs (check by hand): Total hours worked per month in 2026
+
+## checkpoint 0 examples that differ
+  differs in 3 of 3 runs: Top 5 slowest tickets with their channel and priority
