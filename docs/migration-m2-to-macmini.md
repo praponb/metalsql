@@ -152,4 +152,4 @@ The mini has its own tunnel credentials file (`~/.cloudflared/<tunnel-id>.json`,
 - [x] 2. PR #4 merged, checkout on latest `main`, `origin/b_pbv_main` pushed, tests pass
 - [x] 3. `claude` starts in `~/GitHub/metalsql` and knows the project
 - [x] 4. Fine-tune finished; results reviewed and committed
-- [ ] 5. M2 cleaned up (about 13.5 GB freed)
+- [x] 5. M2 cleaned up (about 13.5 GB freed)
