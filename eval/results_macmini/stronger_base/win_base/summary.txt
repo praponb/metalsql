@@ -1,0 +1,9 @@
+Graded = hard + heldout + heldout2 + heldout3. Examples = matching the checked Qwen3-4B answers (differences need a hand check).
+
+ckpt  graded per run      mean  vs ckpt0 orig70  hard/ho/ho2/ho3 (mean)   examples per run   attempts
+   0  77, 78, 79          78.0             57.7  7.7/26.0/24.0/20.3       32, 32, 32             1.14
+
+(out of 100 graded questions per run)
+
+## checkpoint 0 examples that differ
+  differs in 3 of 3 runs: Top 5 slowest tickets with their channel and priority

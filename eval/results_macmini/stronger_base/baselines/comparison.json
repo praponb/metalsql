@@ -1,0 +1,136 @@
+{
+  "winner": {
+    "file": "qwen25_coder_14b_r1.json",
+    "model": "mlx-community/Qwen2.5-Coder-14B-Instruct-4bit",
+    "total_100": 77,
+    "orig70": 58,
+    "ho3": 19,
+    "kinds": {
+      "hard": 8,
+      "heldout": 26,
+      "heldout2": 24,
+      "heldout3": 19
+    },
+    "examples_exact": 32,
+    "examples_smart": 33,
+    "broken_examples": [],
+    "attempts": 1.135,
+    "avg_sec": 8.28,
+    "total_sec": 1100.7,
+    "peak_mlx_gb": 8.4,
+    "load_seconds": 1.3
+  },
+  "ranked": [
+    {
+      "file": "qwen25_coder_14b_r1.json",
+      "model": "mlx-community/Qwen2.5-Coder-14B-Instruct-4bit",
+      "total_100": 77,
+      "orig70": 58,
+      "ho3": 19,
+      "kinds": {
+        "hard": 8,
+        "heldout": 26,
+        "heldout2": 24,
+        "heldout3": 19
+      },
+      "examples_exact": 32,
+      "examples_smart": 33,
+      "broken_examples": [],
+      "attempts": 1.135,
+      "avg_sec": 8.28,
+      "total_sec": 1100.7,
+      "peak_mlx_gb": 8.4,
+      "load_seconds": 1.3
+    },
+    {
+      "file": "qwen3_8b_r1.json",
+      "model": "mlx-community/Qwen3-8B-4bit",
+      "total_100": 60,
+      "orig70": 44,
+      "ho3": 16,
+      "kinds": {
+        "hard": 5,
+        "heldout": 24,
+        "heldout2": 15,
+        "heldout3": 16
+      },
+      "examples_exact": 33,
+      "examples_smart": 33,
+      "broken_examples": [],
+      "attempts": 1.241,
+      "avg_sec": 4.03,
+      "total_sec": 536.2,
+      "peak_mlx_gb": 4.97,
+      "load_seconds": 1.0
+    },
+    {
+      "file": "qwen25_coder_7b_r1.json",
+      "model": "mlx-community/Qwen2.5-Coder-7B-Instruct-4bit",
+      "total_100": 74,
+      "orig70": 54,
+      "ho3": 20,
+      "kinds": {
+        "hard": 6,
+        "heldout": 26,
+        "heldout2": 22,
+        "heldout3": 20
+      },
+      "examples_exact": 31,
+      "examples_smart": 31,
+      "broken_examples": [
+        {
+          "question": "Outstanding balance by customer: invoice amount minus payments",
+          "note": "DIFFERS (check by hand)",
+          "sql": "WITH paid_amounts AS (\n  SELECT invoice_id, SUM(amount) AS total_paid\n  FROM payments\n  GROUP BY invoice_id\n)\nSELECT \n  i.customer, \n  (i.amount - COALESCE(pa.total_paid, 0)) AS outstanding_balance\nFROM \n  invoices i\nLEFT JOIN \n  paid_amounts pa ON i.invoice_id = pa.invoice_id\nORDER BY \n  i.customer"
+        },
+        {
+          "question": "Monthly average resolution hours by priority using opened_date",
+          "note": "DIFFERS (check by hand)",
+          "sql": "SELECT \n  EXTRACT(YEAR FROM opened_date) AS year,\n  EXTRACT(MONTH FROM opened_date) AS month,\n  priority,\n  AVG(resolution_hours) AS avg_resolution_hours\nFROM \n  support_tickets\nGROUP BY \n  year, month, priority\nORDER BY \n  year, month, priority"
+        }
+      ],
+      "attempts": 1.218,
+      "avg_sec": 4.35,
+      "total_sec": 578.5,
+      "peak_mlx_gb": 4.58,
+      "load_seconds": 1.3
+    },
+    {
+      "file": "qwen3_14b_r1.json",
+      "model": "mlx-community/Qwen3-14B-4bit",
+      "total_100": 72,
+      "orig70": 53,
+      "ho3": 19,
+      "kinds": {
+        "hard": 7,
+        "heldout": 23,
+        "heldout2": 23,
+        "heldout3": 19
+      },
+      "examples_exact": 30,
+      "examples_smart": 30,
+      "broken_examples": [
+        {
+          "question": "Total revenue by customer region, highest first",
+          "note": "DIFFERS (check by hand)",
+          "sql": "SELECT \n  \"customers\".\"region\",\n  SUM(\"orders\".\"revenue\") AS total_revenue\nFROM \n  \"orders\"\n  JOIN \"customers\" ON \"orders\".\"customer_id\" = \"customers\".\"customer_id\"\nWHERE \n  \"orders\".\"status\" = 'completed'\nGROUP BY \n  \"customers\".\"region\"\nORDER BY \n  total_revenue DESC"
+        },
+        {
+          "question": "Top 10 customers by total revenue",
+          "note": "DIFFERS (check by hand)",
+          "sql": "SELECT \n  c.\"customer_id\", \n  c.\"customer_name\", \n  SUM(o.\"revenue\") AS \"total_revenue\"\nFROM \n  \"orders\" o\nJOIN \n  \"customers\" c ON o.\"customer_id\" = c.\"customer_id\"\nWHERE \n  o.\"status\" = 'completed'\nGROUP BY \n  c.\"customer_id\", \n  c.\"customer_name\"\nORDER BY \n  \"total_revenue\" DESC\nLIMIT 10"
+        },
+        {
+          "question": "How many employees were hired each year in Bangkok?",
+          "note": "DIFFERS (check by hand)",
+          "sql": "SELECT \n  COUNT(*) AS \"employees_hired\",\n  date_trunc('year', \"hire_date\") AS \"year\"\nFROM \n  \"employees\"\nWHERE \n  \"city\" = 'Bangkok'\nGROUP BY \n  date_trunc('year', \"hire_date\")"
+        }
+      ],
+      "attempts": 1.218,
+      "avg_sec": 8.48,
+      "total_sec": 1127.4,
+      "peak_mlx_gb": 8.43,
+      "load_seconds": 1.2
+    }
+  ]
+}
